@@ -359,6 +359,8 @@ export function NavigationTransitionController() {
       const url = new URL(anchor.href, window.location.href);
       if (
         url.origin !== window.location.origin ||
+        url.pathname.startsWith("/api/") ||
+        /\.[a-z0-9]{1,8}$/i.test(url.pathname) ||
         (
           url.pathname === window.location.pathname &&
           url.search === window.location.search
@@ -368,6 +370,9 @@ export function NavigationTransitionController() {
       }
 
       event.preventDefault();
+      if (isTransitioningRef.current) {
+        cancelTransition();
+      }
       const href = `${url.pathname}${url.search}${url.hash}`;
       const transitionStarted = beginTransition(url.pathname, () => {
         // Returning home restores its saved view; language switches and other
@@ -388,16 +393,14 @@ export function NavigationTransitionController() {
 
     const handleHistoryNavigation = () => {
       scrollToTopPathnameRef.current = null;
-      if (isTransitioningRef.current) return;
-
       // History traversal already restores the cached route and its scroll
-      // position. A site loader here would briefly cover content that the
-      // browser has already painted, so always cancel any in-flight overlay.
+      // position. Always cancel any in-flight overlay so content is never
+      // stuck at opacity: 0 waiting for ROUTE_TIMEOUT.
       cancelTransition();
     };
 
     const handlePageShow = (event: PageTransitionEvent) => {
-      if (!event.persisted || isTransitioningRef.current) return;
+      if (!event.persisted) return;
       cancelTransition();
     };
 

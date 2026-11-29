@@ -56,8 +56,16 @@ export function ResumeViewer({ variants, lang }: ResumeViewerProps) {
   useEffect(() => {
     updateScale();
     window.addEventListener('resize', updateScale);
-    return () => window.removeEventListener('resize', updateScale);
-  }, [updateScale]);
+    const paper = paperRef.current;
+    const resizeObserver = paper && typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(updateScale)
+      : null;
+    if (paper && resizeObserver) resizeObserver.observe(paper);
+    return () => {
+      window.removeEventListener('resize', updateScale);
+      resizeObserver?.disconnect();
+    };
+  }, [updateScale, activeVariant]);
 
   // Close dropdown on outside click
   useEffect(() => {

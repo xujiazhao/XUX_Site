@@ -5,6 +5,28 @@ import type { NextRequest } from "next/server";
 const CHROME_DEVTOOLS_CONFIG_PATH =
   "/.well-known/appspecific/com.chrome.devtools.json";
 
+function prefersChineseLocale(acceptLanguage: string): boolean {
+  const candidates = acceptLanguage
+    .split(",")
+    .map((entry) => {
+      const [rawTag, ...params] = entry.trim().split(";");
+      const qParam = params.find((p) => p.trim().startsWith("q="));
+      const q = qParam ? Number.parseFloat(qParam.trim().slice(2)) : 1;
+      return {
+        tag: rawTag.toLowerCase(),
+        q: Number.isFinite(q) ? q : 0,
+      };
+    })
+    .filter((item) => item.tag.length > 0 && item.q > 0)
+    .sort((a, b) => b.q - a.q);
+
+  for (const { tag } of candidates) {
+    if (tag.startsWith("zh")) return true;
+    if (tag.startsWith("en")) return false;
+  }
+  return false;
+}
+
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -23,8 +45,7 @@ export function middleware(request: NextRequest) {
 
   if (pathnameIsMissingLocale) {
     const acceptLanguage = request.headers.get("accept-language") || "";
-    const prefersChinese = /zh/i.test(acceptLanguage.split(",")[0]);
-    const locale = prefersChinese ? "zh" : DEFAULT_LANGUAGE;
+    const locale = prefersChineseLocale(acceptLanguage) ? "zh" : DEFAULT_LANGUAGE;
 
     const destination = request.nextUrl.clone();
     destination.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
@@ -42,14 +63,9 @@ export function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     /*
-     * Match all request paths except for the ones starting with:
-     * - api (API routes)
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     * - assets (public folder)
-     * - favicon (public folder)
+     * Match all request paths except API routes, Next internals, static assets,
+     * and root metadata/discovery files (with exact path boundaries).
      */
-    "/((?!api|_next/static|_next/image|favicon.ico|og.png|robots.txt|sitemap.xml|assets|favicon).*)",
+    "/((?!api(?:/|$)|_next/static(?:/|$)|_next/image(?:/|$)|assets(?:/|$)|favicon(?:/|$)|favicon\\.ico$|apple-touch-icon\\.png$|og\\.png$|robots\\.txt$|sitemap\\.xml$|llms\\.txt$|feed\\.xml$).*)",
   ],
 };

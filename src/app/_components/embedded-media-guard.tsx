@@ -8,7 +8,9 @@ const LOAD_TIMEOUT_MS = 15000;
 function mayBeBlocked(src: string) {
   try {
     const url = new URL(src, window.location.origin);
-    return BLOCKED_DOMAINS.some((domain) => url.hostname.endsWith(domain));
+    return BLOCKED_DOMAINS.some(
+      (domain) => url.hostname === domain || url.hostname.endsWith(`.${domain}`),
+    );
   } catch {
     return false;
   }
@@ -41,7 +43,9 @@ export function EmbeddedMediaGuard({ children }: { children: React.ReactNode }) 
     const cleanups: Array<() => void> = [];
 
     container.querySelectorAll<HTMLIFrameElement>("iframe").forEach((iframe) => {
-      const src = iframe.src || iframe.getAttribute("data-src") || "";
+      // Skip deferred mobile-preview iframes whose src is populated only on click.
+      if (iframe.closest(".mobile-preview") || !iframe.getAttribute("src")) return;
+      const src = iframe.src || "";
       if (!mayBeBlocked(src)) return;
 
       const timer = window.setTimeout(() => {

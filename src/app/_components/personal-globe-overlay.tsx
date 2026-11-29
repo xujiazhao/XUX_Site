@@ -299,38 +299,42 @@ export function PersonalGlobeOverlay({ lang, places, routes }: Props) {
   useLayoutEffect(() => {
     const root = document.documentElement;
     const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    const previousDark = root.classList.contains("dark");
+    const previousColorScheme = root.style.colorScheme;
+    const previousThemeColor = themeColor?.getAttribute("content");
 
-    const forceDarkTheme = () => {
+    // Scope Atlas dark styling temporarily without overwriting the visitor's
+    // saved light/dark preference in localStorage.
+    const applyAtlasDark = () => {
       root.classList.add("dark");
       root.style.colorScheme = "dark";
       themeColor?.setAttribute("content", "#0a0a0a");
-      try {
-        if (localStorage.getItem(THEME_STORAGE_KEY) !== "dark") {
-          localStorage.setItem(THEME_STORAGE_KEY, "dark");
-        }
-      } catch {}
     };
 
-    forceDarkTheme();
+    applyAtlasDark();
 
     const classObserver = new MutationObserver(() => {
-      if (!root.classList.contains("dark")) forceDarkTheme();
+      if (!root.classList.contains("dark")) applyAtlasDark();
     });
     classObserver.observe(root, {
       attributes: true,
       attributeFilter: ["class"],
     });
 
-    const handleStorage = (event: StorageEvent) => {
-      if (event.key === THEME_STORAGE_KEY && event.newValue !== "dark") {
-        forceDarkTheme();
-      }
-    };
-    window.addEventListener("storage", handleStorage);
-
     return () => {
       classObserver.disconnect();
-      window.removeEventListener("storage", handleStorage);
+      let preferredDark = previousDark;
+      try {
+        const saved = localStorage.getItem(THEME_STORAGE_KEY);
+        if (saved === "dark") preferredDark = true;
+        else if (saved === "light") preferredDark = false;
+      } catch {}
+      root.classList.toggle("dark", preferredDark);
+      root.style.colorScheme = previousColorScheme || (preferredDark ? "dark" : "light");
+      themeColor?.setAttribute(
+        "content",
+        previousThemeColor ?? (preferredDark ? "#0a0a0a" : "#ffffff"),
+      );
     };
   }, []);
 
@@ -346,6 +350,11 @@ export function PersonalGlobeOverlay({ lang, places, routes }: Props) {
       const root = rootRef.current;
       if (!canvas || !root) return;
 
+      const supportsAnchor =
+        typeof CSS !== "undefined" &&
+        typeof CSS.supports === "function" &&
+        CSS.supports("anchor-name", "--a");
+
       const canvasBounds = canvas.getBoundingClientRect();
       const centerX = canvasBounds.left + canvasBounds.width / 2;
       const centerY = canvasBounds.top + canvasBounds.height / 2;
@@ -353,6 +362,27 @@ export function PersonalGlobeOverlay({ lang, places, routes }: Props) {
       const markers = Array.from(
         root.querySelectorAll<HTMLElement>("[data-globe-marker]"),
       );
+
+      if (!supportsAnchor) {
+        const groupById = new Map(placeGroups.map((group) => [group.id, group]));
+        markers.forEach((marker) => {
+          const group = groupById.get(marker.dataset.globeMarker || "");
+          if (!group) return;
+          const unit = locationToVector(group.coordinates);
+          const surfacePoint: Vector3 = [unit[0] * 0.8, unit[1] * 0.8, unit[2] * 0.8];
+          const projected = projectGlobePoint(
+            surfacePoint,
+            viewRef.current,
+            canvasBounds.width,
+            canvasBounds.height,
+          );
+          marker.style.left = `${projected.x}px`;
+          marker.style.top = `${projected.y}px`;
+          marker.style.opacity = projected.visible ? "1" : "0";
+          marker.style.pointerEvents = projected.visible ? "auto" : "none";
+        });
+      }
+
       const geometry = markers.map((marker) => {
         const bounds = marker.getBoundingClientRect();
         const x = bounds.left + bounds.width / 2;
@@ -372,7 +402,7 @@ export function PersonalGlobeOverlay({ lang, places, routes }: Props) {
         marker.style.setProperty("--pin-hover-height", `${geometry[index].pinHoverHeight}px`);
       });
     });
-  }, []);
+  }, [placeGroups]);
 
   const renderView = useCallback((view: GlobeView) => {
     viewRef.current = view;
@@ -603,8 +633,15 @@ export function PersonalGlobeOverlay({ lang, places, routes }: Props) {
       setFallback(true);
       setReady(false);
     };
+    const handleContextRestored = () => {
+      setFallback(false);
+      setReady(true);
+      globeRef.current?.update(viewRef.current);
+      schedulePinGeometry();
+    };
 
     canvas.addEventListener("webglcontextlost", handleContextLost);
+    canvas.addEventListener("webglcontextrestored", handleContextRestored);
     reducedMotionRef.current = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
@@ -686,6 +723,7 @@ export function PersonalGlobeOverlay({ lang, places, routes }: Props) {
     return () => {
       cancelled = true;
       canvas.removeEventListener("webglcontextlost", handleContextLost);
+      canvas.removeEventListener("webglcontextrestored", handleContextRestored);
       resizeObserver?.disconnect();
       if (resizeFrameRef.current !== null) cancelAnimationFrame(resizeFrameRef.current);
       if (pinFrameRef.current !== null) cancelAnimationFrame(pinFrameRef.current);
@@ -732,13 +770,16 @@ export function PersonalGlobeOverlay({ lang, places, routes }: Props) {
 
     const startedAt = performance.now();
     const tick = (now: number) => {
+      arcParticleFrameRef.current = null;
+      if (document.visibilityState !== "visible") {
+        particle.style.opacity = "0";
+        return;
+      }
+
       const elapsed = Math.max(0, now - startedAt);
       const launchElapsed = elapsed % ARC_PARTICLE_INTERVAL;
 
-      if (
-        document.visibilityState !== "visible"
-        || launchElapsed > ARC_PARTICLE_DURATION
-      ) {
+      if (launchElapsed > ARC_PARTICLE_DURATION) {
         particle.style.opacity = "0";
       } else {
         const launchIndex = Math.floor(elapsed / ARC_PARTICLE_INTERVAL);
@@ -760,8 +801,28 @@ export function PersonalGlobeOverlay({ lang, places, routes }: Props) {
       arcParticleFrameRef.current = requestAnimationFrame(tick);
     };
 
-    arcParticleFrameRef.current = requestAnimationFrame(tick);
+    const startLoop = () => {
+      if (document.visibilityState === "visible" && arcParticleFrameRef.current === null) {
+        arcParticleFrameRef.current = requestAnimationFrame(tick);
+      }
+    };
+
+    const handleVisibility = () => {
+      if (document.visibilityState !== "visible") {
+        if (arcParticleFrameRef.current !== null) {
+          cancelAnimationFrame(arcParticleFrameRef.current);
+          arcParticleFrameRef.current = null;
+        }
+        particle.style.opacity = "0";
+      } else {
+        startLoop();
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibility);
+    startLoop();
     return () => {
+      document.removeEventListener("visibilitychange", handleVisibility);
       if (arcParticleFrameRef.current !== null) {
         cancelAnimationFrame(arcParticleFrameRef.current);
         arcParticleFrameRef.current = null;
@@ -792,7 +853,7 @@ export function PersonalGlobeOverlay({ lang, places, routes }: Props) {
         const candidates = bubblePlaces.filter((place) => {
           const markerId = groupIdByPlaceId.get(place.id) ?? place.id;
           const marker = rootRef.current?.querySelector<HTMLElement>(
-            `[data-globe-marker="${markerId}"]`,
+            `[data-globe-marker="${CSS.escape(markerId)}"]`,
           );
           return marker && Number.parseFloat(getComputedStyle(marker).opacity) > 0.55;
         });
@@ -918,6 +979,9 @@ export function PersonalGlobeOverlay({ lang, places, routes }: Props) {
         className={`personal-globe-experience ${selectedPlace ? "is-focused" : ""} ${fallback ? "is-fallback" : ""}`}
         aria-label={isEn ? "My Atlas" : "我的地图集"}
       >
+        <h1 className="sr-only">
+          {isEn ? "My Atlas — Places & Stories by Jiazhao Xu" : "我的地图集 — 许嘉昭的足迹与故事"}
+        </h1>
         <div
           className={`personal-globe-visual ${dragging ? "is-dragging" : ""}`}
           onPointerDown={handlePointerDown}
@@ -1029,7 +1093,7 @@ export function PersonalGlobeOverlay({ lang, places, routes }: Props) {
           onScroll={handleStoryRailScroll}
         >
           <div className="personal-globe-story-rail__track">
-            {places.map((story) => {
+            {places.map((story, index) => {
               const isSelected = selectedId === story.id;
               return (
                 <article
@@ -1056,7 +1120,9 @@ export function PersonalGlobeOverlay({ lang, places, routes }: Props) {
                         <img
                           src={story.image}
                           alt=""
-                          loading="eager"
+                          width={240}
+                          height={150}
+                          loading={index === 0 ? "eager" : "lazy"}
                           decoding="async"
                         />
                       </span>

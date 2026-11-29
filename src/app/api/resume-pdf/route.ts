@@ -5,8 +5,11 @@ import chromium from "@sparticuz/chromium";
 import puppeteer from "puppeteer-core";
 import { createHash } from "crypto";
 import fs from "fs";
-import { join } from "path";
+import path, { join } from "path";
 import { isLanguage } from "@/lib/i18n";
+
+export const runtime = "nodejs";
+export const maxDuration = 60;
 
 const isDev = process.env.NODE_ENV === "development";
 
@@ -16,8 +19,9 @@ const cacheDir = isDev
   ? join(process.cwd(), "resume", "cache")
   : join("/tmp", "resume-cache");
 const mdDir = join(process.cwd(), "resume", "content");
+const publicDir = path.resolve(process.cwd(), "public");
 const SAFE_VARIANT = /^[a-z0-9][a-z0-9-]*$/;
-const PDF_CACHE_VERSION = "geist-sans-variable-v1";
+const PDF_CACHE_VERSION = "geist-sans-variable-v2";
 const geistFontPath = join(
   process.cwd(),
   "node_modules",
@@ -28,7 +32,33 @@ const geistFontPath = join(
   "Geist-Variable.woff2",
 );
 
+const ALLOWED_EXTERNAL_HOSTS = new Set([
+  "fonts.googleapis.com",
+  "fonts.gstatic.com",
+]);
+
+const MIME_BY_EXT: Record<string, string> = {
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".webp": "image/webp",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".gif": "image/gif",
+};
+
+// Singleflight map prevents concurrent cold-start requests from spawning
+// multiple simultaneous Chromium processes and OOMing the function.
+const inFlightGenerations = new Map<string, Promise<Buffer>>();
+
 let geistFontCss: string | null = null;
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
 function getGeistFontCss(): string {
   if (geistFontCss) return geistFontCss;
@@ -46,6 +76,29 @@ function getGeistFontCss(): string {
   return geistFontCss;
 }
 
+/**
+ * Inline local /assets/... images directly from public/ as data: URIs so
+ * headless Chromium never needs to fetch over HTTP using an untrusted Host header.
+ */
+function inlineLocalImages(html: string): string {
+  return html.replace(/src="(\/[^"]+)"/g, (match, relPath: string) => {
+    try {
+      const decoded = decodeURIComponent(relPath.split("?")[0]);
+      const fullPath = path.resolve(publicDir, decoded.replace(/^\/+/, ""));
+      if (!fullPath.startsWith(publicDir + path.sep) || !fs.existsSync(fullPath)) {
+        return match;
+      }
+      const ext = path.extname(fullPath).toLowerCase();
+      const mime = MIME_BY_EXT[ext];
+      if (!mime) return match;
+      const base64 = fs.readFileSync(fullPath).toString("base64");
+      return `src="data:${mime};base64,${base64}"`;
+    } catch {
+      return match;
+    }
+  });
+}
+
 async function getBrowserExecutablePath(): Promise<string> {
   if (!isDev) return chromium.executablePath();
 
@@ -60,8 +113,8 @@ async function getBrowserExecutablePath(): Promise<string> {
     linux: ["/usr/bin/google-chrome", "/usr/bin/chromium"],
     win32: ["C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"],
   };
-  const executablePath = candidatesByPlatform[process.platform]?.find((path) =>
-    fs.existsSync(path),
+  const executablePath = candidatesByPlatform[process.platform]?.find((p) =>
+    fs.existsSync(p),
   );
 
   if (!executablePath) {
@@ -93,7 +146,6 @@ function getCachedPdf(lang: string, variant: string, hash: string): Buffer | nul
   try {
     const cached = join(cacheDir, `${lang}-${variant}-${hash}.pdf`);
     if (fs.existsSync(cached)) {
-      console.log(`[resume-pdf] Cache hit: ${cached}`);
       return fs.readFileSync(cached);
     }
   } catch (e) {
@@ -102,19 +154,23 @@ function getCachedPdf(lang: string, variant: string, hash: string): Buffer | nul
   return null;
 }
 
-function savePdfToCache(lang: string, variant: string, hash: string, buffer: Buffer | Uint8Array) {
+function savePdfToCache(lang: string, variant: string, hash: string, buffer: Buffer) {
   try {
     if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir, { recursive: true });
-    // Remove old cached versions for this lang-variant
+    const cachePath = join(cacheDir, `${lang}-${variant}-${hash}.pdf`);
+    const tempPath = `${cachePath}.tmp-${process.pid}-${Date.now()}`;
+    fs.writeFileSync(tempPath, buffer);
+    fs.renameSync(tempPath, cachePath);
+
     const prefix = `${lang}-${variant}-`;
+    const currentFile = `${lang}-${variant}-${hash}.pdf`;
     for (const f of fs.readdirSync(cacheDir)) {
-      if (f.startsWith(prefix) && f.endsWith(".pdf")) {
-        fs.unlinkSync(join(cacheDir, f));
+      if (f.startsWith(prefix) && f.endsWith(".pdf") && f !== currentFile) {
+        try {
+          fs.unlinkSync(join(cacheDir, f));
+        } catch {}
       }
     }
-    const cachePath = join(cacheDir, `${lang}-${variant}-${hash}.pdf`);
-    fs.writeFileSync(cachePath, buffer);
-    console.log(`[resume-pdf] Cached: ${cachePath}`);
   } catch (e) {
     console.warn("[resume-pdf] Cache write failed:", e);
   }
@@ -123,61 +179,41 @@ function savePdfToCache(lang: string, variant: string, hash: string, buffer: Buf
 function buildDownloadFilename(lang: string, variant: string) {
   const isEn = lang === "en";
   const now = new Date();
-  const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}`;
+  const dateStr = `${now.getUTCFullYear()}.${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
   const name = isEn ? "JiazhaoXu" : "许嘉昭";
   const roleMap: Record<string, string> = {
-    'product-designer': isEn ? 'FullStackDesigner' : '全栈设计师',
-    'product-manager': isEn ? 'ProductManager' : '产品经理',
+    "product-designer": isEn ? "FullStackDesigner" : "全栈设计师",
+    "product-manager": isEn ? "ProductManager" : "产品经理",
   };
   const role = roleMap[variant] || variant;
   const filename = `${name}_${role}_${dateStr}.pdf`;
-  const asciiFilename = filename.replace(/[^\x20-\x7E]/g, '_');
+  const asciiFilename = filename.replace(/[^\x20-\x7E]/g, "_");
   const encodedFilename = encodeURIComponent(filename);
   return { asciiFilename, encodedFilename };
 }
 
-export async function GET(request: NextRequest) {
-  const { searchParams } = new URL(request.url);
-  const lang = searchParams.get("lang") || "en";
-  const variant = searchParams.get("variant") || "product-designer";
+function buildPdfHeaders(lang: string, variant: string, hash: string | null): HeadersInit {
+  const { asciiFilename, encodedFilename } = buildDownloadFilename(lang, variant);
+  return {
+    "Content-Type": "application/pdf",
+    "Content-Disposition": `attachment; filename="${asciiFilename}"; filename*=UTF-8''${encodedFilename}`,
+    "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800",
+    ...(hash ? { ETag: `"${lang}-${variant}-${hash}"` } : {}),
+  };
+}
 
-  if (!isLanguage(lang) || !SAFE_VARIANT.test(variant)) {
-    return NextResponse.json({ error: "Invalid resume request" }, { status: 400 });
-  }
-
-  const resume = getResumeByVariant(lang, variant);
-  if (!resume) {
-    return NextResponse.json({ error: "Resume not found" }, { status: 404 });
-  }
-
+async function generateResumePdf(
+  lang: string,
+  variant: string,
+  title: string,
+  markdownContent: string,
+  hash: string | null,
+): Promise<Buffer> {
   const isEn = lang === "en";
-
-  // --- Check cache ---
-  const hash = getMdHash(lang, variant);
-  if (hash) {
-    const cached = getCachedPdf(lang, variant, hash);
-    if (cached) {
-      const { asciiFilename, encodedFilename } = buildDownloadFilename(lang, variant);
-      return new NextResponse(cached, {
-        headers: {
-          "Content-Type": "application/pdf",
-          "Content-Disposition": `attachment; filename="${asciiFilename}"; filename*=UTF-8''${encodedFilename}`,
-        },
-      });
-    }
-  }
-
-  // --- Generate PDF ---
-  const htmlContent = await markdownToHtml(resume.content, {
+  const htmlContent = await markdownToHtml(markdownContent, {
     mediaSkeleton: false,
   });
-
-  // Convert relative image paths to absolute URLs so Puppeteer can fetch them
-  const origin = new URL(request.url).origin;
-  const resolvedHtml = htmlContent.replace(
-    /src="\/([^"]+)"/g,
-    `src="${origin}/$1"`
-  );
+  const resolvedHtml = inlineLocalImages(htmlContent);
 
   const padding = isEn ? "0.55in" : "15mm";
   const width = isEn ? "8.5in" : "210mm";
@@ -188,10 +224,8 @@ export async function GET(request: NextRequest) {
 <html>
 <head>
   <meta charset="utf-8">
-  <title>${resume.title}</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  ${!isEn ? '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">' : ''}
+  <title>${escapeHtml(title)}</title>
+  ${!isEn ? '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">' : ""}
   <style>
     ${embeddedGeistFont}
     /* Tailwind preflight subset */
@@ -216,7 +250,7 @@ export async function GET(request: NextRequest) {
       padding: ${padding};
     }
     .resume-content { width: 100%; }
-    /* Scope typography under .resume-content to match web specificity */
+    /* Scope typography under .resume-content to match resume/resume.css exactly */
     .resume-content h1 { font-size: 22pt; font-weight: 700; margin-bottom: 2pt; line-height: 1.2; color: #171717; display: flex; align-items: center; }
     .resume-content h1::after { content: ''; margin-left: auto; width: 22pt; height: 22pt; flex-shrink: 0; background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M44.7119 61.3301L26.6653 99.9947H3.99979C1.78826 99.9947 0 98.0371 0 95.8309V3.83578C0 1.62425 1.78826 0 3.99979 0H44.7119L30.4005 30.665H44.7119L30.4005 61.3301H44.7119ZM95.9949 0H57.2033L48.1721 19.3482H62.4835L48.1721 50.0132H99.9947V3.83578C99.9947 1.62425 98.2064 0 95.9949 0ZM39.1567 99.9947H95.9949C98.2064 99.9947 99.9947 98.0371 99.9947 95.8309V61.3354H57.2033L39.1567 100V99.9947Z' fill='%23ee9933'/%3E%3C/svg%3E"); background-size: contain; background-repeat: no-repeat; }
     .resume-content h2 { font-size: 10.5pt; font-weight: 500; margin-top: 10pt; margin-bottom: 4pt; padding-bottom: 0pt; border-bottom: none; color: #ee9933; text-transform: uppercase; }
@@ -230,14 +264,13 @@ export async function GET(request: NextRequest) {
     .resume-content strong { font-weight: 600; }
     .resume-content hr { display: none; }
     .resume-content ul { padding-left: 18pt; margin-top: 0pt; margin-bottom: 0pt; list-style-type: disc; }
-    .resume-content li { font-size: 9.5pt; line-height: 1.2; margin-bottom: 3pt; color: #171717; margin-left: -2pt; padding-left: 2pt; }
+    .resume-content li { font-size: 9.5pt; line-height: 1.2; margin-bottom: 3pt; color: #171717; margin-left: -4pt; padding-left: 4pt; }
     .resume-content li::marker { font-size: 7pt; }
     .resume-content ul ul { padding-left: 10pt; margin-top: 3pt; margin-bottom: 1pt; list-style-type: none; }
     .resume-content ul ul li::before { content: '\\2013'; position: absolute; left: -8pt; color: #171717; }
     .resume-content ul ul li { position: relative; margin-left: 0; padding-left: 0; }
     .resume-content ul ul li::marker { content: none; }
     .resume-content a { color: #b09494; text-decoration: none; }
-    /* Override UI-only styles not needed in PDF */
     .resume-toolbar, .resume-paper-wrapper { display: none; }
     .resume-page { background: white; min-height: auto; }
     .resume-paper {
@@ -265,13 +298,40 @@ export async function GET(request: NextRequest) {
 
   try {
     const page = await browser.newPage();
-    
-    console.log(`[resume-pdf] Generating PDF for lang=${lang}, variant=${variant}`);
-    
+
+    // Prevent SSRF: only allow data: URIs and Google Fonts for zh PDF parity
+    await page.setRequestInterception(true);
+    page.on("request", (req) => {
+      const url = req.url();
+      if (url.startsWith("data:") || url === "about:blank") {
+        void req.continue();
+        return;
+      }
+      try {
+        const parsed = new URL(url);
+        if (!isEn && ALLOWED_EXTERNAL_HOSTS.has(parsed.hostname)) {
+          void req.continue();
+          return;
+        }
+      } catch {}
+      void req.abort();
+    });
+
     await page.setContent(fullHtml, { waitUntil: "domcontentloaded", timeout: 15000 });
-    await page.waitForNetworkIdle({ idleTime: 500, timeout: 15000 });
+    await page.waitForNetworkIdle({ idleTime: 400, timeout: 15000 }).catch(() => {});
     await page.evaluate(async () => {
       await document.fonts.ready;
+      const images = Array.from(document.images);
+      await Promise.all(
+        images.map((img) =>
+          img.complete
+            ? Promise.resolve()
+            : new Promise((resolve) => {
+                img.addEventListener("load", resolve, { once: true });
+                img.addEventListener("error", resolve, { once: true });
+              }),
+        ),
+      );
     });
 
     const geistLoaded = await page.evaluate(() =>
@@ -280,15 +340,7 @@ export async function GET(request: NextRequest) {
     if (!geistLoaded) {
       throw new Error("Geist Sans failed to load in the PDF renderer");
     }
-    
-    console.log("[resume-pdf] Content set, waiting for render...");
-    
-    // Give time for fonts to load and CSS to render
-    await new Promise(resolve => setTimeout(resolve, isEn ? 1500 : 3000));
 
-    console.log("[resume-pdf] Measuring paper height...");
-
-    // Get actual height of the paper
     const paperHeight = await page.evaluate(() => {
       const paper = document.querySelector(".resume-paper");
       return paper ? paper.scrollHeight : 0;
@@ -297,41 +349,77 @@ export async function GET(request: NextRequest) {
     const paperWidthIn = isEn ? 8.5 : 210 / 25.4;
     const minHeightIn = isEn ? 11 : 297 / 25.4;
     const actualHeightIn = paperHeight / 96;
-    // Add a small buffer (0.1in) to prevent rounding-induced page breaks
     const finalHeightIn = Math.max(actualHeightIn + 0.1, minHeightIn);
 
-    console.log(`[resume-pdf] Paper: ${paperWidthIn}in x ${finalHeightIn}in (actual: ${actualHeightIn}in, min: ${minHeightIn}in)`);
-
-    const pdfBuffer = await page.pdf({
+    const pdfUint8 = await page.pdf({
       width: `${paperWidthIn}in`,
       height: `${finalHeightIn}in`,
       printBackground: true,
       margin: { top: 0, right: 0, bottom: 0, left: 0 },
     });
+    const pdfBuffer = Buffer.from(pdfUint8);
 
-    // Save to cache
     if (hash) {
       savePdfToCache(lang, variant, hash, pdfBuffer);
     }
 
-    const { asciiFilename, encodedFilename } = buildDownloadFilename(lang, variant);
-    console.log(`[resume-pdf] Done: ${asciiFilename}, ${pdfBuffer.length} bytes`);
+    return pdfBuffer;
+  } finally {
+    await browser.close().catch((error) => {
+      console.warn("[resume-pdf] Failed to close browser:", error);
+    });
+  }
+}
 
-    return new NextResponse(pdfBuffer, {
-      headers: {
-        "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filename="${asciiFilename}"; filename*=UTF-8''${encodedFilename}`,
-      },
+export async function GET(request: NextRequest) {
+  const { searchParams } = new URL(request.url);
+  const lang = searchParams.get("lang") || "en";
+  const variant = searchParams.get("variant") || "product-designer";
+
+  if (!isLanguage(lang) || !SAFE_VARIANT.test(variant)) {
+    return NextResponse.json({ error: "Invalid resume request" }, { status: 400 });
+  }
+
+  const resume = getResumeByVariant(lang, variant);
+  if (!resume) {
+    return NextResponse.json({ error: "Resume not found" }, { status: 404 });
+  }
+
+  const hash = getMdHash(lang, variant);
+  if (hash) {
+    const cached = getCachedPdf(lang, variant, hash);
+    if (cached) {
+      return new NextResponse(new Uint8Array(cached), {
+        headers: buildPdfHeaders(lang, variant, hash),
+      });
+    }
+  }
+
+  const flightKey = `${lang}:${variant}:${hash || "nohash"}`;
+  let generation = inFlightGenerations.get(flightKey);
+  if (!generation) {
+    generation = generateResumePdf(
+      lang,
+      variant,
+      resume.title,
+      resume.content,
+      hash,
+    ).finally(() => {
+      inFlightGenerations.delete(flightKey);
+    });
+    inFlightGenerations.set(flightKey, generation);
+  }
+
+  try {
+    const pdfBuffer = await generation;
+    return new NextResponse(new Uint8Array(pdfBuffer), {
+      headers: buildPdfHeaders(lang, variant, hash),
     });
   } catch (error) {
     console.error("PDF generation error:", error);
     return NextResponse.json(
       { error: "Failed to generate PDF" },
-      { status: 500 }
+      { status: 500 },
     );
-  } finally {
-    await browser.close().catch((error) => {
-      console.warn("[resume-pdf] Failed to close browser:", error);
-    });
   }
 }

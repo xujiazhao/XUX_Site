@@ -7,10 +7,11 @@ type Props = {
   lang: string;
 };
 
+const SITE_VERSION = process.env.NEXT_PUBLIC_SITE_VERSION || "2026.11";
+
 export function Footer({ lang }: Props) {
   const pathname = usePathname();
-  const now = new Date();
-  const version = `${now.getFullYear()}.${now.getMonth() + 1}`;
+  const version = SITE_VERSION;
   const isEn = lang === "en";
   const isResume = pathname.includes("/resume");
 

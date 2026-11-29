@@ -1,3 +1,5 @@
+import { isLanguage } from "@/lib/i18n";
+
 type HomeReturnState = {
   homePathname: string;
   targetPathname: string;
@@ -17,7 +19,9 @@ let pendingHomeReturn: HomeReturnState | null = null;
 
 export function getHomePathname(pathname: string) {
   const segments = pathname.split("/").filter(Boolean);
-  return segments.length === 1 ? `/${segments[0]}` : null;
+  return segments.length === 1 && isLanguage(segments[0])
+    ? `/${segments[0]}`
+    : null;
 }
 
 export function markHomeDeparture(

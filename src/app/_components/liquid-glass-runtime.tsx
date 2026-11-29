@@ -5,8 +5,13 @@ import { useEffect } from "react";
 const SVG_NS = "http://www.w3.org/2000/svg";
 const GLASS_SELECTOR = ".liquid-glass-control";
 
-type GlassRecord = {
+type SharedFilter = {
+  id: string;
   filter: SVGFilterElement;
+  refCount: number;
+};
+
+type GlassRecord = {
   signature: string;
 };
 
@@ -167,11 +172,22 @@ export function LiquidGlassRuntime() {
     document.body.append(host);
 
     const records = new Map<HTMLElement, GlassRecord>();
+    const sharedFilters = new Map<string, SharedFilter>();
     const resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) applyGlass(entry.target as HTMLElement);
     });
     let sequence = 0;
     let scanTimer: number | undefined;
+
+    const releaseSignature = (signature: string) => {
+      const entry = sharedFilters.get(signature);
+      if (!entry) return;
+      entry.refCount -= 1;
+      if (entry.refCount <= 0) {
+        entry.filter.remove();
+        sharedFilters.delete(signature);
+      }
+    };
 
     const applyGlass = (element: HTMLElement) => {
       const rect = element.getBoundingClientRect();
@@ -187,17 +203,23 @@ export function LiquidGlassRuntime() {
       const current = records.get(element);
       if (current?.signature === signature) return;
 
-      const displacementMap = makeDisplacementMap(width, height, radius);
-      if (!displacementMap) return;
+      let shared = sharedFilters.get(signature);
+      if (!shared) {
+        const displacementMap = makeDisplacementMap(width, height, radius);
+        if (!displacementMap) return;
+        const id = `site-liquid-glass-${sequence++}`;
+        const filter = makeFilter(id, width, height, displacementMap);
+        definitions.append(filter);
+        shared = { id, filter, refCount: 0 };
+        sharedFilters.set(signature, shared);
+      }
 
-      current?.filter.remove();
-      const id = `site-liquid-glass-${sequence++}`;
-      const filter = makeFilter(id, width, height, displacementMap);
-      definitions.append(filter);
-      records.set(element, { filter, signature });
+      if (current) releaseSignature(current.signature);
+      shared.refCount += 1;
+      records.set(element, { signature });
       element.style.setProperty(
         "--liquid-glass-filter",
-        `url("#${id}") blur(var(--liquid-glass-blur, 6px)) saturate(1.45)`,
+        `url("#${shared.id}") blur(var(--liquid-glass-blur, 6px)) saturate(1.45)`,
       );
     };
 
@@ -209,7 +231,7 @@ export function LiquidGlassRuntime() {
       for (const [element, record] of records) {
         if (liveElements.has(element)) continue;
         resizeObserver.unobserve(element);
-        record.filter.remove();
+        releaseSignature(record.signature);
         records.delete(element);
       }
 
@@ -219,7 +241,17 @@ export function LiquidGlassRuntime() {
       });
     };
 
-    const scheduleScan = () => {
+    const scheduleScan = (mutations: MutationRecord[]) => {
+      const isOnlyRotatingTitle = mutations.every((mutation) => {
+        const target = mutation.target;
+        return (
+          target instanceof Element &&
+          (target.hasAttribute("data-rotating-title-letter") ||
+            target.closest("[data-rotating-title]") !== null)
+        );
+      });
+      if (isOnlyRotatingTitle) return;
+
       if (scanTimer !== undefined) window.clearTimeout(scanTimer);
       // Route segments can enter the DOM before React has hydrated them.
       // Waiting here prevents our inline filter style from changing the
@@ -242,6 +274,7 @@ export function LiquidGlassRuntime() {
         element.style.removeProperty("--liquid-glass-filter");
       }
       records.clear();
+      sharedFilters.clear();
       host.remove();
     };
   }, []);

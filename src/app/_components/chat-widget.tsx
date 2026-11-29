@@ -15,11 +15,18 @@ type Props = {
   lang: string;
 };
 
-async function requestChatReply(messages: Message[], lang: string): Promise<string> {
+const MAX_INPUT_LENGTH = 1500;
+
+async function requestChatReply(
+  messages: Message[],
+  lang: string,
+  signal: AbortSignal,
+): Promise<string> {
   const response = await fetch("/api/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ messages, lang }),
+    signal,
   });
 
   if (!response.ok) throw new Error("Chat request failed");
@@ -44,8 +51,10 @@ export function ChatWidget({ lang }: Props) {
   const isHomePage = pathname === `/${lang}` || pathname === `/${lang}/`;
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const abortRef = useRef<AbortController | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const chatPanelRef = useRef<HTMLDivElement>(null);
@@ -56,7 +65,19 @@ export function ChatWidget({ lang }: Props) {
 
   useEffect(() => {
     setMounted(true);
+    return () => {
+      abortRef.current?.abort();
+    };
   }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [isOpen]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -128,23 +149,31 @@ export function ChatWidget({ lang }: Props) {
   const submitMessages = async (nextMessages: Message[]) => {
     if (isLoading) return;
 
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+
+    setErrorMessage(null);
     setMessages(nextMessages);
     setIsLoading(true);
 
     try {
-      const reply = await requestChatReply(nextMessages, lang);
+      const reply = await requestChatReply(nextMessages, lang, controller.signal);
       setMessages([...nextMessages, { role: "assistant", content: reply }]);
-    } catch {
-      setMessages([
-        ...nextMessages,
-        {
-          role: "assistant",
-          content: isEn
-            ? "Sorry, something went wrong. Please try again."
-            : "抱歉，出了点问题，请重试。",
-        },
-      ]);
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      // Keep local failure banner separate from conversation history so it
+      // never pollutes subsequent turns sent to the model.
+      setMessages(messages);
+      setErrorMessage(
+        isEn
+          ? "Sorry, something went wrong. Please try again."
+          : "抱歉，出了点问题，请重试。",
+      );
     } finally {
+      if (abortRef.current === controller) {
+        abortRef.current = null;
+      }
       setIsLoading(false);
     }
   };
@@ -242,6 +271,9 @@ export function ChatWidget({ lang }: Props) {
           <div className="absolute inset-0 flex flex-col items-center justify-end pointer-events-none md:pb-6 md:px-5">
             <div
               ref={chatPanelRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label={isEn ? "Chat with Jiazhao" : "和嘉昭聊聊"}
               className="liquid-glass-panel pointer-events-auto flex h-full w-full flex-col overflow-hidden transition-all duration-300 ease-out md:h-auto md:max-h-[70vh] md:max-w-[1024px] md:rounded-[32px]"
               style={{
                 transform: animState === "open" ? "translateY(0)" : "translateY(100%)",
@@ -250,16 +282,18 @@ export function ChatWidget({ lang }: Props) {
               {/* Header */}
               <div className="flex flex-shrink-0 items-center justify-between p-4">
                 <div className="flex items-center gap-2">
-                  <RiChatSmile3Line className="h-5 w-5 text-neutral-800 dark:text-neutral-100" />
+                  <RiChatSmile3Line className="h-5 w-5 text-neutral-800 dark:text-neutral-100" aria-hidden="true" />
                   <span className="text-base font-semibold text-neutral-800 dark:text-neutral-100">
                     {isEn ? "Chat with Jiazhao" : "和嘉昭聊聊"}
                   </span>
                 </div>
                 <button
+                  type="button"
                   onClick={() => setIsOpen(false)}
+                  aria-label={isEn ? "Close chat" : "关闭对话"}
                   className="flex h-8 w-8 items-center justify-center rounded-lg text-neutral-400 transition-colors hover:bg-neutral-200/50 hover:text-neutral-600 dark:text-neutral-500 dark:hover:bg-neutral-800 dark:hover:text-neutral-200"
                 >
-                  <RiCloseLine className="w-4 h-4" />
+                  <RiCloseLine className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
 
@@ -315,6 +349,14 @@ export function ChatWidget({ lang }: Props) {
                   </div>
                 )}
 
+                {errorMessage && (
+                  <div className="flex justify-start" role="alert">
+                    <div className="max-w-[80%] rounded-2xl rounded-bl-md bg-red-500/10 px-3.5 py-2.5 text-sm leading-relaxed text-red-700 dark:bg-red-500/20 dark:text-red-300">
+                      {errorMessage}
+                    </div>
+                  </div>
+                )}
+
                 <div ref={messagesEndRef} />
                 </div>
               </div>
@@ -327,16 +369,20 @@ export function ChatWidget({ lang }: Props) {
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={handleKeyDown}
+                    maxLength={MAX_INPUT_LENGTH}
                     placeholder={isEn ? "Type a message..." : "输入消息..."}
+                    aria-label={isEn ? "Message input" : "消息输入框"}
                     rows={1}
                     className="max-h-24 flex-1 resize-none rounded-xl border border-neutral-300/60 bg-white/60 px-3.5 py-2.5 text-base placeholder:text-neutral-400 focus:border-neutral-400 focus:outline-none dark:border-neutral-700 dark:bg-neutral-950/60 dark:placeholder:text-neutral-600 dark:focus:border-neutral-500"
                   />
                   <button
+                    type="button"
                     onClick={sendMessage}
                     disabled={!input.trim() || isLoading}
+                    aria-label={isEn ? "Send message" : "发送消息"}
                     className="liquid-glass-control liquid-glass-control--strong flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl text-neutral-900 transition-[background-color,box-shadow] disabled:opacity-30 dark:text-neutral-100"
                   >
-                    <RiSendPlane2Line className="w-4 h-4" />
+                    <RiSendPlane2Line className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>
               </div>
