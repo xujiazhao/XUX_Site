@@ -87,7 +87,7 @@ export async function ContentDetailPage({ collection, lang, slug }: Props) {
         "@type": "ListItem",
         position: 2,
         name: isEn ? COLLECTION_NAMES[collection].en : COLLECTION_NAMES[collection].zh,
-        item: `${SITE_URL}/${lang}`,
+        item: `${SITE_URL}/${lang}/${collection}`,
       },
       {
         "@type": "ListItem",
@@ -132,6 +132,17 @@ export async function ContentDetailPage({ collection, lang, slug }: Props) {
             </p>
           )}
           <PostBody content={content} />
+          <nav
+            aria-label={isEn ? "Collection navigation" : "栏目导航"}
+            className="mt-14 border-t border-neutral-200/70 pt-6 text-sm text-neutral-500 dark:border-neutral-800/80 dark:text-neutral-400"
+          >
+            <Link
+              href={`/${lang}/${collection}`}
+              className="inline-flex items-center gap-1 transition-colors hover:text-neutral-900 hover:underline dark:hover:text-neutral-100"
+            >
+              ← {isEn ? `All ${COLLECTION_NAMES[collection].en}` : `查看全部${COLLECTION_NAMES[collection].zh}`}
+            </Link>
+          </nav>
         </article>
       </Container>
     </main>

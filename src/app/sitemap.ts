@@ -8,7 +8,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
 
   for (const lang of LANGUAGES) {
-    for (const path of ["", "/atlas", "/resume"]) {
+    for (const path of [
+      "",
+      "/atlas",
+      "/resume",
+      "/project",
+      "/experience",
+      "/writing",
+      "/creation",
+    ]) {
       entries.push({
         url: `${SITE_URL}/${lang}${path}`,
         alternates: { languages: getPageAlternates(lang, path).languages },

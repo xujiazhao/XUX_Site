@@ -23,16 +23,6 @@ const SPECIAL_PAGES = {
   ],
 } as const;
 
-export const EXTERNAL_GUIDES = [
-  {
-    url: "https://ppt.xux.ai/",
-    titleEn: "PPT Presentation Guide",
-    titleZh: "PPT 呈现指南",
-    summaryEn: "A 7-step readable presentation guide with examples and a pre-talk checklist.",
-    summaryZh: "七步做出清楚好读的演讲 PPT，每步附正反示例与行前检查清单。",
-  },
-] as const;
-
 function sortCollection(collection: ContentCollection, lang: "en" | "zh") {
   const items = getAllItemSummaries(collection, lang);
   if (collection === "experience" || collection === "project") {
@@ -77,12 +67,8 @@ export function buildChatKnowledgeDirectory(): string {
   for (const page of SPECIAL_PAGES.zh) {
     zhLines.push(`- ${page.path.replace(/^\/zh\//, "")} → ${page.title}`);
   }
-  for (const guide of EXTERNAL_GUIDES) {
-    enLines.push(`- ${guide.url} → ${guide.titleEn}`);
-    zhLines.push(`- ${guide.url} → ${guide.titleZh}`);
-  }
   mapLines.push(
-    `Standalone Pages: resume (${SITE_URL}/en/resume or ${SITE_URL}/zh/resume), atlas (${SITE_URL}/en/atlas or ${SITE_URL}/zh/atlas), PPT guide (${EXTERNAL_GUIDES[0].url})`,
+    `Standalone Pages: resume (${SITE_URL}/en/resume or ${SITE_URL}/zh/resume), atlas (${SITE_URL}/en/atlas or ${SITE_URL}/zh/atlas)`,
   );
 
   return [
@@ -133,7 +119,7 @@ export function buildLlmsTxt(): string {
     `- [Chinese Portfolio (中文主页)](${SITE_URL}/zh)`,
     `- [Resume (EN)](${SITE_URL}/en/resume) | [简历 (ZH)](${SITE_URL}/zh/resume)`,
     `- [My Atlas (Interactive Travel & Story Globe)](${SITE_URL}/en/atlas)`,
-    `- [${EXTERNAL_GUIDES[0].titleEn} / ${EXTERNAL_GUIDES[0].titleZh}](${EXTERNAL_GUIDES[0].url}): ${EXTERNAL_GUIDES[0].summaryEn}`,
+    `- [Projects](${SITE_URL}/en/project) | [Experience](${SITE_URL}/en/experience) | [Writing](${SITE_URL}/en/writing) | [Creations](${SITE_URL}/en/creation)`,
     `- [RSS Feed](${SITE_URL}/feed.xml)`,
     "",
     "## Projects",

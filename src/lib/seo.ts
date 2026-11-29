@@ -32,7 +32,11 @@ export function getPageSocialMetadata({
   article?: boolean;
 }): Pick<Metadata, "openGraph" | "twitter"> {
   const socialTitle = `${title} | ${CMS_NAME}`;
-  const images = [image || HOME_OG_IMAGE_URL];
+  const imageUrl = image || HOME_OG_IMAGE_URL;
+  const ogImages =
+    imageUrl === HOME_OG_IMAGE_URL
+      ? [{ url: imageUrl, width: 1200, height: 630, alt: socialTitle }]
+      : [{ url: imageUrl, alt: socialTitle }];
   return {
     openGraph: {
       type: article ? "article" : "website",
@@ -41,13 +45,13 @@ export function getPageSocialMetadata({
       locale: lang === "en" ? "en_US" : "zh_CN",
       title: socialTitle,
       description,
-      images,
+      images: ogImages,
     },
     twitter: {
       card: "summary_large_image",
       title: socialTitle,
       description,
-      images,
+      images: [imageUrl],
     },
   };
 }
