@@ -133,14 +133,14 @@ export async function ContentDetailPage({ collection, lang, slug }: Props) {
           )}
           <PostBody content={content} />
           <nav
-            aria-label={isEn ? "Collection navigation" : "栏目导航"}
+            aria-label={isEn ? "Back to home" : "返回首页"}
             className="mt-14 border-t border-neutral-200/70 pt-6 text-sm text-neutral-500 dark:border-neutral-800/80 dark:text-neutral-400"
           >
             <Link
-              href={`/${lang}/${collection}`}
+              href={`/${lang}`}
               className="inline-flex items-center gap-1 transition-colors hover:text-neutral-900 hover:underline dark:hover:text-neutral-100"
             >
-              ← {isEn ? `All ${COLLECTION_NAMES[collection].en}` : `查看全部${COLLECTION_NAMES[collection].zh}`}
+              ← {isEn ? "Back to Home" : "返回首页"}
             </Link>
           </nav>
         </article>
