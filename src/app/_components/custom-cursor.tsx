@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+// Persist last known pointer state across [lang] layout remounts so switching
+// languages never hides the custom cursor until the mouse moves again.
+let lastPointerState: { x: number; y: number; visible: boolean } | null = null;
 
 // Inlined from public/assets/cursor/cursor-arrow.svg and cursor-dot.svg
 // to avoid 2 runtime fetch() requests and DOMParser overhead on every load.
@@ -120,7 +127,7 @@ export function CustomCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
   const shapeRef = useRef<HTMLSpanElement>(null);
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const cursor = cursorRef.current;
     const shape = shapeRef.current;
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -178,9 +185,19 @@ export function CustomCursor() {
 
     const hideCursor = () => {
       lastTarget = null;
+      if (lastPointerState) lastPointerState.visible = false;
       cursor.dataset.visible = "false";
       cursor.dataset.pressed = "false";
     };
+
+    // Restore cursor immediately after [lang] layout remounts without waiting
+    // for a fresh pointermove event.
+    if (lastPointerState?.visible) {
+      const { x, y } = lastPointerState;
+      cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      cursor.dataset.visible = "true";
+      updateTarget(document.elementFromPoint(x, y));
+    }
 
     const handleMove = (event: PointerEvent) => {
       const isAtViewportEdge =
@@ -193,6 +210,7 @@ export function CustomCursor() {
         return;
       }
 
+      lastPointerState = { x: event.clientX, y: event.clientY, visible: true };
       cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
       cursor.dataset.visible = "true";
       updateTarget(event.target);
@@ -206,6 +224,7 @@ export function CustomCursor() {
       if (document.visibilityState !== "visible") hideCursor();
     };
     const handleDown = (event: PointerEvent) => {
+      lastPointerState = { x: event.clientX, y: event.clientY, visible: true };
       cursor.dataset.pressed = "true";
       const target = event.target;
       if (

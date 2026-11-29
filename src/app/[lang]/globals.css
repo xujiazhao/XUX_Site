@@ -85,7 +85,17 @@
   font-weight: 400;
   transition:
     font-weight 220ms cubic-bezier(0.2, 0, 0, 1),
-    color 180ms ease;
+    color 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* System CJK fonts (PingFang SC / Microsoft YaHei) use discrete weights rather
+   than a continuous variable axis. Stepping weight once at the midpoint of the
+   color transition prevents a delayed second jump after hover-out completes. */
+html[lang="zh"] .animated-weight-link,
+html[lang="zh"] .markdown a {
+  transition:
+    color 160ms ease,
+    font-weight 80ms steps(1, end);
 }
 
 .animated-weight-link:hover,
@@ -102,7 +112,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animated-weight-link,
-  .markdown a {
+  .markdown a,
+  html[lang="zh"] .animated-weight-link,
+  html[lang="zh"] .markdown a {
     transition: none;
   }
 }
