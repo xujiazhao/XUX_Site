@@ -1,10 +1,30 @@
 const { PHASE_DEVELOPMENT_SERVER } = require("next/constants");
 
+const now = new Date();
+const BUILD_SITE_VERSION = `${now.getUTCFullYear()}.${now.getUTCMonth() + 1}`;
+
+const SECURITY_HEADERS = [
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+];
+
 /** @type {import('next').NextConfig} */
 const sharedConfig = {
+  poweredByHeader: false,
+  env: {
+    NEXT_PUBLIC_SITE_VERSION: BUILD_SITE_VERSION,
+  },
   // A localized root layout needs a standalone document for unmatched URLs.
-  experimental: { globalNotFound: true },
+  experimental: {
+    globalNotFound: true,
+    optimizePackageImports: ["react-icons/ri"],
+  },
   images: {
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 31536000,
     remotePatterns: [],
   },
   serverExternalPackages: ["puppeteer-core", "@sparticuz/chromium"],
@@ -12,6 +32,29 @@ const sharedConfig = {
     "/api/resume-pdf": [
       "./node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2",
     ],
+  },
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: SECURITY_HEADERS,
+      },
+      {
+        source: "/assets/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      {
+        source: "/favicon/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=31536000",
+          },
+        ],
+      },
+    ];
   },
   async rewrites() {
     return [

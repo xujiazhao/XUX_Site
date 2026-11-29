@@ -7,9 +7,10 @@ type Props = {
   src: string;
   alt: string;
   sizes: string;
+  priority?: boolean;
 };
 
-export function CoverImage({ src, alt, sizes }: Props) {
+export function CoverImage({ src, alt, sizes, priority = false }: Props) {
   const [loaded, setLoaded] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
 
@@ -33,7 +34,8 @@ export function CoverImage({ src, alt, sizes }: Props) {
         alt={alt}
         fill
         sizes={sizes}
-        loading="lazy"
+        priority={priority}
+        loading={priority ? undefined : "lazy"}
         className="w-full h-full object-cover group-hover:scale-105"
         style={{
           transition: "transform 0.3s ease",

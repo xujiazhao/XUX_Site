@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { Post } from "@/interfaces/post";
+import type { PostSummary } from "@/lib/api";
 import DateFormatter from "@/app/_components/date-formatter";
 import { ExpandableToggleButton } from "./expandable-toggle-button";
 import { useExpandableGrid } from "./use-expandable-grid";
 
 type Props = {
-  writings: Post[];
+  writings: PostSummary[];
   lang: string;
   isEn: boolean;
 };
@@ -27,7 +27,7 @@ export function WritingSection({ writings, lang, isEn }: Props) {
   const visible = writings.slice(0, 6);
   const extra = writings.slice(6);
 
-  const renderItem = (post: Post, isExtra = false) => (
+  const renderItem = (post: PostSummary, isExtra = false) => (
     <Link
       key={post.slug}
       href={`/${lang}/writing/${post.slug}`}

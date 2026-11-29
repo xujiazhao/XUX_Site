@@ -1,5 +1,4 @@
 import { GeistSans } from "geist/font/sans";
-import "@fontsource-variable/noto-sans-sc/wght.css";
 import { CustomCursor } from "./custom-cursor";
 import { LiquidGlassRuntime } from "./liquid-glass-runtime";
 import "../[lang]/globals.css";
@@ -15,10 +14,6 @@ const THEME_INIT_SCRIPT = `
       document.querySelector('meta[name="theme-color"]')?.setAttribute(
         "content",
         isDark ? "#0a0a0a" : "#ffffff"
-      );
-      document.documentElement.classList.toggle(
-        "custom-cursor-enabled",
-        window.matchMedia("(hover: hover) and (pointer: fine)").matches
       );
     } catch {}
   })();

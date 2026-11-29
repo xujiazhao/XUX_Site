@@ -1,22 +1,57 @@
-import { parseISO, format } from "date-fns";
-
 type Props = {
   dateString: string;
   lang?: string;
 };
 
-const DateFormatter = ({ dateString, lang }: Props) => {
-  try {
-    const date = parseISO(dateString);
-    if (isNaN(date.getTime())) return <span>{dateString}</span>;
-    
-    if (lang === "zh") {
-      return <time dateTime={dateString} suppressHydrationWarning>{format(date, "yyyy.MM.dd")}</time>;
-    }
-    return <time dateTime={dateString} suppressHydrationWarning>{format(date, "MMM\td, yyyy")}</time>;
-  } catch {
-    return <span>{dateString}</span>;
+const EN_MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+] as const;
+
+function parseDateParts(dateString: string): { year: number; month: number; day: number } | null {
+  const dateOnly = dateString.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (dateOnly) {
+    return {
+      year: Number(dateOnly[1]),
+      month: Number(dateOnly[2]),
+      day: Number(dateOnly[3]),
+    };
   }
+  const parsed = new Date(dateString);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return {
+    year: parsed.getUTCFullYear(),
+    month: parsed.getUTCMonth() + 1,
+    day: parsed.getUTCDate(),
+  };
+}
+
+const DateFormatter = ({ dateString, lang }: Props) => {
+  const parts = parseDateParts(dateString);
+  if (!parts) return <span>{dateString}</span>;
+
+  const { year, month, day } = parts;
+  if (lang === "zh") {
+    const mm = String(month).padStart(2, "0");
+    const dd = String(day).padStart(2, "0");
+    return <time dateTime={dateString}>{`${year}.${mm}.${dd}`}</time>;
+  }
+
+  return (
+    <time dateTime={dateString}>
+      {`${EN_MONTHS[month - 1]}\t${day}, ${year}`}
+    </time>
+  );
 };
 
 export default DateFormatter;

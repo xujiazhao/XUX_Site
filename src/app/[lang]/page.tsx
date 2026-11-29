@@ -1,5 +1,5 @@
 import Container from "@/app/_components/container";
-import { getAllItems } from "@/lib/api";
+import { getAllItemSummaries } from "@/lib/api";
 import { SelfIntro } from "@/app/_components/self-intro";
 import Link from "next/link";
 import { ExperienceGrid } from "@/app/_components/experience-grid";
@@ -7,6 +7,7 @@ import { CreationSection } from "@/app/_components/creation-section";
 import { WritingSection } from "@/app/_components/writing-section";
 import { CoverImage } from "@/app/_components/cover-image";
 import { HomeViewStateRestorer } from "@/app/_components/home-view-state-restorer";
+import { ChatWidget } from "@/app/_components/chat-widget";
 import { RiBriefcaseLine } from "react-icons/ri";
 import {
   SITE_DESCRIPTION_EN,
@@ -17,12 +18,12 @@ import {
 
 export default async function Index({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
-  const experiences = getAllItems("experience", lang)
+  const experiences = getAllItemSummaries("experience", lang)
     .sort((a, b) => (b.sorting || 0) - (a.sorting || 0));
-  const projects = getAllItems("project", lang)
+  const projects = getAllItemSummaries("project", lang)
     .sort((a, b) => (b.sorting || 0) - (a.sorting || 0));
-  const writings = getAllItems("writing", lang);
-  const creations = getAllItems("creation", lang);
+  const writings = getAllItemSummaries("writing", lang);
+  const creations = getAllItemSummaries("creation", lang);
 
   const isEn = lang === "en";
   const description = isEn ? SITE_DESCRIPTION_EN : SITE_DESCRIPTION_ZH;
@@ -47,7 +48,11 @@ export default async function Index({ params }: { params: Promise<{ lang: string
       url: SITE_URL,
       jobTitle: isEn ? "AI Product Designer & Builder" : "AI 产品设计师与开发者",
       worksFor: { "@type": "Organization", name: "ONE2X", url: "https://www.one2x.ai/" },
-      alumniOf: { "@type": "CollegeOrUniversity", name: "ArtCenter College of Design" },
+      alumniOf: [
+        { "@type": "CollegeOrUniversity", name: "ArtCenter College of Design" },
+        { "@type": "CollegeOrUniversity", name: "Tsinghua University" },
+        { "@type": "CollegeOrUniversity", name: "INSEAD" },
+      ],
       description,
       sameAs: ["https://www.linkedin.com/in/xujiazhao/"],
       knowsAbout: isEn
@@ -105,12 +110,17 @@ export default async function Index({ params }: { params: Promise<{ lang: string
              {isEn ? "Project" : "项目"}
           </h2>
           <div className="homepage-media-breakout homepage-project-grid grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((post) => {
+            {projects.map((post, index) => {
               const href = `/${lang}/project/${post.slug}`;
               return (
                 <Link key={post.slug} href={href} className="group block">
                   {post.coverImage ? (
-                    <CoverImage src={post.coverImage} alt={post.title} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
+                    <CoverImage
+                      src={post.coverImage}
+                      alt={post.title}
+                      priority={index < 3}
+                      sizes="(min-width: 1280px) 416px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    />
                   ) : (
                     <div className="overflow-hidden rounded-[24px] sm:rounded-[48px]">
                       <div className="aspect-video w-full bg-neutral-100 dark:bg-neutral-900" />
@@ -123,6 +133,7 @@ export default async function Index({ params }: { params: Promise<{ lang: string
                           src={post.favicon}
                           alt=""
                           loading="lazy"
+                          decoding="async"
                           width={16}
                           height={16}
                           className={`h-4 w-4 flex-shrink-0 ${
@@ -148,6 +159,7 @@ export default async function Index({ params }: { params: Promise<{ lang: string
         {/* Creation Section */}
         <CreationSection creations={creations} lang={lang} isEn={isEn} />
       </Container>
+      <ChatWidget lang={lang} />
     </main>
   );
 }

@@ -61,6 +61,7 @@ export function ExperienceGrid({ experiences, lang, isEn, icon }: Props) {
                 alt=""
                 width={16}
                 height={16}
+                decoding="async"
                 className={`w-4 h-4 flex-shrink-0 ${exp.favicon === "/assets/favicon/one2x.svg" ? "dark:invert" : ""}`}
               />
             )}

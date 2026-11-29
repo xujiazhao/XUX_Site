@@ -2,12 +2,19 @@
 
 import { useEffect, useRef } from "react";
 
-const ARROW_SOURCE = "/assets/cursor/cursor-arrow.svg";
-const DOT_SOURCE = "/assets/cursor/cursor-dot.svg";
+// Inlined from public/assets/cursor/cursor-arrow.svg and cursor-dot.svg
+// to avoid 2 runtime fetch() requests and DOMParser overhead on every load.
+const ARROW_PATH_DATA =
+  "M1.85295 2.91621C1.85142 1.87952 3.05917 1.31088 3.85726 1.97253L18.1859 13.8515C18.982 14.5115 18.6511 15.8001 17.6356 15.9949L10.2382 17.4143C10.0365 17.453 9.84776 17.5418 9.68944 17.6727L3.88313 22.4699C3.08598 23.1285 1.88193 22.5626 1.8804 21.5285L1.85295 2.91621Z";
+const DOT_PATH_DATA =
+  "M12 2C17.5228 2 22 6.4772 22 12C22 17.5228 17.5228 22 12 22C6.4772 22 2 17.5228 2 12C2 6.4772 6.4772 2 12 2Z";
+
 const OUTLINE_POINTS = 24;
 const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
 
 type CursorPoint = { x: number; y: number };
+
+let cachedPolygons: { arrow: string; dot: string } | null = null;
 
 function toPolygon(points: CursorPoint[]) {
   return `polygon(${points
@@ -37,18 +44,20 @@ function samplePath(pathData: string) {
 }
 
 function alignOutline(reference: CursorPoint[], outline: CursorPoint[]) {
-  const matchingDirection = signedArea(reference) * signedArea(outline) >= 0
-    ? outline
-    : [...outline].reverse();
+  const matchingDirection =
+    signedArea(reference) * signedArea(outline) >= 0
+      ? outline
+      : [...outline].reverse();
   let bestOffset = 0;
   let bestDistance = Number.POSITIVE_INFINITY;
 
   for (let offset = 0; offset < matchingDirection.length; offset += 1) {
     const distance = reference.reduce((total, point, index) => {
-      const candidate = matchingDirection[(index + offset) % matchingDirection.length];
-      return total
-        + (point.x - candidate.x) ** 2
-        + (point.y - candidate.y) ** 2;
+      const candidate =
+        matchingDirection[(index + offset) % matchingDirection.length];
+      return (
+        total + (point.x - candidate.x) ** 2 + (point.y - candidate.y) ** 2
+      );
     }, 0);
 
     if (distance < bestDistance) {
@@ -58,34 +67,20 @@ function alignOutline(reference: CursorPoint[], outline: CursorPoint[]) {
   }
 
   return reference.map(
-    (_, index) => matchingDirection[(index + bestOffset) % matchingDirection.length],
+    (_, index) =>
+      matchingDirection[(index + bestOffset) % matchingDirection.length],
   );
 }
 
-async function loadCursorOutline(source: string, signal: AbortSignal) {
-  const response = await fetch(source, { signal });
-  if (!response.ok) throw new Error("Unable to load cursor SVG");
-
-  const svg = await response.text();
-  const svgDocument = new DOMParser().parseFromString(svg, "image/svg+xml");
-  const pathData = svgDocument
-    .querySelector("#cursor-shape, path")
-    ?.getAttribute("d");
-  if (!pathData) throw new Error("Cursor SVG does not contain a path");
-
-  return samplePath(pathData);
-}
-
-async function loadCursorPolygons(signal: AbortSignal) {
-  const [arrow, dot] = await Promise.all([
-    loadCursorOutline(ARROW_SOURCE, signal),
-    loadCursorOutline(DOT_SOURCE, signal),
-  ]);
-
-  return {
+function getCursorPolygons() {
+  if (cachedPolygons) return cachedPolygons;
+  const arrow = samplePath(ARROW_PATH_DATA);
+  const dot = samplePath(DOT_PATH_DATA);
+  cachedPolygons = {
     arrow: toPolygon(arrow),
     dot: toPolygon(alignOutline(arrow, dot)),
   };
+  return cachedPolygons;
 }
 
 const ACTION_SELECTOR = [
@@ -132,36 +127,39 @@ export function CustomCursor() {
     if (!cursor || !shape || !finePointer.matches) return;
 
     const root = document.documentElement;
-    const controller = new AbortController();
     const isSafari = /^((?!chrome|chromium|crios|android|edg|opr).)*safari/i.test(
       navigator.userAgent,
     );
     let pulseTimer: number | undefined;
+    let pulseFrame = 0;
     let arrowPolygon: string | null = null;
     let dotPolygon: string | null = null;
     let actionState = false;
     let hiddenState = false;
+    let lastTarget: Element | null = null;
+
     cursor.dataset.safari = String(isSafari);
     root.classList.add("custom-cursor-enabled");
     root.classList.toggle("safari-engine", isSafari);
 
-    void loadCursorPolygons(controller.signal)
-      .then((polygons) => {
-        arrowPolygon = polygons.arrow;
-        dotPolygon = polygons.dot;
-        shape.style.setProperty(
-          "--custom-cursor-clip",
-          cursor.dataset.action === "true" ? dotPolygon : arrowPolygon,
-        );
-      })
-      .catch(() => {
-        // Keep the CSS fallback if the editable source is temporarily invalid.
-      });
+    try {
+      const polygons = getCursorPolygons();
+      arrowPolygon = polygons.arrow;
+      dotPolygon = polygons.dot;
+      shape.style.setProperty(
+        "--custom-cursor-clip",
+        cursor.dataset.action === "true" ? dotPolygon : arrowPolygon,
+      );
+    } catch {
+      // Keep the CSS fallback if SVG geometry sampling fails.
+    }
 
     const updateTarget = (target: EventTarget | null) => {
-      if (!(target instanceof Element)) return;
-      const isAction = !target.closest(ARROW_SELECTOR)
-        && Boolean(target.closest(ACTION_SELECTOR));
+      if (!(target instanceof Element) || target === lastTarget) return;
+      lastTarget = target;
+
+      const isAction =
+        !target.closest(ARROW_SELECTOR) && Boolean(target.closest(ACTION_SELECTOR));
       const isHidden = Boolean(target.closest(TEXT_SELECTOR));
 
       if (hiddenState !== isHidden) {
@@ -179,13 +177,12 @@ export function CustomCursor() {
     };
 
     const hideCursor = () => {
+      lastTarget = null;
       cursor.dataset.visible = "false";
       cursor.dataset.pressed = "false";
     };
+
     const handleMove = (event: PointerEvent) => {
-      // Safari can omit pointerleave when the pointer crosses from the page
-      // into browser chrome. Its last pointermove lands exactly on a viewport
-      // edge, so do not leave the custom cursor parked at that coordinate.
       const isAtViewportEdge =
         event.clientX <= 0 ||
         event.clientY <= 0 ||
@@ -200,6 +197,7 @@ export function CustomCursor() {
       cursor.dataset.visible = "true";
       updateTarget(event.target);
     };
+
     const handleOver = (event: PointerEvent) => updateTarget(event.target);
     const handleViewportExit = (event: PointerEvent | MouseEvent) => {
       if (event.relatedTarget === null) hideCursor();
@@ -211,18 +209,22 @@ export function CustomCursor() {
       cursor.dataset.pressed = "true";
       const target = event.target;
       if (
-        !(target instanceof Element)
-        || target.closest(ARROW_SELECTOR)
-        || !target.closest(ACTION_SELECTOR)
-      ) return;
+        !(target instanceof Element) ||
+        target.closest(ARROW_SELECTOR) ||
+        !target.closest(ACTION_SELECTOR)
+      ) {
+        return;
+      }
 
       window.clearTimeout(pulseTimer);
+      window.cancelAnimationFrame(pulseFrame);
       cursor.classList.remove("custom-cursor--pulsing");
-      void cursor.offsetWidth;
-      cursor.classList.add("custom-cursor--pulsing");
-      pulseTimer = window.setTimeout(() => {
-        cursor.classList.remove("custom-cursor--pulsing");
-      }, 420);
+      pulseFrame = window.requestAnimationFrame(() => {
+        cursor.classList.add("custom-cursor--pulsing");
+        pulseTimer = window.setTimeout(() => {
+          cursor.classList.remove("custom-cursor--pulsing");
+        }, 420);
+      });
     };
     const handleUp = () => {
       cursor.dataset.pressed = "false";
@@ -239,8 +241,8 @@ export function CustomCursor() {
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
-      controller.abort();
       window.clearTimeout(pulseTimer);
+      window.cancelAnimationFrame(pulseFrame);
       window.removeEventListener("pointermove", handleMove);
       document.removeEventListener("pointerover", handleOver);
       document.removeEventListener("pointerleave", hideCursor);
@@ -250,7 +252,7 @@ export function CustomCursor() {
       window.removeEventListener("blur", hideCursor);
       window.removeEventListener("pagehide", hideCursor);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
-      root.classList.remove("safari-engine");
+      root.classList.remove("custom-cursor-enabled", "safari-engine");
     };
   }, []);
 

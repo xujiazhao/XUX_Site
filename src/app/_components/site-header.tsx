@@ -227,6 +227,8 @@ export function SiteHeader({ lang }: Props) {
           <img
             src="/favicon/favicon.svg"
             alt=""
+            width={20}
+            height={20}
             className="h-5 w-5 transition-[filter] duration-300 ease-out dark:invert"
           />
           <span

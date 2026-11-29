@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { Post } from "@/interfaces/post";
+import type { PostSummary } from "@/lib/api";
 import { CoverImage } from "./cover-image";
 import { ExpandableToggleButton } from "./expandable-toggle-button";
 import { useExpandableGrid } from "./use-expandable-grid";
 
 type Props = {
-  creations: Post[];
+  creations: PostSummary[];
   lang: string;
   isEn: boolean;
 };
@@ -31,7 +31,7 @@ export function CreationSection({ creations, lang, isEn }: Props) {
     (post) => post.skill?.includes("Archive")
   );
 
-  const renderCard = (post: Post, isArchived = false) => {
+  const renderCard = (post: PostSummary, isArchived = false) => {
     const href = `/${lang}/creation/${post.slug}`;
     return (
       <Link
@@ -44,7 +44,7 @@ export function CreationSection({ creations, lang, isEn }: Props) {
           <CoverImage
             src={post.coverImage || post.firstImage || ""}
             alt={post.title}
-            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+            sizes="(min-width: 1280px) 310px, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
           />
         )}
         <div className="homepage-media-caption">

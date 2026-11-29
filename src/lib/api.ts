@@ -3,6 +3,9 @@ import { isLanguage } from "@/lib/i18n";
 import fs from "fs";
 import matter from "gray-matter";
 import { join } from "path";
+import { cache } from "react";
+
+export type PostSummary = Omit<Post, "content">;
 
 const contentDirectory = join(process.cwd(), "content");
 const SAFE_SLUG = /^[a-z0-9][a-z0-9-]*$/;
@@ -53,82 +56,104 @@ function asStringArray(value: unknown): string[] {
     : [];
 }
 
-export function getSlugs(collection: ContentCollection, lang: string): string[] {
-  if (!isLanguage(lang)) return [];
-
-  const langDir = join(contentDirectory, lang, collection);
-  const sharedDir = join(contentDirectory, collection);
-
-  if (HYBRID_COLLECTIONS.has(collection)) {
-    const langSlugs = getMarkdownSlugs(langDir);
-    const sharedSlugs = getMarkdownSlugs(sharedDir);
-    const langSet = new Set(langSlugs);
-    return [...langSlugs, ...sharedSlugs.filter((slug) => !langSet.has(slug))];
-  }
-
-  return getMarkdownSlugs(langDir);
-}
-
-export function getItemBySlug(
+function resolveItemPath(
   collection: ContentCollection,
-  slug: string,
+  realSlug: string,
   lang: string,
-): Post | null {
-  const realSlug = slug.replace(/\.md$/, "");
+): string | null {
   if (!isLanguage(lang) || !SAFE_SLUG.test(realSlug)) return null;
 
-  let fullPath: string;
   if (HYBRID_COLLECTIONS.has(collection)) {
     const langPath = join(contentDirectory, lang, collection, `${realSlug}.md`);
+    if (fs.existsSync(langPath)) return langPath;
     const sharedPath = join(contentDirectory, collection, `${realSlug}.md`);
-    fullPath = fs.existsSync(langPath) ? langPath : sharedPath;
-  } else {
-    fullPath = join(contentDirectory, lang, collection, `${realSlug}.md`);
+    return fs.existsSync(sharedPath) ? sharedPath : null;
   }
-  
-  if (!fs.existsSync(fullPath)) return null;
 
-  const fileContents = fs.readFileSync(fullPath, "utf8");
-  const { data, content } = matter(fileContents);
-  const lastModified = fs.statSync(fullPath).mtime;
-  const coverImage = asString(data.coverImage);
-  const ogImageUrl =
-    typeof data.ogImage?.url === "string" ? data.ogImage.url : coverImage;
-
-  const post: Post = {
-    slug: realSlug,
-    title: asString(data.title, "Untitled"),
-    date: normalizeDate(data.date, lastModified),
-    coverImage,
-    excerpt: asString(data.excerpt),
-    ogImage: { url: ogImageUrl },
-    content,
-    preview: data.preview === true,
-    intro: asString(data.intro),
-    location: asString(data.location),
-    dateRange: asString(data.dateRange),
-    type: asString(data.type),
-    sorting: typeof data.sorting === "number" ? data.sorting : 0,
-    area: asStringArray(data.area),
-    skill: asStringArray(data.skill),
-    favicon: asString(data.favicon),
-    firstImage: (() => {
-      const match = content.match(/!\[.*?\]\((.*?)\)/);
-      return coverImage || match?.[1] || "";
-    })(),
-    lastModified: lastModified.toISOString(),
-  };
-
-  return post;
+  const langPath = join(contentDirectory, lang, collection, `${realSlug}.md`);
+  return fs.existsSync(langPath) ? langPath : null;
 }
 
-export function getAllItems(collection: ContentCollection, lang: string): Post[] {
-  const slugs = getSlugs(collection, lang);
-  return slugs
-    .map((slug) => getItemBySlug(collection, slug, lang))
-    .filter((post): post is Post => post !== null)
-    .sort((a, b) => {
-      const dateDifference = Date.parse(b.date) - Date.parse(a.date);
-      return dateDifference || a.slug.localeCompare(b.slug);
-    });
-}
+export const hasItem = cache(
+  (collection: ContentCollection, slug: string, lang: string): boolean => {
+    const realSlug = slug.replace(/\.md$/, "");
+    return resolveItemPath(collection, realSlug, lang) !== null;
+  },
+);
+
+export const getSlugs = cache(
+  (collection: ContentCollection, lang: string): string[] => {
+    if (!isLanguage(lang)) return [];
+
+    const langDir = join(contentDirectory, lang, collection);
+    const sharedDir = join(contentDirectory, collection);
+
+    if (HYBRID_COLLECTIONS.has(collection)) {
+      const langSlugs = getMarkdownSlugs(langDir);
+      const sharedSlugs = getMarkdownSlugs(sharedDir);
+      const langSet = new Set(langSlugs);
+      return [...langSlugs, ...sharedSlugs.filter((slug) => !langSet.has(slug))];
+    }
+
+    return getMarkdownSlugs(langDir);
+  },
+);
+
+export const getItemBySlug = cache(
+  (collection: ContentCollection, slug: string, lang: string): Post | null => {
+    const realSlug = slug.replace(/\.md$/, "");
+    const fullPath = resolveItemPath(collection, realSlug, lang);
+    if (!fullPath) return null;
+
+    const fileContents = fs.readFileSync(fullPath, "utf8");
+    const { data, content } = matter(fileContents);
+    const lastModified = fs.statSync(fullPath).mtime;
+    const coverImage = asString(data.coverImage);
+    const ogImageUrl =
+      typeof data.ogImage?.url === "string" ? data.ogImage.url : coverImage;
+
+    const post: Post = {
+      slug: realSlug,
+      title: asString(data.title, "Untitled"),
+      date: normalizeDate(data.date, lastModified),
+      coverImage,
+      excerpt: asString(data.excerpt),
+      ogImage: { url: ogImageUrl },
+      content,
+      preview: data.preview === true,
+      intro: asString(data.intro),
+      location: asString(data.location),
+      dateRange: asString(data.dateRange),
+      type: asString(data.type),
+      sorting: typeof data.sorting === "number" ? data.sorting : 0,
+      area: asStringArray(data.area),
+      skill: asStringArray(data.skill),
+      favicon: asString(data.favicon),
+      firstImage: (() => {
+        const match = content.match(/!\[.*?\]\((.*?)\)/);
+        return coverImage || match?.[1] || "";
+      })(),
+      lastModified: lastModified.toISOString(),
+    };
+
+    return post;
+  },
+);
+
+export const getAllItems = cache(
+  (collection: ContentCollection, lang: string): Post[] => {
+    const slugs = getSlugs(collection, lang);
+    return slugs
+      .map((slug) => getItemBySlug(collection, slug, lang))
+      .filter((post): post is Post => post !== null)
+      .sort((a, b) => {
+        const dateDifference = Date.parse(b.date) - Date.parse(a.date);
+        return dateDifference || a.slug.localeCompare(b.slug);
+      });
+  },
+);
+
+export const getAllItemSummaries = cache(
+  (collection: ContentCollection, lang: string): PostSummary[] =>
+    getAllItems(collection, lang).map(({ content: _content, ...summary }) => summary),
+);

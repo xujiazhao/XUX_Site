@@ -1,8 +1,10 @@
 import { getAllResumes } from "@resume/lib/resume-api";
 import markdownToHtml from "@/lib/markdownToHtml";
 import { ResumeViewer } from "@resume/components/resume-viewer";
+import { CMS_NAME, SITE_URL } from "@/lib/constants";
 import type { Metadata } from "next";
 import { getPageAlternates, getPageSocialMetadata } from "@/lib/seo";
+import "@resume/resume.css";
 
 export async function generateMetadata({
   params,
@@ -28,9 +30,9 @@ export async function generateMetadata({
 async function getProcessedResumes(lang: string) {
   const resumes = getAllResumes(lang);
   return Promise.all(
-    resumes.map(async (r) => ({
-      ...r,
-      htmlContent: await markdownToHtml(r.content, { mediaSkeleton: false }),
+    resumes.map(async ({ content, ...meta }) => ({
+      ...meta,
+      htmlContent: await markdownToHtml(content, { mediaSkeleton: false }),
     }))
   );
 }
@@ -41,10 +43,49 @@ export default async function ResumePage({
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
+  const isEn = lang === "en";
   const currentResumes = await getProcessedResumes(lang);
+  const pageUrl = `${SITE_URL}/${lang}/resume`;
+
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "@id": `${pageUrl}#profile`,
+      url: pageUrl,
+      name: isEn ? "Jiazhao Xu — Resume" : "许嘉昭 — 简历",
+      inLanguage: isEn ? "en" : "zh-CN",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      mainEntity: { "@id": `${SITE_URL}/#person` },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: isEn ? CMS_NAME : "许嘉昭",
+          item: `${SITE_URL}/${lang}`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: isEn ? "Resume" : "简历",
+          item: pageUrl,
+        },
+      ],
+    },
+  ];
 
   return (
     <main className="resume-page" data-page-language={lang}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <ResumeViewer
         variants={currentResumes}
         lang={lang}

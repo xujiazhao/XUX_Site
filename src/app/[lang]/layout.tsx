@@ -10,7 +10,6 @@ import {
 } from "@/lib/constants";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/app/_components/site-header";
-import { ChatWidget } from "@/app/_components/chat-widget";
 import { DocumentShell } from "@/app/_components/document-shell";
 import { LanguageTransition } from "@/app/_components/language-transition";
 import { NavigationTransitionController } from "@/app/_components/page-loader";
@@ -95,7 +94,12 @@ export async function generateMetadata({
         "max-video-preview": -1,
       },
     },
-    alternates: getPageAlternates(lang),
+    alternates: {
+      ...getPageAlternates(lang),
+      types: {
+        "application/rss+xml": `${SITE_URL}/feed.xml`,
+      },
+    },
   };
 }
 
@@ -122,7 +126,6 @@ export default async function RootLayout({
           {children}
         </div>
         <Footer lang={lang} />
-        <ChatWidget lang={lang} />
       </LanguageTransition>
     </DocumentShell>
   );

@@ -14,10 +14,10 @@ const config: Config = {
       fontFamily: {
         sans: [
           'var(--font-geist-sans)',
-          '"Noto Sans SC Variable"',
           '-apple-system',
           'BlinkMacSystemFont',
           '"PingFang SC"',
+          '"Hiragino Sans GB"',
           '"Microsoft YaHei"',
           '"Segoe UI"',
           'sans-serif',
