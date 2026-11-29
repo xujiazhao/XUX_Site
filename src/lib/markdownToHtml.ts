@@ -1,19 +1,12 @@
 import { remark } from "remark";
 import html from "remark-html";
 import remarkGfm from "remark-gfm";
+import { escapeHtml } from "@/lib/html";
 import { getPublicImageDimensions } from "@/lib/image-dimensions";
 
 type MarkdownOptions = {
   mediaSkeleton?: boolean;
 };
-
-function escapeHtml(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
 
 /**
  * Fix CJK bold (`**text**` adjacent to CJK punctuation doesn't parse in CommonMark)
@@ -85,11 +78,6 @@ export default async function markdownToHtml(
       return gridHtml;
     },
   );
-
-  // Legacy support: simple :::columns-N / ::: syntax
-  processed = processed
-    .replace(/^:::columns-(\d+)\s*$/gm, '<div class="md-columns-$1">')
-    .replace(/^:::\s*$/gm, "</div>");
 
   // Pre-process <aside> blocks: structure into icon + content
   processed = processed.replace(

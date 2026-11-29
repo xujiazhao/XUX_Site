@@ -2,7 +2,6 @@
 
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { usePathname } from "next/navigation";
 import { RiChatSmile3Line, RiCloseLine, RiSendPlane2Line } from "react-icons/ri";
 import { ChatMessageContent } from "./chat-message-content";
 
@@ -46,9 +45,6 @@ async function requestChatReply(
 
 export function ChatWidget({ lang }: Props) {
   const isEn = lang === "en";
-  const pathname = usePathname();
-  // Only show on homepage (e.g. /en or /zh)
-  const isHomePage = pathname === `/${lang}` || pathname === `/${lang}/`;
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -224,7 +220,6 @@ export function ChatWidget({ lang }: Props) {
   }, [isOpen]);
 
   if (!mounted) return null;
-  if (!isHomePage) return null;
 
   return (
     <>

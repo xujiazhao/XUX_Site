@@ -109,7 +109,7 @@ export function SelfIntro({ lang }: Props) {
         <h1 className="text-5xl md:text-8xl font-bold tracking-tighter leading-tight md:pr-8 mb-2">
           {isEn ? "Jiazhao Xu" : "许嘉昭"}
         </h1>
-        <p className="mb-8 whitespace-nowrap text-[clamp(0.875rem,4.5vw,1.5rem)] tracking-tight text-[#B85D00] dark:text-[#EE9933] md:text-3xl">
+        <p className="mb-8 whitespace-nowrap text-[clamp(0.875rem,4.5vw,1.5rem)] tracking-tight text-[#EE9933] md:text-3xl">
           <span className="sr-only">
             {isEn
               ? "Full-stack Designer, UI Designer, AI-native Coder & Educator"

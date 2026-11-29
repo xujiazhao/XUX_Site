@@ -937,37 +937,6 @@ html[data-language-transition-running] [data-language-transition-floating] {
   margin: 0;
 }
 
-/* Markdown columns layout (legacy) */
-.md-columns-1 {
-  @apply grid grid-cols-1 gap-4 my-6;
-}
-
-.md-columns-2 {
-  @apply grid grid-cols-1 md:grid-cols-2 gap-4 my-6;
-}
-
-.md-columns-3 {
-  @apply grid grid-cols-1 md:grid-cols-3 gap-4 my-6;
-}
-
-.md-columns-4 {
-  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 my-6;
-}
-
-.md-columns-1 > p,
-.md-columns-2 > p,
-.md-columns-3 > p,
-.md-columns-4 > p {
-  @apply my-0;
-}
-
-.md-columns-1 figure,
-.md-columns-2 figure,
-.md-columns-3 figure,
-.md-columns-4 figure {
-  @apply my-0;
-}
-
 /* Typing dots animation for chat */
 @keyframes typing-dots {
   0% { content: ''; }
@@ -993,17 +962,8 @@ html[data-language-transition-running] [data-language-transition-floating] {
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes fade-out {
-  from { opacity: 1; transform: translateY(0); }
-  to { opacity: 0; transform: translateY(8px); }
-}
-
 .animate-fade-in {
   animation: fade-in 300ms ease-out both;
-}
-
-.animate-fade-out {
-  animation: fade-out 250ms ease-in both;
 }
 
 /* Media skeleton loading state */

@@ -1,4 +1,3 @@
-
 export type Post = {
   slug: string;
   title: string;
@@ -9,8 +8,6 @@ export type Post = {
     url: string;
   };
   content: string;
-  preview?: boolean;
-  // New fields
   intro?: string;
   location?: string;
   dateRange?: string;
@@ -20,5 +17,4 @@ export type Post = {
   skill?: string[];
   favicon?: string;
   firstImage?: string;
-  lastModified: string;
 };

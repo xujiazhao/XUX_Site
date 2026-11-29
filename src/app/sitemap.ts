@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
-import { CONTENT_COLLECTIONS, getAllItems, getSlugs } from "@/lib/api";
+import { CONTENT_COLLECTIONS, getSlugs } from "@/lib/api";
 import { SITE_URL } from "@/lib/constants";
 import { LANGUAGES } from "@/lib/i18n";
 import { getPageAlternates } from "@/lib/seo";
@@ -25,13 +25,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   for (const collection of CONTENT_COLLECTIONS) {
-    const slugs = Object.fromEntries(
+    const slugsByLang = Object.fromEntries(
       LANGUAGES.map((lang) => [lang, new Set(getSlugs(collection, lang))]),
     );
     for (const lang of LANGUAGES) {
-      for (const item of getAllItems(collection, lang)) {
-        const path = `/${collection}/${item.slug}`;
-        const availableLanguages = LANGUAGES.filter((language) => slugs[language].has(item.slug));
+      for (const slug of slugsByLang[lang]) {
+        const path = `/${collection}/${slug}`;
+        const availableLanguages = LANGUAGES.filter((language) =>
+          slugsByLang[language].has(slug),
+        );
         entries.push({
           url: `${SITE_URL}/${lang}${path}`,
           // Filesystem mtimes change on deployment; omit lastmod until content

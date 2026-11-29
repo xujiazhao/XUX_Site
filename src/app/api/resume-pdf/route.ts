@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getResumeByVariant } from "@resume/lib/resume-api";
+import { escapeHtml } from "@/lib/html";
 import markdownToHtml from "@/lib/markdownToHtml";
 import chromium from "@sparticuz/chromium";
 import puppeteer from "puppeteer-core";
@@ -51,14 +52,6 @@ const MIME_BY_EXT: Record<string, string> = {
 const inFlightGenerations = new Map<string, Promise<Buffer>>();
 
 let geistFontCss: string | null = null;
-
-function escapeHtml(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
 
 function getGeistFontCss(): string {
   if (geistFontCss) return geistFontCss;

@@ -1,8 +1,10 @@
 import Container from "@/app/_components/container";
+import { ProjectCard } from "@/app/_components/content-cards";
 import { CoverImage } from "@/app/_components/cover-image";
 import DateFormatter from "@/app/_components/date-formatter";
 import { ExperienceGrid } from "@/app/_components/experience-grid";
 import { getAllItemSummaries, type ContentCollection } from "@/lib/api";
+import { COLLECTION_META } from "@/lib/collections";
 import { CMS_NAME, SITE_URL } from "@/lib/constants";
 import { getLanguage } from "@/lib/i18n";
 import { getPageAlternates, getPageSocialMetadata } from "@/lib/seo";
@@ -10,57 +12,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { RiBriefcaseLine } from "react-icons/ri";
 
-type CollectionCopy = {
-  titleEn: string;
-  titleZh: string;
-  descriptionEn: string;
-  descriptionZh: string;
-};
-
-const COLLECTION_COPY: Record<ContentCollection, CollectionCopy> = {
-  project: {
-    titleEn: "Projects",
-    titleZh: "项目",
-    descriptionEn:
-      "Selected AI, content platform, fintech, and Web3 product design case studies by Jiazhao Xu.",
-    descriptionZh:
-      "许嘉昭的 AI、内容生态、金融科技与 Web3 产品设计及开发案例合集。",
-  },
-  experience: {
-    titleEn: "Experience",
-    titleZh: "经历",
-    descriptionEn:
-      "Work, education, and leadership experience across ONE2X, Microsoft, Ant International, Tsinghua MBA, INSEAD, and ArtCenter.",
-    descriptionZh:
-      "许嘉昭在 ONE2X、微软、蚂蚁国际、清华全球 MBA、INSEAD 与 ArtCenter 的工作与教育经历。",
-  },
-  writing: {
-    titleEn: "Writing",
-    titleZh: "写作",
-    descriptionEn:
-      "Essays, product teardowns, and design thinking notes on AI, fintech UX, design tools, and craft by Jiazhao Xu.",
-    descriptionZh:
-      "许嘉昭关于 AI、支付与金融科技体验、设计工具及产品思考的长文与案例分析合集。",
-  },
-  creation: {
-    titleEn: "Creations",
-    titleZh: "创作",
-    descriptionEn:
-      "AI prototypes, brand identity, industrial design, packaging, and creative explorations by Jiazhao Xu.",
-    descriptionZh:
-      "许嘉昭的 AI 原型、品牌视觉、工业与包装设计及早期视觉创作合集。",
-  },
-};
-
 export function getCollectionIndexMetadata(
   collection: ContentCollection,
   requestedLanguage: string,
 ): Metadata {
   const lang = getLanguage(requestedLanguage);
   const isEn = lang === "en";
-  const copy = COLLECTION_COPY[collection];
-  const title = isEn ? copy.titleEn : copy.titleZh;
-  const description = isEn ? copy.descriptionEn : copy.descriptionZh;
+  const meta = COLLECTION_META[collection];
+  const title = isEn ? meta.pluralEn : meta.pluralZh;
+  const description = isEn ? meta.descriptionEn : meta.descriptionZh;
   const path = `/${collection}`;
 
   return {
@@ -80,9 +40,9 @@ export function CollectionIndexPage({
 }) {
   const lang = getLanguage(requestedLanguage);
   const isEn = lang === "en";
-  const copy = COLLECTION_COPY[collection];
-  const title = isEn ? copy.titleEn : copy.titleZh;
-  const description = isEn ? copy.descriptionEn : copy.descriptionZh;
+  const meta = COLLECTION_META[collection];
+  const title = isEn ? meta.pluralEn : meta.pluralZh;
+  const description = isEn ? meta.descriptionEn : meta.descriptionZh;
 
   let items = getAllItemSummaries(collection, lang);
   if (collection === "project" || collection === "experience") {
@@ -171,49 +131,13 @@ export function CollectionIndexPage({
           {collection === "project" && (
             <div className="homepage-media-breakout homepage-project-grid grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
               {items.map((post, index) => (
-                <Link
+                <ProjectCard
                   key={post.slug}
-                  href={`/${lang}/project/${post.slug}`}
-                  className="group block"
-                >
-                  {post.coverImage ? (
-                    <CoverImage
-                      src={post.coverImage}
-                      alt={post.title}
-                      priority={index < 3}
-                      sizes="(min-width: 1280px) 416px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    />
-                  ) : (
-                    <div className="overflow-hidden rounded-[24px] sm:rounded-[48px]">
-                      <div className="aspect-video w-full bg-neutral-100 dark:bg-neutral-900" />
-                    </div>
-                  )}
-                  <div className="homepage-media-caption mt-2">
-                    <div className="flex items-center gap-1.5">
-                      {post.favicon && (
-                        <img
-                          src={post.favicon}
-                          alt=""
-                          loading="lazy"
-                          decoding="async"
-                          width={16}
-                          height={16}
-                          className={`h-4 w-4 flex-shrink-0 ${
-                            post.favicon.includes("/appleicon.") ? "dark:invert" : ""
-                          }`}
-                        />
-                      )}
-                      <h2 className="text-base font-semibold leading-snug group-hover:underline">
-                        {post.title}
-                      </h2>
-                    </div>
-                    {(post.intro || post.excerpt) && (
-                      <p className="mt-1 line-clamp-2 text-sm text-neutral-500 dark:text-neutral-400">
-                        {post.intro || post.excerpt}
-                      </p>
-                    )}
-                  </div>
-                </Link>
+                  post={post}
+                  lang={lang}
+                  priority={index < 3}
+                  headingAs="h2"
+                />
               ))}
             </div>
           )}

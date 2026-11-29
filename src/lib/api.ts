@@ -34,7 +34,7 @@ function getMarkdownSlugs(directory: string): string[] {
     .sort();
 }
 
-function normalizeDate(value: unknown, fallback: Date): string {
+function normalizeDate(value: unknown, getFallback: () => Date): string {
   if (value instanceof Date && !Number.isNaN(value.getTime())) {
     return value.toISOString();
   }
@@ -43,7 +43,7 @@ function normalizeDate(value: unknown, fallback: Date): string {
     return value;
   }
 
-  return fallback.toISOString();
+  return getFallback().toISOString();
 }
 
 function asString(value: unknown, fallback = ""): string {
@@ -107,7 +107,6 @@ export const getItemBySlug = cache(
 
     const fileContents = fs.readFileSync(fullPath, "utf8");
     const { data, content } = matter(fileContents);
-    const lastModified = fs.statSync(fullPath).mtime;
     const coverImage = asString(data.coverImage);
     const ogImageUrl =
       typeof data.ogImage?.url === "string" ? data.ogImage.url : coverImage;
@@ -115,12 +114,11 @@ export const getItemBySlug = cache(
     const post: Post = {
       slug: realSlug,
       title: asString(data.title, "Untitled"),
-      date: normalizeDate(data.date, lastModified),
+      date: normalizeDate(data.date, () => fs.statSync(fullPath).mtime),
       coverImage,
       excerpt: asString(data.excerpt),
       ogImage: { url: ogImageUrl },
       content,
-      preview: data.preview === true,
       intro: asString(data.intro),
       location: asString(data.location),
       dateRange: asString(data.dateRange),
@@ -133,7 +131,6 @@ export const getItemBySlug = cache(
         const match = content.match(/!\[.*?\]\((.*?)\)/);
         return coverImage || match?.[1] || "";
       })(),
-      lastModified: lastModified.toISOString(),
     };
 
     return post;

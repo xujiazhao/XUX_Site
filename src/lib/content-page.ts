@@ -1,24 +1,11 @@
 import type { ContentCollection } from "@/lib/api";
 import { getSlugs, getItemBySlug, hasItem } from "@/lib/api";
+import { COLLECTION_META } from "@/lib/collections";
 import { CMS_NAME } from "@/lib/constants";
 import { getPageAlternates, getPageSocialMetadata } from "@/lib/seo";
 import { LANGUAGES } from "@/lib/i18n";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-
-const COLLECTION_LABELS: Record<ContentCollection, string> = {
-  creation: "Creation",
-  experience: "Experience",
-  project: "Project",
-  writing: "Writing",
-};
-
-const COLLECTION_LABELS_ZH: Record<ContentCollection, string> = {
-  creation: "创作",
-  experience: "经历",
-  project: "项目",
-  writing: "写作",
-};
 
 export function getContentMetadata(
   collection: ContentCollection,
@@ -28,12 +15,13 @@ export function getContentMetadata(
   const post = getItemBySlug(collection, slug, lang);
   if (!post) notFound();
 
+  const meta = COLLECTION_META[collection];
   const description =
     post.intro ||
     post.excerpt ||
     (lang === "zh"
-      ? `${post.title}｜许嘉昭的${COLLECTION_LABELS_ZH[collection]}`
-      : `${post.title} – ${COLLECTION_LABELS[collection]} by ${CMS_NAME}`);
+      ? `${post.title}｜许嘉昭的${meta.singularZh}`
+      : `${post.title} – ${meta.singularEn} by ${CMS_NAME}`);
 
   const path = `/${collection}/${post.slug}`;
   const availableLanguages = LANGUAGES.filter((language) =>

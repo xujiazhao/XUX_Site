@@ -5,6 +5,7 @@ import { PostBody } from "@/app/_components/post-body";
 import { PostHeader } from "@/app/_components/post-header";
 import type { ContentCollection } from "@/lib/api";
 import { getItemBySlug } from "@/lib/api";
+import { COLLECTION_META } from "@/lib/collections";
 import markdownToHtml from "@/lib/markdownToHtml";
 import { notFound } from "next/navigation";
 
@@ -12,13 +13,6 @@ type Props = {
   collection: ContentCollection;
   lang: string;
   slug: string;
-};
-
-const COLLECTION_NAMES: Record<ContentCollection, { en: string; zh: string }> = {
-  project: { en: "Projects", zh: "项目" },
-  experience: { en: "Experience", zh: "经历" },
-  writing: { en: "Writing", zh: "写作" },
-  creation: { en: "Creations", zh: "创作" },
 };
 
 export async function ContentDetailPage({ collection, lang, slug }: Props) {
@@ -86,7 +80,7 @@ export async function ContentDetailPage({ collection, lang, slug }: Props) {
       {
         "@type": "ListItem",
         position: 2,
-        name: isEn ? COLLECTION_NAMES[collection].en : COLLECTION_NAMES[collection].zh,
+        name: isEn ? COLLECTION_META[collection].pluralEn : COLLECTION_META[collection].pluralZh,
         item: `${SITE_URL}/${lang}/${collection}`,
       },
       {

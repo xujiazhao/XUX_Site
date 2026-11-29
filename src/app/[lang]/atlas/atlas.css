@@ -1,3 +1,8 @@
+/* Avoid compositing the global ambient backdrop underneath Atlas's own layer. */
+body:has(.personal-globe-page) > .ambient-backdrop {
+  display: none;
+}
+
 /* Personal globe: a lazy-mounted, low-power COBE canvas with DOM stories. */
 .personal-globe-page {
   position: fixed;
