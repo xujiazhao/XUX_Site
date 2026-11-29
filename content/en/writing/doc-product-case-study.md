@@ -7,7 +7,9 @@ type: "Case Study"
 <aside>
 ℹ️
 
-这份调研是我为了了解文档产品所做的简单了解。I made this to learn some well-designed doc products in the industry.
+I made this study to learn from some of the best-designed developer documentation products in the industry.
+
+This teardown compares developer hubs from Stripe, Adyen, Square, and Xendit across five core dimensions—documentation homepages, navigation architecture, API reference layout, search experience, and interactive explorers—highlighting patterns that lower integration friction.
 
 </aside>
 

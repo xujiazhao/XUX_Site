@@ -10,6 +10,8 @@ type: "Thinking"
 
 This article captures my thoughts on payment acceptance marks.
 
+Tracing acceptance marks from early Visa and MasterCard storefront decals to today's fragmented digital checkout screens, this essay examines how visual inconsistency erodes payment trust and distills practical design principles for building recognizable, scalable acceptance marks across diverse merchant environments.
+
 </aside>
 
 A Payment Acceptance Mark, as the name suggests, is a symbol that informs users in payment scenarios that a specific payment method is accepted. This concept took shape alongside the development of the bank card industry, gradually becoming one of the key vehicles for major banks and card networks to showcase their brands and drive payment adoption. For them, users need to be educated to understand "see the acceptance mark, pay with it."

@@ -10,6 +10,8 @@ type: "Thinking"
 
 This article was my thinking on Xiaomi’s smart home product. I had interned at Xiaomi’s eco-system department as an industrial designer back in 2018.
 
+Drawing on product-line analysis and my internship inside Xiaomi's ecosystem team, this piece examines how Xiaomi's hardware incubation model enables rapid iteration and affordability while creating brand fragmentation, choice overload, and software-hardware UX gaps—and outlines a more cohesive smart-home product vision.
+
 </aside>
 
 > **Xiaomi - a respectful pioneer in the industry**

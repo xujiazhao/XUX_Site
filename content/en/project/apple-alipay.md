@@ -8,7 +8,8 @@ favicon: "/assets/favicon/appleicon.webp"
 ---
 
 > **Build the best purchasing experience at AppStore**
-> 
+>
+> Across Greater China and Asia-Pacific, I optimized AppStore account-binding flows and redesigned Alipay's in-app Apple Zone—convincing Apple in 2022 to adopt MiniProgram format for the first time and aligning visual direction with Apple's WW MarCom team. The collaboration serves roughly 7M bound AppStore users and 1.3M daily active Apple Zone users.
 
 In the Greater China area, Alipay had built a strong relationship with Apple’s service, which includes the payment account in AppStore, members platform within AntGroup subordinary or invested wallets, like Alipay, AlipayHK, GCash, and so on.
 

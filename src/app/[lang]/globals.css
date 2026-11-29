@@ -19,6 +19,9 @@
 .markdown blockquote p {
   @apply my-0;
 }
+.markdown blockquote p + p {
+  @apply mt-2.5 text-base font-normal leading-relaxed text-neutral-600 dark:text-neutral-400;
+}
 .markdown blockquote strong {
   @apply font-semibold;
 }
@@ -147,6 +150,9 @@
 }
 .markdown .aside-content p {
   @apply my-0;
+}
+.markdown .aside-content p + p {
+  @apply text-base leading-relaxed text-neutral-600 dark:text-neutral-400;
 }
 @tailwind base;
 @tailwind components;

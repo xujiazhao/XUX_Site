@@ -9,6 +9,7 @@ favicon: "/assets/favicon/aqua-icon.webp"
 
 > Web3 全衍生品交易所
 >
+> 作为联合创始人，我端到端负责基于 Hyperliquid 构建的移动优先链上衍生品应用 AQUA Exchange，涵盖产品定义、UX 设计、前端开发与品牌营销。产品整合了加密资产与美股/大宗商品永续合约、名人与 AI 跟单、Hyperliquid Vaults、社交登录钱包与法币出入金，现已上线 iOS 与 Android。
 
 AQUA Exchange 是一款基于 [**Hyperliquid**](https://hyperliquid.xyz/) 构建的移动优先社交衍生品交易应用，将复杂的链上交易简化为一键式操作。作为联合创始人，我负责产品创意、UX 设计、前端开发和品牌营销。
 

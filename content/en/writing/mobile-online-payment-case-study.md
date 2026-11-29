@@ -10,6 +10,8 @@ type: "Case Study"
 
 This was the first payment industry research I conducted.
 
+This case study systematically benchmarks mobile checkout flows across leading Western and Southeast Asian platforms—including Uber Eats, Target, Walmart, Shopify, Zalora, Instacart, DoorDash, and Klarna—comparing bank card binding, vaulted wallets, redirect wallets, and BNPL across error handling, returning-user friction, and checkout conversion.
+
 </aside>
 
 ## Binding Bank Cards (Credit Cards) and Paying

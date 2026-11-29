@@ -8,7 +8,8 @@ favicon: "/assets/favicon/plusicon.webp"
 ---
 
 > **Pay beyond borders**
-> 
+>
+> For Ant Group's global payment network Alipay+, I designed and iterated on Online Payment, Offline Payment, and Auto Debit checkout flows backed by payment success rate (PSR) tracking and usability testing, while leading Alipay+'s public product showcase, cross-acquirer UX integration guidelines, acceptance mark generator, and key developer documentation workflows.
 
 Alipay+ is a global payment network by Ant Group. It connects merchants and customers all over the world, lets users pay with any partnered wallets at any partnered merchants. In a simple way, compared to Visa or MasterCard, Alipay+ is a smarter and much more digitized “Wallet Group”. Alipay+ is now the most important international product at Ant Group.
 

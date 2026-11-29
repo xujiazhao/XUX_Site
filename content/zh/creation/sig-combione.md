@@ -14,7 +14,8 @@ favicon: "/assets/favicon/SIG_logo.svg"
 </aside>
 
 > SIG Combibloc 康美包新一代纸包装方案
-> 
+>
+> 2019 年春季于 ArtCenter 与全球纸包灌装巨头 SIG 合作的工业设计赞助项目。团队围绕欧盟连体瓶盖法规、减少运输空隙、闭合压模线折叠生产、家庭组合装与适老化持握体验五大诉求，经过行业调研、四周折纸结构验证与商超实地测试，交付了 CombiGrip、CombiMax 等 6 套可量产的无菌纸包装与瓶口方案。
 
 ![](/assets/images/sig-combione/sig-combione-sig_cover1.webp)
 

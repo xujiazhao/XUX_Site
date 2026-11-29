@@ -8,7 +8,8 @@ favicon: "/assets/favicon/Bing icon.webp"
 ---
 
 > Help people break their information cocoons
-> 
+>
+> As my first product ownership area at Microsoft, I iterated on Bing's search news modules and immersive landing experiences through large-scale A/B experimentation to balance DAU growth with reading clarity. I also designed the News experience in Bing Chat (now Copilot), region-tailored layouts for Trending on Bing across CJK and Western markets, and Related News perspectives.
 
 Bing News was the first project I took over after joining Microsoft. It is an essential part of the Bing search engine. When users perform searches, all news-related modules and links are provided by our team.
 

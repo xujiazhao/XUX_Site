@@ -14,7 +14,8 @@ As proof that I was once an industrial designer…
 </aside>
 
 > SIG Combibloc's next-generation carton packaging solution
-> 
+>
+> A Spring 2019 ArtCenter industrial design project sponsored by global packaging leader SIG. Addressing EU tethered-cap regulations, shipping-volume efficiency, closed die-cut manufacturability, family multipacks, and ergonomic grip for elderly users, our team moved from industry research through four weeks of structural prototyping and supermarket testing to deliver six production-minded carton and cap concepts including CombiGrip and CombiMax.
 
 ![](/assets/images/sig-combione/sig-combione-sig_cover1.webp)
 
