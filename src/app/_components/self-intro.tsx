@@ -35,7 +35,7 @@ export function SelfIntro({ lang }: Props) {
   const [mobileMounted, setMobileMounted] = useState(false);
   const [mobileVisible, setMobileVisible] = useState(false);
 
-  const [showToast, setShowToast] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const openQR = useCallback(() => {
     setQrMounted(true);
@@ -57,10 +57,22 @@ export function SelfIntro({ lang }: Props) {
     setTimeout(() => setMobileMounted(false), ANIM_DURATION);
   }, []);
 
+  useEffect(() => {
+    if (!qrMounted && !mobileMounted) return;
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (qrMounted) closeQR();
+      if (mobileMounted) closeMobile();
+    };
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [qrMounted, mobileMounted, closeQR, closeMobile]);
+
   const [titleIndex, setTitleIndex] = useState(0);
   const [titleAnimationKey, setTitleAnimationKey] = useState(0);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const interval = setInterval(() => {
       if (document.documentElement.classList.contains("theme-switching")) return;
       setTitleIndex((prev) => (prev + 1) % ROTATING_TITLES.length);
@@ -80,11 +92,15 @@ export function SelfIntro({ lang }: Props) {
     }
   };
 
-  const handleCopyWeChat = () => {
-    navigator.clipboard.writeText("xux-ai");
+  const handleCopyWeChat = async () => {
+    try {
+      await navigator.clipboard.writeText("xux-ai");
+      setToastMessage(isEn ? "Copied!" : "已复制!");
+    } catch {
+      setToastMessage(isEn ? "WeChat ID: xux-ai" : "请手动复制微信号：xux-ai");
+    }
     closeMobile();
-    setShowToast(true);
-    setTimeout(() => setShowToast(false), 2000);
+    setTimeout(() => setToastMessage(null), 2000);
   };
 
   return (
@@ -93,19 +109,26 @@ export function SelfIntro({ lang }: Props) {
         <h1 className="text-5xl md:text-8xl font-bold tracking-tighter leading-tight md:pr-8 mb-2">
           {isEn ? "Jiazhao Xu" : "许嘉昭"}
         </h1>
-        <p className="mb-8 whitespace-nowrap text-[clamp(0.875rem,4.5vw,1.5rem)] tracking-tight md:text-3xl" style={{ color: '#EE9933' }}>
-          {prefixText}
-          <span className="inline-block" key={titleAnimationKey}>
-            {currentTitle.split("").map((char, index) => (
-              <span
-                key={`${char}-${index}`}
-                data-rotating-title-letter
-                className="inline-block animate-letter-bounce"
-                style={{ animationDelay: `${index * 40}ms` }}
-              >
-                {char === " " ? "\u00A0" : char}
-              </span>
-            ))}
+        <p className="mb-8 whitespace-nowrap text-[clamp(0.875rem,4.5vw,1.5rem)] tracking-tight text-[#B85D00] dark:text-[#EE9933] md:text-3xl">
+          <span className="sr-only">
+            {isEn
+              ? "Full-stack Designer, UI Designer, AI-native Coder & Educator"
+              : "全栈设计师、UI 设计师、AI 原生开发者与教育者"}
+          </span>
+          <span aria-hidden="true" data-rotating-title>
+            {prefixText}
+            <span className="inline-block" key={titleAnimationKey}>
+              {currentTitle.split("").map((char, index) => (
+                <span
+                  key={`${char}-${index}`}
+                  data-rotating-title-letter
+                  className="inline-block animate-letter-bounce"
+                  style={{ animationDelay: `${index * 40}ms` }}
+                >
+                  {char === " " ? "\u00A0" : char}
+                </span>
+              ))}
+            </span>
           </span>
         </p>
         <div className="text-lg leading-relaxed mb-4">
@@ -157,28 +180,38 @@ export function SelfIntro({ lang }: Props) {
       {qrMounted && createPortal(
         <div
           className={`fixed inset-0 z-[60] flex items-center justify-center transition-colors duration-200 ${
-            qrVisible ? 'bg-black/50' : 'bg-black/0'
+            qrVisible ? "bg-black/50" : "bg-black/0"
           }`}
           onClick={closeQR}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="wechat-qr-title"
         >
           <div
             className={`liquid-glass-panel mx-4 w-full max-w-xs rounded-[32px] p-6 transition-all duration-200 ${
-              qrVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+              qrVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"
             }`}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-semibold">{isEn ? "Scan to add WeChat" : "扫码添加微信"}</h3>
+              <h3 id="wechat-qr-title" className="text-lg font-semibold">
+                {isEn ? "Scan to add WeChat" : "扫码添加微信"}
+              </h3>
               <button
+                type="button"
                 onClick={closeQR}
+                aria-label={isEn ? "Close" : "关闭"}
                 className="text-xl leading-none text-neutral-400 transition-colors hover:text-neutral-600 dark:hover:text-neutral-200"
               >
-                <RiCloseLine />
+                <RiCloseLine aria-hidden="true" />
               </button>
             </div>
             <img
               src="/assets/functional-images/wechat-qr.webp"
               alt="WeChat QR Code"
+              width={1110}
+              height={1494}
+              decoding="async"
               className="w-full rounded-lg"
             />
             <p className="mt-3 text-center text-sm text-neutral-500 dark:text-neutral-400">WeChat ID: xux-ai</p>
@@ -191,28 +224,36 @@ export function SelfIntro({ lang }: Props) {
       {mobileMounted && createPortal(
         <div
           className={`fixed inset-0 z-[60] flex items-center justify-center transition-colors duration-200 ${
-            mobileVisible ? 'bg-black/50' : 'bg-black/0'
+            mobileVisible ? "bg-black/50" : "bg-black/0"
           }`}
           onClick={closeMobile}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="wechat-mobile-title"
         >
           <div
             className={`liquid-glass-panel mx-4 w-full max-w-xs rounded-[32px] p-6 transition-all duration-200 ${
-              mobileVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+              mobileVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"
             }`}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-semibold">{isEn ? "WeChat" : "微信"}</h3>
+              <h3 id="wechat-mobile-title" className="text-lg font-semibold">
+                {isEn ? "WeChat" : "微信"}
+              </h3>
               <button
+                type="button"
                 onClick={closeMobile}
+                aria-label={isEn ? "Close" : "关闭"}
                 className="text-xl leading-none text-neutral-400 transition-colors hover:text-neutral-600 dark:hover:text-neutral-200"
               >
-                <RiCloseLine />
+                <RiCloseLine aria-hidden="true" />
               </button>
             </div>
             <p className="mb-4 text-center text-base text-neutral-700 dark:text-neutral-300">WeChat ID: <span className="font-semibold">xux-ai</span></p>
             <button
-              onClick={handleCopyWeChat}
+              type="button"
+              onClick={() => void handleCopyWeChat()}
               className="liquid-glass-control liquid-glass-control--strong w-full rounded-xl py-2.5 text-sm font-medium text-neutral-900 transition-[background-color,box-shadow,transform] active:scale-[0.98] dark:text-neutral-100"
             >
               {isEn ? "Copy WeChat ID" : "复制 WeChat ID 到剪贴板"}
@@ -223,10 +264,10 @@ export function SelfIntro({ lang }: Props) {
       )}
 
       {/* Toast */}
-      {showToast && createPortal(
-        <div className="fixed bottom-20 left-0 right-0 z-[60] flex justify-center animate-fade-in">
+      {toastMessage && createPortal(
+        <div className="fixed bottom-20 left-0 right-0 z-[60] flex justify-center animate-fade-in" role="status" aria-live="polite">
           <div className="rounded-full bg-neutral-800 px-4 py-2 text-sm text-white shadow-lg dark:bg-neutral-100 dark:text-neutral-900">
-            {isEn ? "Copied!" : "已复制!"}
+            {toastMessage}
           </div>
         </div>,
         document.body
