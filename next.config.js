@@ -33,29 +33,6 @@ const sharedConfig = {
       "./node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2",
     ],
   },
-  async headers() {
-    return [
-      {
-        source: "/(.*)",
-        headers: SECURITY_HEADERS,
-      },
-      {
-        source: "/assets/:path*",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
-        ],
-      },
-      {
-        source: "/favicon/:path*",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=86400, stale-while-revalidate=31536000",
-          },
-        ],
-      },
-    ];
-  },
   async rewrites() {
     return [
       {
@@ -66,8 +43,39 @@ const sharedConfig = {
   },
 };
 
-module.exports = (phase) => ({
-  ...sharedConfig,
-  // NODE_ENV is not guaranteed to be set when this file is evaluated.
-  distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next-dev" : ".next",
-});
+module.exports = (phase) => {
+  const isDev = phase === PHASE_DEVELOPMENT_SERVER;
+  return {
+    ...sharedConfig,
+    // NODE_ENV is not guaranteed to be set when this file is evaluated.
+    distDir: isDev ? ".next-dev" : ".next",
+    async headers() {
+      const rules = [
+        {
+          source: "/(.*)",
+          headers: SECURITY_HEADERS,
+        },
+      ];
+      if (!isDev) {
+        rules.push(
+          {
+            source: "/assets/:path*",
+            headers: [
+              { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+            ],
+          },
+          {
+            source: "/favicon/:path*",
+            headers: [
+              {
+                key: "Cache-Control",
+                value: "public, max-age=86400, stale-while-revalidate=31536000",
+              },
+            ],
+          },
+        );
+      }
+      return rules;
+    },
+  };
+};

@@ -42,7 +42,7 @@ type: "思考"
 
 而随着支付电子化和电商行业的发展，支付受理标也要开始面对来自网页和手机页面的挑战，不同于有一整面玻璃和柜台的线下场景，线上页面寸土寸金，而如何在有效的页面容器里展示清楚自己的受理标识成为了一个难题，牺牲大的，像MasterCard最新版本的品牌直接拿掉了文字，还有如美国运通American Express一样牺牲自己品牌名称的操作，只为消费者可以一眼看出这是AMEX：
 
-![](/assets/images/payment-acceptance-mark-myth/支付受理标迷思-ezgif-1-909207c7da.gif)
+![](/assets/images/payment-acceptance-mark-myth/支付受理标迷思-ezgif-1-909207c7da.webp)
 
 值得一提的是，AmericanExpress最新的品牌设计方也是Pentagram（注）：[AMEX 品牌设计成果｜Pentagram](https://www.pentagram.com/work/american-express-1)
 

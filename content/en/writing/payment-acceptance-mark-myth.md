@@ -42,7 +42,7 @@ Among these, MasterCard has been particularly dedicated. Its latest 2019 brand i
 
 With the digitization of payments and the rise of e-commerce, acceptance marks now face challenges from web and mobile interfaces. Unlike offline scenarios with an entire glass storefront and counter, online real estate is precious. How to clearly display acceptance marks within limited page containers has become a challenge. Some have made big sacrifices — like MasterCard's latest brand dropping its wordmark entirely, or American Express sacrificing its full brand name so consumers can instantly recognize it as AMEX:
 
-![](/assets/images/payment-acceptance-mark-myth/支付受理标迷思-ezgif-1-909207c7da.gif)
+![](/assets/images/payment-acceptance-mark-myth/支付受理标迷思-ezgif-1-909207c7da.webp)
 
 It's worth noting that American Express's latest brand design was also by Pentagram: [AMEX Brand Design | Pentagram](https://www.pentagram.com/work/american-express-1)
 

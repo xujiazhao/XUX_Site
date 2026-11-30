@@ -33,7 +33,7 @@ favicon: "/assets/favicon/Bing icon.webp"
 
 ### 用户体验
 
-![新闻落地页（当用户检索“新闻”等关键词时触发）](/assets/images/bing-news/bing-news-Category_news.gif)
+![新闻落地页（当用户检索“新闻”等关键词时触发）](/assets/images/bing-news/bing-news-Category_news.webp)
 
 ![重大新闻事件落地页（当检索匹配到重大事件时触发）](/assets/images/bing-news/bing-news-Untitled_1.webp)
 

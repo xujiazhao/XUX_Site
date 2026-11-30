@@ -33,7 +33,7 @@ Due to business growth pressure, I changed the news title color from black to "B
 
 ### User Experience
 
-![News landing page (triggered when user search for “news” related queries)](/assets/images/bing-news/bing-news-Category_news.gif)
+![News landing page (triggered when user search for “news” related queries)](/assets/images/bing-news/bing-news-Category_news.webp)
 
 ![Impactful event landing page (triggered when query match a big event)](/assets/images/bing-news/bing-news-Untitled_1.webp)
 
