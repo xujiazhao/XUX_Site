@@ -2,7 +2,7 @@
 title: "Alipay+"
 date: "2026-02-16"
 intro: "Pay beyond borders"
-sorting: 3
+sorting: 2
 coverImage: "/assets/cover-image/Alipay+.webp"
 favicon: "/assets/favicon/plusicon.webp"
 ---

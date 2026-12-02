@@ -2,7 +2,7 @@
 title: "Pack Land"
 date: "2026-11-15"
 intro: "Self-operated physical TCG pack-opening platform"
-sorting: 5
+sorting: 4
 coverImage: "/assets/cover-image/PackLand.webp"
 favicon: "/assets/favicon/packland.svg"
 ---

@@ -2,7 +2,7 @@
 title: "Copilot Content Ecosystem"
 date: "2026-02-16"
 intro: "End to end content experience for AI"
-sorting: 6
+sorting: 7
 coverImage: "/assets/cover-image/Copilot.webp"
 favicon: "/assets/favicon/Copilot icon.webp"
 ---

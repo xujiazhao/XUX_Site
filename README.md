@@ -67,6 +67,20 @@ Content is managed via Markdown files with frontmatter. Use [Pages CMS](https://
 3. **Images** — Place images in `public/assets/images/{project-name}/`. Use `.webp` format for optimized loading. Convert from PNG if needed: `cwebp input.png -o output.webp -q 85`.
 4. **Chatbot prompt** — Update the `SYSTEM_PROMPT` in `src/app/api/chat/route.ts` when project or experience information changes.
 
+### Image Production Guidelines
+
+Bake framing directly into the exported `.webp` assets (rather than styling via CSS) to keep visual presentation consistent across the site and external previews:
+
+- **Article UI Screenshots (Figma Frame Spec)**:
+  - **Canvas width**: `2280px` standard (`2160px` inner screenshot width + `60px` padding on all four sides)
+  - **Background**: `#E0E0E0`
+  - **Inner corner radius**: 3 standard tiers — `16px` (compact/dense desktop windows), `32px` (standard desktop/web UI demos), `48px` (mobile app screenshots)
+  - **Drop shadow**: `#000000` at `15%` opacity, `X: 0`, `Y: 0`, `Blur: 20px` (equivalent to SVG `feGaussianBlur stdDeviation="10"`)
+  - **Format**: `.webp`
+  - **Helper script**: `node scripts/frame-screenshot.mjs <input> <output> --radius 32` (supports `--radius 16|32|48`)
+- **Project Cover Cards (`public/assets/cover-image/`)**:
+  - **Canvas**: `2048×1371`, background `#EEEEEE`, centered horizontal brand lockup, exported as `.webp`
+
 ### Content Ordering
 
 - **Projects & Experiences**: Ordered by the `sorting` field in frontmatter (descending — higher number appears first).

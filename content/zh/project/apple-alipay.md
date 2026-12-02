@@ -2,7 +2,7 @@
 title: "苹果 ✕ 支付宝"
 date: "2026-02-16"
 intro: "打造最好的 AppStore 支付体验"
-sorting: 2
+sorting: 1
 coverImage: "/assets/cover-image/AppleAlipay.webp"
 favicon: "/assets/favicon/appleicon.webp"
 ---

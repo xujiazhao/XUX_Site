@@ -2,7 +2,7 @@
 title: "Apple ✕ Alipay"
 date: "2026-02-16"
 intro: "Build the best purchasing experience at AppStore"
-sorting: 2
+sorting: 1
 coverImage: "/assets/cover-image/AppleAlipay.webp"
 favicon: "/assets/favicon/appleicon.webp"
 ---

@@ -2,7 +2,7 @@
 title: "Pack Land"
 date: "2026-11-15"
 intro: "自营实物集换式卡牌（TCG）抽卡平台"
-sorting: 5
+sorting: 4
 coverImage: "/assets/cover-image/PackLand.webp"
 favicon: "/assets/favicon/packland.svg"
 ---
