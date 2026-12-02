@@ -79,7 +79,7 @@ Bake framing directly into the exported `.webp` assets (rather than styling via 
   - **Format**: `.webp`
   - **Helper script**: `node scripts/frame-screenshot.mjs <input> <output> --radius 32` (supports `--radius 16|32|48`)
 - **Project Cover Cards (`public/assets/cover-image/`)**:
-  - **Canvas**: `2048×1371`, background `#EEEEEE`, centered horizontal brand lockup, exported as `.webp`
+  - **Canvas**: `2048×1371`, warm-tinted background `#EFEDE9` (`#EEEEEE` with subtle `#EE9933` brand tint, matching `rgb(239, 237, 233)` across all project cards), centered horizontal brand lockup, exported as `.webp`
 
 ### Content Ordering
 
