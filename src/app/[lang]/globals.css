@@ -401,6 +401,73 @@ body {
   margin-inline: calc(0px - var(--homepage-media-overhang));
 }
 
+/* Smoothly animatable mask properties for hover-reveal scrolling inside the
+   main 1200px column without ever changing element width (zero layout shift). */
+@property --reveal-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --fade-left-size {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --fade-right-size {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* Scrollable row whose scroll start & end snap to the 1200px main column,
+   softly masked at the main column's right edge by default, and smoothly
+   revealed into the right gutter on hover with zero horizontal layout shift. */
+.scroll-reveal-row {
+  --main-right-gutter: max(0px, calc((100vw - 1200px) / 2));
+  --reveal-progress: 0;
+  --mask-right-end: calc(100% - var(--main-right-gutter) * (1 - var(--reveal-progress)));
+  margin-right: calc(-1 * var(--main-right-gutter));
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0px,
+    #000 var(--fade-left-size, 0px),
+    #000 calc(var(--mask-right-end) - var(--fade-right-size, 0px)),
+    transparent var(--mask-right-end)
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0px,
+    #000 var(--fade-left-size, 0px),
+    #000 calc(var(--mask-right-end) - var(--fade-right-size, 0px)),
+    transparent var(--mask-right-end)
+  );
+  transition: --reveal-progress 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Applied to the inner content wrapper so scrollWidth includes the exact right
+   gutter across all browsers (Chrome/Safari/Firefox), snapping the scroll end
+   strictly to the 1200px main column's right edge. */
+.scroll-reveal-content {
+  width: max-content;
+  min-width: 100%;
+  padding-right: var(--main-right-gutter, 0px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scroll-reveal-row:hover,
+  .scroll-reveal-trigger:hover .scroll-reveal-row {
+    --reveal-progress: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal-row {
+    transition: none;
+  }
+}
+
 /* Match each caption's inset to the card's 48px corner radius. On narrower
    screens the inset follows the available overhang so captions stay usable. */
 .homepage-project-grid .homepage-media-caption,

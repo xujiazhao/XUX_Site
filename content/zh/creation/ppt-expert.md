@@ -3,6 +3,9 @@ title: "PPT 大师"
 date: "2026-01-01"
 skill: ["PPT"]
 coverImage: "/assets/cover-image/PPT.webp"
+personas:
+  ai-pm: 8
+  fullstack-designer: 9
 ---
 
 自小学以来我就特别喜欢玩PPT，工作以来我在多个场合专门负责大型发布会/专业汇报的演讲设计和PPT制作，我自认我可以被称为"PPT大师"。

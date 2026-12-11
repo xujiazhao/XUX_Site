@@ -2,7 +2,9 @@
 title: "Thoughts on Design Tools After Figma Revoked DJI's Account"
 date: "2022-03-14"
 type: "Essay"
-
+personas:
+  fullstack-designer: 9
+  ai-pm: 6
 ---
 
 <aside>

@@ -5,6 +5,12 @@ intro: "Build the best purchasing experience at AppStore"
 sorting: 1
 coverImage: "/assets/cover-image/AppleAlipay.webp"
 favicon: "/assets/favicon/appleicon.webp"
+personas:
+  fintech: 9
+  consumer: 10
+personaIntros:
+  fintech: "App Store wallet binding & authorization flow serving 7M+ users"
+  consumer: "1.3M DAU Alipay Apple Zone—first mini-program collaboration approved by Apple"
 ---
 
 > **Build the best purchasing experience at AppStore**

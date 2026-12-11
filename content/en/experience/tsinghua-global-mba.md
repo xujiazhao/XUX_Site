@@ -8,6 +8,9 @@ location: "Beijing"
 coverImage: "/assets/cover-image/SEM.webp"
 favicon: "/assets/favicon/THU.webp"
 sorting: 4
+personas:
+  ai-pm: 7
+  fintech: 8
 ---
 
 > Expanding perspective at the intersection of business strategy and frontier tech

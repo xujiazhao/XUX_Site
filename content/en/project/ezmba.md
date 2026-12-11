@@ -5,6 +5,12 @@ intro: "AI writing and automated academic typesetting desktop app for MBA theses
 sorting: 6
 coverImage: "/assets/cover-image/EZMBA.webp"
 favicon: "/assets/favicon/ezmba.webp"
+personas:
+  ai-pm: 9
+  fullstack-designer: 9
+personaIntros:
+  ai-pm: "0→1 AI writing & formatting product built for MBA thesis workflows"
+  fullstack-designer: "Solo-designed and full-stack engineered AI writing & typesetting app"
 ---
 
 > AI writing and automated academic typesetting desktop app for MBA theses

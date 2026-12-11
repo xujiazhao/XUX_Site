@@ -56,6 +56,28 @@ function asStringArray(value: unknown): string[] {
     : [];
 }
 
+function asNumberRecord(value: unknown): Record<string, number> | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
+  const result: Record<string, number> = {};
+  for (const [key, entry] of Object.entries(value)) {
+    if (typeof entry === "number" && Number.isFinite(entry)) {
+      result[key] = entry;
+    }
+  }
+  return Object.keys(result).length > 0 ? result : undefined;
+}
+
+function asStringRecord(value: unknown): Record<string, string> | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
+  const result: Record<string, string> = {};
+  for (const [key, entry] of Object.entries(value)) {
+    if (typeof entry === "string" && entry.trim().length > 0) {
+      result[key] = entry;
+    }
+  }
+  return Object.keys(result).length > 0 ? result : undefined;
+}
+
 function resolveItemPath(
   collection: ContentCollection,
   realSlug: string,
@@ -127,6 +149,8 @@ export const getItemBySlug = cache(
       area: asStringArray(data.area),
       skill: asStringArray(data.skill),
       favicon: asString(data.favicon),
+      personas: asNumberRecord(data.personas),
+      personaIntros: asStringRecord(data.personaIntros),
       firstImage: (() => {
         const match = content.match(/!\[.*?\]\((.*?)\)/);
         return coverImage || match?.[1] || "";

@@ -8,6 +8,11 @@ location: "上海"
 coverImage: "/assets/cover-image/Ant.webp"
 favicon: "/assets/favicon/anticon.webp"
 sorting: 5
+personas:
+  fintech: 10
+  consumer: 8
+  fullstack-designer: 7
+  ai-pm: 5
 ---
 
 > **略通支付**

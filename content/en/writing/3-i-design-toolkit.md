@@ -2,6 +2,9 @@
 title: "3 i Design Toolkit"
 date: "2020-02-12"
 type: "Thinking"
+personas:
+  fullstack-designer: 9
+  consumer: 7
 ---
 
 <aside>

@@ -3,6 +3,10 @@ title: "RedotPay 体验优化"
 date: "2026-02-21"
 skill: ["Vibe Coding"]
 coverImage: "/assets/cover-image/redotpay.webp"
+personas:
+  fintech: 10
+  fullstack-designer: 10
+  consumer: 8
 ---
 
 <div class="side-by-side">

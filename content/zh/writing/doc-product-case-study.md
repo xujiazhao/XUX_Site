@@ -2,6 +2,10 @@
 title: "文档产品 · 案例分析"
 date: "2021-10-14"
 type: "案例分析"
+personas:
+  ai-pm: 8
+  consumer: 8
+  fullstack-designer: 6
 ---
 
 <aside>

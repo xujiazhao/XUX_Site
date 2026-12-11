@@ -5,6 +5,12 @@ intro: "Pay beyond borders"
 sorting: 2
 coverImage: "/assets/cover-image/Alipay+.webp"
 favicon: "/assets/favicon/plusicon.webp"
+personas:
+  fintech: 10
+  fullstack-designer: 6
+personaIntros:
+  fintech: "蚂蚁国际核心跨境支付网络：线上/线下/代扣全链路与 PSR 转化优化"
+  fullstack-designer: "面向全球收单机构与商户的体验规范、受理标生成器与文档平台"
 ---
 
 > **Pay beyond borders**

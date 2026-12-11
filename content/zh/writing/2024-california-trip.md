@@ -2,7 +2,9 @@
 title: "2024 加州之行"
 date: "2024-05-04"
 type: "随记"
-
+personas:
+  life: 10
+  consumer: 6
 ---
 
 4.24-5.3 LA+SF

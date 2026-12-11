@@ -5,6 +5,16 @@ intro: "Web3 Full-Spectrum Derivatives Exchange"
 sorting: 5
 coverImage: "/assets/cover-image/Aqua.webp"
 favicon: "/assets/favicon/aqua-icon.webp"
+personas:
+  fintech: 10
+  fullstack-designer: 10
+  ai-pm: 7
+  consumer: 7
+personaIntros:
+  fintech: "Mobile-first on-chain derivatives exchange on Hyperliquid with vaults & fiat ramps"
+  fullstack-designer: "Co-founder owning product definition, UX design, front-end code & brand"
+  ai-pm: "Next-gen social trading app integrating AI & KOL copy-trading"
+  consumer: "One-tap mobile social trading turning complex DeFi into consumer UX"
 ---
 
 > Web3 Full-Spectrum Derivatives Exchange

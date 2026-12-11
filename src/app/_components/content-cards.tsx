@@ -7,6 +7,7 @@ type ProjectCardProps = {
   lang: string;
   priority?: boolean;
   headingAs?: "h2" | "h3";
+  introOverride?: string;
 };
 
 export function ProjectCard({
@@ -14,7 +15,9 @@ export function ProjectCard({
   lang,
   priority = false,
   headingAs: Heading = "h3",
+  introOverride,
 }: ProjectCardProps) {
+  const displayIntro = introOverride || post.intro || post.excerpt;
   return (
     <Link href={`/${lang}/project/${post.slug}`} className="group block">
       {post.coverImage ? (
@@ -48,9 +51,9 @@ export function ProjectCard({
             {post.title}
           </Heading>
         </div>
-        {(post.intro || post.excerpt) && (
+        {displayIntro && (
           <p className="mt-1 line-clamp-2 text-sm text-neutral-500 dark:text-neutral-400">
-            {post.intro || post.excerpt}
+            {displayIntro}
           </p>
         )}
       </div>

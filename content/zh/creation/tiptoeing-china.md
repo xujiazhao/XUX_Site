@@ -3,6 +3,9 @@ title: "神州散闻"
 date: "2025-04-10"
 skill: ["品牌设计", "平面设计"]
 coverImage: "/assets/cover-image/tiptoeingchina.webp"
+personas:
+  life: 10
+  consumer: 7
 ---
 
 > 将复杂化为清晰——一个理解中国的品牌形象。

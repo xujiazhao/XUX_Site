@@ -3,6 +3,10 @@ title: "Copilot Podcast"
 date: "2026-02-21"
 skill: ["Vibe Coding"]
 coverImage: "/assets/cover-image/copilot-podcast.webp"
+personas:
+  ai-pm: 10
+  fullstack-designer: 9
+  consumer: 7
 ---
 
 <div class="side-by-side">

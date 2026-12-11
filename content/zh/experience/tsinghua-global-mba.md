@@ -8,6 +8,9 @@ location: "北京"
 coverImage: "/assets/cover-image/SEM.webp"
 favicon: "/assets/favicon/THU.webp"
 sorting: 4
+personas:
+  ai-pm: 7
+  fintech: 8
 ---
 
 > 在商业战略与前沿科技的交汇处拓展视野

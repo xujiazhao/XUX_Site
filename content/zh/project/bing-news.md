@@ -5,6 +5,14 @@ intro: "帮人们打破信息茧房"
 sorting: 3
 coverImage: "/assets/cover-image/Bing News.webp"
 favicon: "/assets/favicon/Bing icon.webp"
+personas:
+  consumer: 9
+  ai-pm: 6
+  fullstack-designer: 6
+personaIntros:
+  consumer: "依托大规模灰度实验，兼顾亿级用户 DAU 增长与沉浸阅读体验"
+  ai-pm: "用大规模 A/B 实验与信息流策略平衡 DAU 增长与阅读深度"
+  fullstack-designer: "必应搜索新闻模块与沉浸式专题落地页的体验体系迭代"
 ---
 
 > 帮人们打破信息茧房

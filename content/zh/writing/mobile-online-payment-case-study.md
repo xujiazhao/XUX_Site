@@ -2,7 +2,8 @@
 title: "移动在线支付 · 案例分析"
 date: "2020-06-18"
 type: "案例分析"
-
+personas:
+  fintech: 10
 ---
 
 <aside>

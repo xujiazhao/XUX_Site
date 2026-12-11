@@ -5,6 +5,14 @@ intro: "Help people break their information cocoons"
 sorting: 3
 coverImage: "/assets/cover-image/Bing News.webp"
 favicon: "/assets/favicon/Bing icon.webp"
+personas:
+  consumer: 9
+  ai-pm: 6
+  fullstack-designer: 6
+personaIntros:
+  consumer: "Balancing DAU growth and immersive reading via large-scale experimentation"
+  ai-pm: "Driving DAU growth and feed relevance through large-scale A/B testing"
+  fullstack-designer: "Iterating Bing News modules and immersive topic landing page systems"
 ---
 
 > Help people break their information cocoons

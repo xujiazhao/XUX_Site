@@ -8,6 +8,9 @@ location: "Singapore"
 coverImage: "/assets/cover-image/INSEAD.webp"
 favicon: "/assets/favicon/insead.webp"
 sorting: 2
+personas:
+  fullstack-designer: 6
+  ai-pm: 5
 ---
 
 > Teaching design at the best business school in the world.

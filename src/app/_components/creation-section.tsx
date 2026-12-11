@@ -8,11 +8,19 @@ import { useExpandableGrid } from "./use-expandable-grid";
 
 type Props = {
   creations: PostSummary[];
+  extraCreations?: PostSummary[];
+  sectionKeySuffix?: string;
   lang: string;
   isEn: boolean;
 };
 
-export function CreationSection({ creations, lang, isEn }: Props) {
+export function CreationSection({
+  creations,
+  extraCreations,
+  sectionKeySuffix,
+  lang,
+  isEn,
+}: Props) {
   const {
     containerRef: gridRef,
     contentVisible: archiveVisible,
@@ -21,15 +29,15 @@ export function CreationSection({ creations, lang, isEn }: Props) {
     toggle: handleToggle,
   } = useExpandableGrid<HTMLDivElement>({
     homePathname: `/${lang}`,
-    sectionKey: "creation",
+    sectionKey: sectionKeySuffix ? `creation-${sectionKeySuffix}` : "creation",
   });
 
-  const nonArchive = creations.filter(
-    (post) => !post.skill?.includes("Archive")
-  );
-  const archive = creations.filter(
-    (post) => post.skill?.includes("Archive")
-  );
+  const nonArchive = extraCreations
+    ? creations
+    : creations.filter((post) => !post.skill?.includes("Archive"));
+  const archive =
+    extraCreations ??
+    creations.filter((post) => post.skill?.includes("Archive"));
 
   const renderCard = (post: PostSummary, isArchived = false) => {
     const href = `/${lang}/creation/${post.slug}`;
@@ -98,8 +106,10 @@ export function CreationSection({ creations, lang, isEn }: Props) {
             disabled={isAnimating}
             expanded={showArchive}
             label={showArchive
-              ? (isEn ? "Hide earlier works" : "收起早期作品")
-              : (isEn ? `View ${archive.length} earlier works` : `查看 ${archive.length} 个早期作品`)}
+              ? (isEn ? "Show less" : "收起其余创作")
+              : extraCreations
+                ? (isEn ? `View ${archive.length} more works` : `查看其余 ${archive.length} 个创作`)
+                : (isEn ? `View ${archive.length} earlier works` : `查看 ${archive.length} 个早期作品`)}
           />
         </div>
       )}

@@ -8,6 +8,9 @@ location: "洛杉矶"
 coverImage: "/assets/cover-image/ArtCenter.webp"
 favicon: "/assets/favicon/artcentericon.webp"
 sorting: 3
+personas:
+  fullstack-designer: 9
+  consumer: 10
 ---
 
 > **四年亦痛亦幻的设计追梦之路**

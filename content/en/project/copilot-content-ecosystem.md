@@ -5,6 +5,14 @@ intro: "End to end content experience for AI"
 sorting: 7
 coverImage: "/assets/cover-image/Copilot.webp"
 favicon: "/assets/favicon/Copilot icon.webp"
+personas:
+  ai-pm: 10
+  fullstack-designer: 8
+  consumer: 6
+personaIntros:
+  ai-pm: "Shaping end-to-end AI content strategy and experience for Microsoft Copilot"
+  fullstack-designer: "End-to-end UX across consumer Copilot surfaces and MSN Partner Hub"
+  consumer: "Reimagining news and content consumption for global everyday users"
 ---
 
 > **End to end content experience for AI**

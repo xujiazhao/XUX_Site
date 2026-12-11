@@ -2,6 +2,10 @@
 title: "Documentation Product · Case Study"
 date: "2021-10-14"
 type: "Case Study"
+personas:
+  ai-pm: 8
+  consumer: 8
+  fullstack-designer: 6
 ---
 
 <aside>

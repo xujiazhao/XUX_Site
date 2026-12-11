@@ -4,6 +4,9 @@ date: "2023-09-01"
 skill: ["Industrial Design", "Packaging"]
 coverImage: "/assets/cover-image/SIG.webp"
 favicon: "/assets/favicon/SIG_logo.svg"
+personas:
+  consumer: 9
+  fullstack-designer: 8
 ---
 
 <aside>

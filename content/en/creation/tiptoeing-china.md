@@ -3,6 +3,9 @@ title: "Tiptoeing China"
 date: "2025-04-10"
 skill: ["Branding", "Graphic Design"]
 coverImage: "/assets/cover-image/tiptoeingchina.webp"
+personas:
+  life: 10
+  consumer: 7
 ---
 
 > Translating complexity into clarity — a brand identity for understanding China.

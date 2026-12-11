@@ -3,6 +3,10 @@ title: "路虎创意广告片"
 date: "2025-10-01"
 skill: ["AIGC", "Short Film", "Premiere Pro"]
 coverImage: "/assets/cover-image/LandRover.webp"
+personas:
+  life: 8
+  consumer: 10
+  fullstack-designer: 7
 ---
 
 以下是我为路虎创作的广告宣传片，全部素材使用AI创作，并使用 Adobe Premiere Pro 剪辑拼接。AI 使用具体情况如下：

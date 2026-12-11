@@ -5,6 +5,14 @@ intro: "为AI设计端到端内容体验"
 sorting: 7
 coverImage: "/assets/cover-image/Copilot.webp"
 favicon: "/assets/favicon/Copilot icon.webp"
+personas:
+  ai-pm: 10
+  fullstack-designer: 8
+  consumer: 6
+personaIntros:
+  ai-pm: "定义微软 Copilot 端到端 AI 内容体验与生态策略"
+  fullstack-designer: "从 C 端 Copilot 到 B 端 Partner Hub 的全链路体验设计"
+  consumer: "为全球海量用户重塑 AI 时代的新闻与内容消费体验"
 ---
 
 > 为AI设计端到端内容体验

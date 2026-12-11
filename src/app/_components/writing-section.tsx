@@ -8,11 +8,19 @@ import { useExpandableGrid } from "./use-expandable-grid";
 
 type Props = {
   writings: PostSummary[];
+  extraWritings?: PostSummary[];
+  sectionKeySuffix?: string;
   lang: string;
   isEn: boolean;
 };
 
-export function WritingSection({ writings, lang, isEn }: Props) {
+export function WritingSection({
+  writings,
+  extraWritings,
+  sectionKeySuffix,
+  lang,
+  isEn,
+}: Props) {
   const {
     containerRef: gridRef,
     contentVisible,
@@ -21,11 +29,11 @@ export function WritingSection({ writings, lang, isEn }: Props) {
     toggle,
   } = useExpandableGrid<HTMLDivElement>({
     homePathname: `/${lang}`,
-    sectionKey: "writing",
+    sectionKey: sectionKeySuffix ? `writing-${sectionKeySuffix}` : "writing",
   });
 
-  const visible = writings.slice(0, 6);
-  const extra = writings.slice(6);
+  const visible = extraWritings ? writings : writings.slice(0, 6);
+  const extra = extraWritings ?? writings.slice(6);
 
   const renderItem = (post: PostSummary, isExtra = false) => (
     <Link

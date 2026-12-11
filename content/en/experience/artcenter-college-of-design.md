@@ -8,6 +8,9 @@ location: "Los Angeles"
 coverImage: "/assets/cover-image/ArtCenter.webp"
 favicon: "/assets/favicon/artcentericon.webp"
 sorting: 3
+personas:
+  fullstack-designer: 9
+  consumer: 10
 ---
 
 > 4 years chasing the design dream

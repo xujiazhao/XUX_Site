@@ -7,6 +7,11 @@ area: ["*AI", "*Team Management", "Content Service", "Product Design", "Cross-bo
 location: "Beijing"
 favicon: "/assets/favicon/msft.webp"
 sorting: 6
+personas:
+  ai-pm: 9
+  fullstack-designer: 10
+  consumer: 9
+  fintech: 6
 ---
 
 From January 2023 to June 2026, I worked in Microsoft’s Studio 8 design team, initially designing content products for [**Bing News**](/en/project/bing-news) and **MSN**, covering core experiences in news, finance, and video. As the AI era began in 2023, I participated in the design of several Microsoft AI products, including [**Copilot Content (News / Finance / Weather)**](/en/project/copilot-content-ecosystem), **Bing Chat**, and the intelligent financial assistant **Money Assistant**.

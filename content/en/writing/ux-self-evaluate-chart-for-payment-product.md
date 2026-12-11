@@ -2,7 +2,9 @@
 title: "UX Self-Evaluate Chart for Payment Product"
 date: "2022-04-14"
 type: "Guidence"
-
+personas:
+  fintech: 9
+  fullstack-designer: 7
 ---
 
 <aside>

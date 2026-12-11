@@ -2,7 +2,9 @@
 title: "Payment Acceptance Mark Myth"
 date: "2022-08-05"
 type: "Thinking"
-
+personas:
+  fintech: 9
+  consumer: 6
 ---
 
 <aside>

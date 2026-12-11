@@ -2,6 +2,8 @@
 title: "Meyer’s Clean Day Illustration"
 date: "2020-01-01"
 skill: ["Adobe Illustrator", "Sketch", "Archive"]
+personas:
+  consumer: 7
 ---
 
 ![](/assets/images/meyer-s-clean-day-illustration/meyer-s-clean-day-illustration-meyerscleanday_1.webp)

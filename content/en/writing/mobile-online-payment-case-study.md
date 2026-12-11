@@ -2,7 +2,8 @@
 title: "Mobile Online Payment · Case Study"
 date: "2020-06-18"
 type: "Case Study"
-
+personas:
+  fintech: 10
 ---
 
 <aside>

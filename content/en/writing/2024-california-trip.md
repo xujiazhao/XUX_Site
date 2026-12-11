@@ -2,7 +2,9 @@
 title: "2024 California Trip"
 date: "2024-05-04"
 type: "Essay"
-
+personas:
+  life: 10
+  consumer: 6
 ---
 
 4.24-5.3 LA+SF

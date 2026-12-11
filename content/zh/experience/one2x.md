@@ -7,6 +7,10 @@ area: ["*AI", "*产品管理", "视频创作", "生成式 AI"]
 location: "北京"
 favicon: "/assets/favicon/one2x.svg"
 sorting: 7
+personas:
+  ai-pm: 10
+  fullstack-designer: 8
+  consumer: 6
 ---
 
 > Medeo 产品经理 · AI 视频创作

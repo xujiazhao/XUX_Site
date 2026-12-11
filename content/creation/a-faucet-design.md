@@ -2,6 +2,9 @@
 title: "A Faucet Design"
 date: "2021-01-01"
 skill: ["Procreate", "Sketch", "Archive"]
+personas:
+  fullstack-designer: 6
+  consumer: 8
 ---
 
 :::grid

@@ -2,7 +2,9 @@
 title: "商家收银台前端能力抽象"
 date: "2022-08-12"
 type: "思考"
-
+personas:
+  fintech: 10
+  fullstack-designer: 7
 ---
 
 <aside>

@@ -2,7 +2,10 @@
 title: "Leaving Microsoft"
 date: "2026-06-04"
 type: "Essay"
-
+personas:
+  life: 8
+  ai-pm: 9
+  fullstack-designer: 7
 ---
 
 I’ve handed in my resignation at Microsoft. There are still two weeks before my last day, but honestly, I don’t feel like waiting. So here are a few notes.

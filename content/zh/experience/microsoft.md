@@ -7,6 +7,11 @@ area: ["*AI", "*团队管理", "*B端", "*C端", "产品设计", "UI设计", "�
 location: "北京"
 favicon: "/assets/favicon/msft.webp"
 sorting: 6
+personas:
+  ai-pm: 9
+  fullstack-designer: 10
+  consumer: 9
+  fintech: 6
 ---
 
 > All in AI

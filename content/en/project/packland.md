@@ -5,6 +5,12 @@ intro: "Self-operated physical TCG pack-opening platform"
 sorting: 4
 coverImage: "/assets/cover-image/PackLand.webp"
 favicon: "/assets/favicon/packland.svg"
+personas:
+  consumer: 10
+  fullstack-designer: 8
+personaIntros:
+  consumer: "Physical TCG pack-ripping platform reimagining collectible unboxing UX"
+  fullstack-designer: "End-to-end brand, UX, and full-stack build for a physical TCG platform"
 ---
 
 > Self-operated physical TCG pack-opening platform

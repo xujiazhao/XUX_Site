@@ -5,6 +5,12 @@ intro: "打造最好的 AppStore 支付体验"
 sorting: 1
 coverImage: "/assets/cover-image/AppleAlipay.webp"
 favicon: "/assets/favicon/appleicon.webp"
+personas:
+  fintech: 9
+  consumer: 10
+personaIntros:
+  fintech: "服务 700 万用户的 AppStore 绑卡签约链路优化，转化率行业领先"
+  consumer: "130 万日活的支付宝 Apple 专区：推动苹果首次接纳小程序形态升级"
 ---
 
 > 打造最好的 AppStore 支付体验

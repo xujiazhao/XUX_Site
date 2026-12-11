@@ -5,6 +5,12 @@ intro: "专为 MBA 毕业论文打造的 AI 写作与自动排版软件"
 sorting: 6
 coverImage: "/assets/cover-image/EZMBA.webp"
 favicon: "/assets/favicon/ezmba.webp"
+personas:
+  ai-pm: 9
+  fullstack-designer: 9
+personaIntros:
+  ai-pm: "从需求洞察到产品落地，独立打造的 AI 论文写作与排版软件"
+  fullstack-designer: "独立完成产品定义、UX 设计与全栈代码落地的 AI 写作工具"
 ---
 
 > 专为 MBA 毕业论文打造的 AI 写作与自动排版软件

@@ -1,13 +1,7 @@
 import Container from "@/app/_components/container";
 import { getAllItemSummaries } from "@/lib/api";
-import { SelfIntro } from "@/app/_components/self-intro";
-import { ExperienceGrid } from "@/app/_components/experience-grid";
-import { CreationSection } from "@/app/_components/creation-section";
-import { WritingSection } from "@/app/_components/writing-section";
-import { ProjectCard } from "@/app/_components/content-cards";
+import { PersonalizedHome } from "@/app/_components/personalized-home";
 import { HomeViewStateRestorer } from "@/app/_components/home-view-state-restorer";
-import { ChatWidget } from "@/app/_components/chat-widget";
-import { RiBriefcaseLine } from "react-icons/ri";
 import {
   SITE_DESCRIPTION_EN,
   SITE_DESCRIPTION_ZH,
@@ -79,7 +73,7 @@ export default async function Index({ params }: { params: Promise<{ lang: string
   ];
 
   return (
-    <main data-page-language={lang}>
+    <main data-page-language={lang} className="overflow-x-clip">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -88,45 +82,14 @@ export default async function Index({ params }: { params: Promise<{ lang: string
       />
       <HomeViewStateRestorer homePathname={`/${lang}`} />
       <Container>
-        <SelfIntro lang={lang} />
-
-        {/* Experience Section - Table */}
-        <section className="mb-20">
-          <h2 className="mb-6 text-4xl md:text-5xl font-bold tracking-tighter leading-tight">
-            {isEn ? "Experience" : "经历"}
-          </h2>
-          <ExperienceGrid
-            experiences={experiences}
-            lang={lang}
-            isEn={isEn}
-            icon={<RiBriefcaseLine className="w-4 h-4" style={{ position: 'relative', top: '1px' }} />}
-          />
-        </section>
-
-        {/* Project Section - Cards */}
-        <section className="mb-32">
-          <h2 className="mb-8 text-4xl md:text-5xl font-bold tracking-tighter leading-tight">
-             {isEn ? "Project" : "项目"}
-          </h2>
-          <div className="homepage-media-breakout homepage-project-grid grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((post, index) => (
-              <ProjectCard
-                key={post.slug}
-                post={post}
-                lang={lang}
-                priority={index < 3}
-              />
-            ))}
-          </div>
-        </section>
-
-        {/* Writing Section - List */}
-        <WritingSection writings={writings} lang={lang} isEn={isEn} />
-
-        {/* Creation Section */}
-        <CreationSection creations={creations} lang={lang} isEn={isEn} />
+        <PersonalizedHome
+          lang={lang}
+          experiences={experiences}
+          projects={projects}
+          writings={writings}
+          creations={creations}
+        />
       </Container>
-      <ChatWidget lang={lang} />
     </main>
   );
 }

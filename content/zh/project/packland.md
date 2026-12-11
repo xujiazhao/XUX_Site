@@ -5,6 +5,12 @@ intro: "自营实物集换式卡牌（TCG）抽卡平台"
 sorting: 4
 coverImage: "/assets/cover-image/PackLand.webp"
 favicon: "/assets/favicon/packland.svg"
+personas:
+  consumer: 10
+  fullstack-designer: 8
+personaIntros:
+  consumer: "自营实物集换式卡牌（TCG）抽卡平台，重构潮玩开箱消费体验"
+  fullstack-designer: "从品牌视觉到全栈研发，端到端打造的实物 TCG 抽卡平台"
 ---
 
 > 自营实物集换式卡牌（TCG）抽卡平台

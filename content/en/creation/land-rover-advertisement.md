@@ -3,6 +3,10 @@ title: "Land Rover Creative Ad Film"
 date: "2025-10-01"
 skill: ["AIGC", "Short Film", "Premiere Pro"]
 coverImage: "/assets/cover-image/LandRover.webp"
+personas:
+  life: 8
+  consumer: 10
+  fullstack-designer: 7
 ---
 
 These are promotional videos I created for Land Rover. All assets were created using AI and edited together with Adobe Premiere Pro. AI usage:

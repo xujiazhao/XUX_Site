@@ -2,7 +2,9 @@
 title: "Thinking on Mi Home product"
 date: "2020-08-08"
 type: "Thinking"
-
+personas:
+  consumer: 10
+  ai-pm: 7
 ---
 
 <aside>

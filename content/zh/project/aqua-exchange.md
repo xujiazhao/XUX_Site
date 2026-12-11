@@ -5,6 +5,16 @@ intro: "Web3 全衍生品交易所"
 sorting: 5
 coverImage: "/assets/cover-image/Aqua.webp"
 favicon: "/assets/favicon/aqua-icon.webp"
+personas:
+  fintech: 10
+  fullstack-designer: 10
+  ai-pm: 7
+  consumer: 7
+personaIntros:
+  fintech: "基于 Hyperliquid 的移动优先链上衍生品交易所，覆盖合约与法币出入金"
+  fullstack-designer: "联合创始人：端到端负责产品定义、UX 设计、前端开发与品牌营销"
+  ai-pm: "整合名人与 AI 跟单的下一代社交化移动交易产品"
+  consumer: "把复杂链上交易化繁为简的一键式移动端社交交易体验"
 ---
 
 > Web3 全衍生品交易所

@@ -5,6 +5,12 @@ intro: "Pay beyond borders"
 sorting: 2
 coverImage: "/assets/cover-image/Alipay+.webp"
 favicon: "/assets/favicon/plusicon.webp"
+personas:
+  fintech: 10
+  fullstack-designer: 6
+personaIntros:
+  fintech: "Global cross-border payment network: online, in-store & auto-debit PSR optimization"
+  fullstack-designer: "Global merchant UX standards, acceptance mark generator & developer docs"
 ---
 
 > **Pay beyond borders**

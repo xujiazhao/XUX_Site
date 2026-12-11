@@ -3,6 +3,8 @@ title: "I Don't Know How We Should Face So Much Suffering in the World"
 date: "2024-03-17"
 type: "Essay"
 
+personas:
+  life: 9
 ---
 
 After the desk I bought on Pinduoduo cracked, I argued with the seller for a long time and they eventually arranged for a woman to come fix it. I was in a bad mood because of the terrible shopping experience, and I even pressured her to come before the weekend was over.

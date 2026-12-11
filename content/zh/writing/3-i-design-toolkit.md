@@ -2,6 +2,9 @@
 title: "3 i 设计工具包"
 date: "2020-02-12"
 type: "思考"
+personas:
+  fullstack-designer: 9
+  consumer: 7
 ---
 
 <aside>

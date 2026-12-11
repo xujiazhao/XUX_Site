@@ -2,7 +2,9 @@
 title: "Merchant Checkout Frontend Capability Abstraction"
 date: "2022-08-12"
 type: "Thinking"
-
+personas:
+  fintech: 10
+  fullstack-designer: 7
 ---
 
 <aside>

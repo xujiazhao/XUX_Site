@@ -8,6 +8,9 @@ location: "新加坡"
 coverImage: "/assets/cover-image/INSEAD.webp"
 favicon: "/assets/favicon/insead.webp"
 sorting: 2
+personas:
+  fullstack-designer: 6
+  ai-pm: 5
 ---
 
 > **在全球顶级商学院讲授设计思维**
