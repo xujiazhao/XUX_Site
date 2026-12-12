@@ -1,53 +1,76 @@
-# xujiazhao.com
+# xux.ai
 
 Personal portfolio site for Jiazhao Xu (许嘉昭) — Product Manager for Medeo at ONE2X.
 
 ## Tech Stack
 
-- **Framework**: Next.js 15 (App Router)
-- **Styling**: Tailwind CSS
-- **Content**: Markdown with gray-matter frontmatter
-- **CMS**: [Pages CMS](https://pagescms.org) for content management
-- **Fonts**: Geist Sans Variable (Latin), system default (Chinese)
-- **i18n**: English (`/en`) and Chinese (`/zh`)
-- **Chat**: DeepSeek-powered chatbot (`/api/chat`)
-- **Resume PDF**: Server-side PDF generation via Puppeteer (`/api/resume-pdf`)
+- **Framework**: Next.js 15 (App Router) & React 19
+- **Styling**: Tailwind CSS 3 + custom Liquid Glass CSS system
+- **Typography**: Geist Sans Variable (Latin), system CJK fallback (`PingFang SC` / `Hiragino Sans GB` / `Microsoft YaHei`)
+- **Icons**: Remix Icon (`react-icons/ri`)
+- **Content**: Markdown with `gray-matter` frontmatter + `remark` / `remark-gfm`
+- **CMS**: [Pages CMS](https://pagescms.org) for visual content management
+- **i18n**: Bilingual English (`/en`) and Chinese (`/zh`) with synchronized route transitions
+- **Personalization**: Multi-persona homepage perspectives (`?persona=ai-pm|fullstack-designer|fintech|consumer-design`)
+- **Personal Atlas**: Interactive 3D travel globe (`/[lang]/atlas`) powered by `cobe`
+- **Chat**: DeepSeek-powered first-person chatbot (`/api/chat`) backed by live site knowledge (`src/lib/site-knowledge.ts`)
+- **Resume PDF**: Server-side PDF generation via Puppeteer & `@sparticuz/chromium` (`/api/resume-pdf`)
+- **SEO / GEO**: Structured JSON-LD, `/sitemap.xml`, `/robots.txt`, `/feed.xml`, and `/llms.txt`
+
+## Design Language
+
+This site follows a minimalist, typography-led editorial design language with:
+
+- **Neutral palette + single brand accent**: Pure `neutral-*` surfaces and ink across light (`#ffffff`) and dark (`#0a0a0a`) themes, paired with a single warm amber accent (`#EE9933`).
+- **Liquid Glass surfaces**: Shared `.liquid-glass-header`, `.liquid-glass-control`, `.liquid-glass-panel`, and `.liquid-glass-media` primitives over a subtle drifting `.ambient-backdrop`.
+- **Signature interactions**: Custom morphing `#EE9933` cursor, animated font-weight links (`.animated-weight-link`), view-transition theme switching, and smooth EN/ZH content fades.
+
+> **For contributors & AI coding agents**: See [AGENTS.md](./AGENTS.md) for the complete design language specification (color tokens, typography scale, corner radius hierarchy, Liquid Glass usage rules, motion/accessibility standards, and architectural conventions). All edits should strictly follow the existing design language.
 
 ## Structure
 
 ```
 content/
-  en/           # English content (experience, project, writing, creation)
-  zh/           # Chinese content
-  creation/     # Shared across languages (non-localized)
+  en/               # English content (experience, project, writing, creation)
+  zh/               # Chinese content
+  creation/         # Shared across languages (non-localized)
+  personal-globe.md # Data for the interactive Personal Atlas
+docs/               # Architecture, SEO/GEO audit, and deployment notes
 public/
   assets/
-    cover-image/  # Cover images for content cards
-    favicon/      # Favicons and per-project icons
-    images/       # All media assets (organized by project)
+    cover-image/    # Cover images for content cards
+    favicon/        # Favicons and per-project icons
+    images/         # All media assets (organized by project)
 resume/
   content/
-    en/           # English resumes (product-manager.md, product-designer.md)
-    zh/           # Chinese resumes
-  components/     # Resume viewer component
-  lib/            # Resume data API
-  resume.css      # Resume-specific styles
+    en/             # English resumes (product-manager.md, product-designer.md)
+    zh/             # Chinese resumes
+  components/       # Resume viewer component
+  lib/              # Resume data API
+  resume.css        # Resume-specific styles
+scripts/            # Asset framing (frame-screenshot.mjs) and dependency patches (patch-cobe.mjs)
+sites/
+  ppt/              # Standalone static site for ppt.xux.ai
 src/
   app/
-    [lang]/        # Language-routed pages
-    api/chat/      # AI chatbot endpoint
-    api/resume-pdf/  # PDF generation endpoint
-  lib/             # Content API, markdown processing, constants
-  interfaces/      # TypeScript type definitions
+    [lang]/         # Language-routed pages (home, collections, atlas, resume)
+    _components/    # Shared UI components, Liquid Glass runtime, custom cursor, chat widget
+    api/chat/       # AI chatbot endpoint
+    api/resume-pdf/ # PDF generation endpoint
+    feed.xml/       # RSS feed
+    llms.txt/       # LLM-friendly site index
+  lib/              # Content API, personas, markdown processing, SEO, site knowledge, constants
+  interfaces/       # TypeScript type definitions
 ```
 
 ## Development
 
 ```bash
 npm install
-npm run dev     # http://localhost:3000
-npm run build   # Production build
-npm run start   # Start production server
+npm run dev        # http://localhost:3000
+npm run typecheck  # TypeScript check (tsc --noEmit)
+npm run build      # Production build
+npm run start      # Start production server
 ```
 
 The chat feature requires `DEEPSEEK_API_KEY` in `.env.local`. It uses
@@ -64,8 +87,9 @@ Content is managed via Markdown files with frontmatter. Use [Pages CMS](https://
 
 1. **Projects, Writings, Experiences, Creations** — Edit or create `.md` files in `content/en/` and `content/zh/`. Each file needs frontmatter with `title`, `date`, `intro`, `coverImage`, `favicon`, and optionally `sorting` (higher = displayed first for projects/experiences).
 2. **Resumes** — Edit `resume/content/en/*.md` and `resume/content/zh/*.md`. Resumes use HTML within markdown for precise layout control (icons, meta spans, etc.).
-3. **Images** — Place images in `public/assets/images/{project-name}/`. Use `.webp` format for optimized loading. Convert from PNG if needed: `cwebp input.png -o output.webp -q 85`.
-4. **Chatbot prompt** — Update the `SYSTEM_PROMPT` in `src/app/api/chat/route.ts` when project or experience information changes.
+3. **Personal Atlas** — Edit `content/personal-globe.md` to update visited locations and notes (see [docs/personal-globe.md](docs/personal-globe.md)).
+4. **Images** — Place images in `public/assets/images/{project-name}/`. Use `.webp` format for optimized loading. Convert from PNG if needed: `cwebp input.png -o output.webp -q 85`.
+5. **Chatbot prompt** — Update `getSystemPrompt()` in `src/app/api/chat/route.ts` when bio, experience, or role information changes (project/writing links are automatically synced via `src/lib/site-knowledge.ts`).
 
 ### Image Production Guidelines
 

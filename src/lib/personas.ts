@@ -50,12 +50,12 @@ export const PERSONAS: Record<PersonaId, PersonaDefinition> = {
   "ai-pm": {
     id: "ai-pm",
     label: {
-      zh: "AI 产品经理",
-      en: "AI Product Manager",
+      zh: "AI",
+      en: "AI",
     },
     shortLabel: {
-      zh: "AI PM",
-      en: "AI PM",
+      zh: "AI",
+      en: "AI",
     },
     tagline: {
       zh: "生成式 AI 产品方向、从 0 到 1 落地与跨职能推进",
@@ -78,8 +78,8 @@ export const PERSONAS: Record<PersonaId, PersonaDefinition> = {
   "fullstack-designer": {
     id: "fullstack-designer",
     label: {
-      zh: "全栈设计师",
-      en: "Full-stack Designer",
+      zh: "全栈设计",
+      en: "Full-stack Design",
     },
     shortLabel: {
       zh: "全栈设计",
@@ -106,11 +106,11 @@ export const PERSONAS: Record<PersonaId, PersonaDefinition> = {
   fintech: {
     id: "fintech",
     label: {
-      zh: "金融产品专家",
-      en: "Fintech Product Expert",
+      zh: "金融科技",
+      en: "Fintech",
     },
     shortLabel: {
-      zh: "金融产品",
+      zh: "金融科技",
       en: "Fintech",
     },
     tagline: {
@@ -134,11 +134,11 @@ export const PERSONAS: Record<PersonaId, PersonaDefinition> = {
   consumer: {
     id: "consumer",
     label: {
-      zh: "消费端设计专家",
-      en: "Consumer Design Expert",
+      zh: "消费体验",
+      en: "Consumer",
     },
     shortLabel: {
-      zh: "消费端设计",
+      zh: "消费体验",
       en: "Consumer",
     },
     tagline: {
@@ -162,12 +162,12 @@ export const PERSONAS: Record<PersonaId, PersonaDefinition> = {
   life: {
     id: "life",
     label: {
-      zh: "猫奴与摄影",
-      en: "Pets & Photography",
+      zh: "宠物与摄影",
+      en: "Pets & Photo",
     },
     shortLabel: {
-      zh: "生活摄影",
-      en: "Life",
+      zh: "宠物与摄影",
+      en: "Pets & Photo",
     },
     tagline: {
       zh: "工作之外的松弛时刻：宠物日常、旅途光影与随手记录",
