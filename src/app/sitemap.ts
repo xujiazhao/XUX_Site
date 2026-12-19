@@ -13,9 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/atlas",
       "/resume",
       "/life",
-      "/project",
-      "/experience",
-      "/writing",
       "/visual",
     ]) {
       entries.push({
