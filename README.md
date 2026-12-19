@@ -63,7 +63,7 @@ Content is managed via Markdown files with frontmatter. Use [Pages CMS](https://
 
 ### Adding / Editing Content
 
-1. **Projects, writing, and experience** — Use matching filenames under `content/en/` and `content/zh/`. Higher `sorting` values come first in the project index, within each project tier, and across the full experience list. Writing is ordered by date within each tier.
+1. **Projects, writing, and experience** — Use matching filenames under `content/en/` and `content/zh/`. Higher `sorting` values come first within each project tier and across the full experience list. Writing is ordered by date within each tier.
 2. **Visual work** — Put shared Markdown in `content/visual/`. The old Creation URLs redirect to the corresponding project or visual page.
 3. **Life** — Edit `content/life-gallery.md` or the Pets & Photography Gallery in Pages CMS. Each photo needs a unique ID, an image, a category (`pet` or `photography`) and both titles. The pet section appears when the first pet photo is added.
 4. **Resumes** — Edit `resume/content/en/*.md` and `resume/content/zh/*.md`. Resumes use HTML within Markdown for precise layout control.
@@ -74,8 +74,10 @@ Content is managed via Markdown files with frontmatter. Use [Pages CMS](https://
 
 The default lens is `ai`. Link to `/en?view=consumer`, `/en?view=fintech` or `/en/life` for other views. Use `/zh` for Chinese.
 
+Link to `#experience`, `#project` and `#writing` on each language’s homepage. The former list URLs redirect to those sections. Detail pages keep their original URLs. Only the Design Archive (`/en/visual` or `/zh/visual`) adds an intermediate breadcrumb, including when a visitor opens a shared project from that archive.
+
 - All professional lenses show the complete experience list in the same order. Lens tags on experience entries have no effect.
-- For each project, assign `ai`, `consumer` or `fintech` in `featuredIn` for a Featured badge or `displayIn` for a regular card. Keep both languages in sync. A lens omits projects missing from both lists, even after expansion. The project index includes every project.
+- For each project, assign `ai`, `consumer` or `fintech` in `featuredIn` for a Featured badge or `displayIn` for a regular card. Keep both languages in sync. A lens omits projects missing from both lists, even after expansion.
 - Each professional lens shows up to six matching projects initially and nine after expansion. Aim for three Featured cards followed by three to six regular cards. Check both languages when adding projects, since lower-ranked matches beyond the ninth slot stay hidden. The Life page omits projects and experience.
 - Use the optional `personaSorting` fields to override `sorting` for individual lenses. Higher numbers come first within each tier. Leave a field blank to keep the default order. Match overrides across languages.
 - Set each project's optional `personaIntros` fields in both languages. Cards use the matching introduction, then fall back to `intro` or `excerpt`.
