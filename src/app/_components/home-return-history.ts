@@ -171,5 +171,8 @@ export function readHomeScrollPosition(pathname: string) {
     return null;
   }
 
-  return readHomeViewState(pathname)?.scrollY ?? null;
+  // Session storage can belong to a previous visit. Only restore scroll
+  // when returning to the history entry that captured this position.
+  const state = window.history.state?.[VIEW_STATE_KEY] as HomeViewState | undefined;
+  return state?.pathname === pathname ? state.scrollY : null;
 }

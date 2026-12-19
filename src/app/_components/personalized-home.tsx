@@ -41,7 +41,7 @@ function isClientHydrated(): boolean {
 }
 
 function readHydratedView(fallback: ViewId): ViewId {
-  if (!isClientHydrated()) return fallback;
+  if (fallback === "life" || !isClientHydrated()) return fallback;
   const params = new URLSearchParams(window.location.search);
   const fromUrl = resolveViewParam(params.get(VIEW_QUERY_PARAM));
   if (fromUrl) return fromUrl;
@@ -162,32 +162,8 @@ export function PersonalizedHome({
   const isDedicatedLifeRoute = initialView === "life";
 
   useEffect(() => {
-    if (isDedicatedLifeRoute) {
-      router.prefetch(`/${lang}`);
-    }
+    router.prefetch(isDedicatedLifeRoute ? `/${lang}` : `/${lang}/life`);
   }, [isDedicatedLifeRoute, lang, router]);
-
-  const syncUrl = useCallback(
-    (nextView: ViewId) => {
-      try {
-        const url = new URL(window.location.href);
-        if (nextView === "life") {
-          url.pathname = `/${lang}/life`;
-          url.searchParams.delete(VIEW_QUERY_PARAM);
-        } else if (nextView === DEFAULT_VIEW_ID) {
-          url.pathname = `/${lang}`;
-          url.searchParams.delete(VIEW_QUERY_PARAM);
-        } else {
-          url.pathname = `/${lang}`;
-          url.searchParams.set(VIEW_QUERY_PARAM, nextView);
-        }
-        window.history.replaceState(window.history.state, "", url.toString());
-      } catch {
-        // ignore restricted history environments
-      }
-    },
-    [lang],
-  );
 
   // Sync URL query on initial load (only when not on dedicated /life route)
   useEffect(() => {
@@ -197,7 +173,11 @@ export function PersonalizedHome({
     }
     const params = new URLSearchParams(window.location.search);
     const urlView = resolveViewParam(params.get(VIEW_QUERY_PARAM));
-    if (urlView) {
+    if (urlView === "life") {
+      const url = new URL(window.location.href);
+      url.searchParams.delete(VIEW_QUERY_PARAM);
+      router.replace(`/${lang}/life${url.search}${url.hash}`, { scroll: false });
+    } else if (urlView) {
       setImmediate(urlView);
       try {
         localStorage.setItem(VIEW_STORAGE_KEY, urlView);
@@ -205,7 +185,7 @@ export function PersonalizedHome({
         // ignore
       }
     }
-  }, [isDedicatedLifeRoute, setImmediate]);
+  }, [isDedicatedLifeRoute, lang, router, setImmediate]);
 
   // Keep synced with browser back/forward
   useEffect(() => {
@@ -232,22 +212,26 @@ export function PersonalizedHome({
         // ignore
       }
 
-      // If leaving dedicated `/[lang]/life` route, replace Next.js route cleanly
-      // after the fade-in so browser Back from subpages never returns to `/life`.
-      const leavingLifeRoute = isDedicatedLifeRoute && nextView !== "life";
-      syncUrl(nextView);
+      const url = new URL(window.location.href);
+      const path = nextView === "life" ? `/${lang}/life` : `/${lang}`;
+      if (nextView === DEFAULT_VIEW_ID || nextView === "life") {
+        url.searchParams.delete(VIEW_QUERY_PARAM);
+      } else {
+        url.searchParams.set(VIEW_QUERY_PARAM, nextView);
+      }
 
-      void transitionTo(nextView).then(() => {
-        if (leavingLifeRoute) {
-          const target =
-            nextView === DEFAULT_VIEW_ID
-              ? `/${lang}`
-              : `/${lang}?${VIEW_QUERY_PARAM}=${nextView}`;
-          router.replace(target, { scroll: false });
-        }
-      });
+      const target = path + url.search + url.hash;
+      // A pathname change must commit the matching Next route, metadata and
+      // history tree. Only query-only switches share the current page.
+      if (path !== url.pathname) {
+        router.replace(target, { scroll: false });
+        return;
+      }
+
+      window.history.replaceState(window.history.state, "", target);
+      void transitionTo(nextView);
     },
-    [isDedicatedLifeRoute, lang, router, syncUrl, transitionTo],
+    [lang, router, transitionTo],
   );
 
   const tieredExperiences = useMemo(
