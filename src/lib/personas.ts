@@ -98,7 +98,7 @@ const VIEW_ALIASES: Record<string, ViewId> = {
 export function resolveViewParam(raw: string | null | undefined): ViewId | null {
   if (!raw) return null;
   const normalized = raw.trim().toLowerCase();
-  return VIEW_ALIASES[normalized] ?? null;
+  return Object.hasOwn(VIEW_ALIASES, normalized) ? VIEW_ALIASES[normalized] : null;
 }
 
 export function getItemTier(item: PostSummary, lensId: LensId): ContentTier {
