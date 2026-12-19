@@ -14,6 +14,14 @@ interface ResumeViewerProps {
   lang: string;
 }
 
+function saveVariant(variant: string) {
+  try {
+    localStorage.setItem("resume-variant", variant);
+  } catch {
+    // The URL still identifies the variant when storage is blocked.
+  }
+}
+
 export function ResumeViewer({ variants, lang }: ResumeViewerProps) {
   const [activeVariant, setActiveVariant] = useState(0);
   const [downloading, setDownloading] = useState(false);
@@ -33,13 +41,17 @@ export function ResumeViewer({ variants, lang }: ResumeViewerProps) {
       const urlIndex = variants.findIndex((variant) => variant.variant === urlVariant);
       if (urlIndex >= 0) {
         setActiveVariant(urlIndex);
-        localStorage.setItem("resume-variant", urlVariant);
+        saveVariant(urlVariant);
         return;
       }
     }
-    const saved = localStorage.getItem("resume-variant");
-    const savedIndex = variants.findIndex((variant) => variant.variant === saved);
-    if (savedIndex >= 0) setActiveVariant(savedIndex);
+    try {
+      const saved = localStorage.getItem("resume-variant");
+      const savedIndex = variants.findIndex((variant) => variant.variant === saved);
+      if (savedIndex >= 0) setActiveVariant(savedIndex);
+    } catch {
+      // Keep the default variant.
+    }
   }, [variants]);
 
   // Calculate scale for mobile to fit paper in viewport
@@ -173,7 +185,10 @@ export function ResumeViewer({ variants, lang }: ResumeViewerProps) {
                     onClick={() => {
                       setActiveVariant(i);
                       setDropdownOpen(false);
-                      localStorage.setItem('resume-variant', v.variant);
+                      const url = new URL(window.location.href);
+                      url.searchParams.set("variant", v.variant);
+                      window.history.replaceState(window.history.state, "", url);
+                      saveVariant(v.variant);
                     }}
                     className={`flex items-center gap-2 mx-1 px-2 py-1.5 rounded-lg text-sm cursor-pointer select-none whitespace-nowrap ${
                       i === activeVariant
