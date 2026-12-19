@@ -41,3 +41,6 @@ Notion Version/
 
 # Resume PDF cache
 resume/cache/
+
+# Local source photos (only gallery exports belong in public)
+/life-drafts/
