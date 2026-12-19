@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { RiBriefcaseLine } from "react-icons/ri";
@@ -306,6 +307,15 @@ export function PersonalizedHome({
             />
           </>
         )}
+      </div>
+
+      <div className="flex justify-center pb-6 md:pb-10">
+        <Link
+          href={`/${lang}/visual`}
+          className="py-3 text-sm text-neutral-600 underline underline-offset-4 hover:decoration-2 dark:text-neutral-300 md:py-1"
+        >
+          {isEn ? "Design Archive" : "设计档案"}
+        </Link>
       </div>
     </div>
   );
