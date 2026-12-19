@@ -374,6 +374,9 @@ content:
             label: Image
             type: image
             required: true
+          - name: preview
+            label: Thumbnail (optional)
+            type: image
           - name: category
             label: Category
             type: select
