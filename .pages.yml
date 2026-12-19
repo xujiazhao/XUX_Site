@@ -40,7 +40,6 @@ content:
             - { value: ai, label: "AI" }
             - { value: consumer, label: "Consumer" }
             - { value: fintech, label: "Fintech" }
-            - { value: life, label: "Life" }
       - name: displayIn
         label: Display Lenses
         type: select
@@ -50,7 +49,6 @@ content:
             - { value: ai, label: "AI" }
             - { value: consumer, label: "Consumer" }
             - { value: fintech, label: "Fintech" }
-            - { value: life, label: "Life" }
       - name: favicon
         label: Favicon
         type: image
@@ -98,7 +96,6 @@ content:
             - { value: ai, label: "AI" }
             - { value: consumer, label: "消费品" }
             - { value: fintech, label: "金融科技" }
-            - { value: life, label: "猫奴与生活" }
       - name: displayIn
         label: Display Lenses
         type: select
@@ -108,7 +105,6 @@ content:
             - { value: ai, label: "AI" }
             - { value: consumer, label: "消费品" }
             - { value: fintech, label: "金融科技" }
-            - { value: life, label: "猫奴与生活" }
       - name: favicon
         label: Favicon
         type: image
@@ -135,6 +131,19 @@ content:
       - name: intro
         label: Intro
         type: text
+      - name: personaIntros
+        label: Intro by lens
+        type: object
+        fields:
+          - name: ai
+            label: AI
+            type: text
+          - name: consumer
+            label: Consumer
+            type: text
+          - name: fintech
+            label: Fintech
+            type: text
       - name: sorting
         label: Sorting
         type: number
@@ -186,6 +195,19 @@ content:
       - name: intro
         label: Intro
         type: text
+      - name: personaIntros
+        label: 分视角简介
+        type: object
+        fields:
+          - name: ai
+            label: AI
+            type: text
+          - name: consumer
+            label: 消费品
+            type: text
+          - name: fintech
+            label: 金融科技
+            type: text
       - name: sorting
         label: Sorting
         type: number
