@@ -5,6 +5,7 @@ import { COLLABORATION_NOTE_EN, COLLABORATION_NOTE_ZH } from "@/lib/constants";
 import {
   DEFAULT_VIEW_ID,
   LENSES,
+  LENS_IDS,
   LENS_LIST,
   type ViewId,
 } from "@/lib/personas";
@@ -29,7 +30,6 @@ const ANIM_DURATION = 200; // ms, keep in sync with CSS duration-200
 const CONTACT_ACTION_CLASS =
   `${GLASS_BUTTON} h-11 w-full whitespace-nowrap px-1 text-sm text-neutral-900 dark:text-neutral-100 md:h-10 md:w-auto md:px-5`;
 
-const AMBIENT_CYCLE_IDS: ViewId[] = ["ai", "consumer", "fintech", "life"];
 const WEIGHT_TRANSITION_MS = 220;
 const COLLAPSE_DURATION_MS = 420;
 
@@ -120,22 +120,24 @@ function DesktopLensSwitcher({
   const suppressNextClickRef = useRef(false);
   const openedAtRef = useRef(0);
   const prevTargetRef = useRef<ViewId>(viewId);
-  const prevAmbientRef = useRef<number>(0);
   const prevViewRef = useRef<ViewId>(viewId);
 
   const [isExpanded, setIsExpanded] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [collapseState, setCollapseState] = useState<CollapseState | null>(null);
-  const [leadingView, setLeadingView] = useState<ViewId>(viewId);
+  const [settledView, setSettledView] = useState<ViewId>(viewId);
   const [hoveredView, setHoveredView] = useState<ViewId | null>(null);
   const [hasPicked, setHasPicked] = useState(() => viewId !== DEFAULT_VIEW_ID);
   const [bubbleReady, setBubbleReady] = useState(false);
 
-  // Ambient letter-bounce teaser inside slot 0 before the visitor makes a manual pick
-  const [ambientIdx, setAmbientIdx] = useState(0);
-  const [ambientAnimKey, setAmbientAnimKey] = useState(0);
+  // Move the actual preview button to the front so hover keeps its label and click target.
+  const [ambientView, setAmbientView] = useState<ViewId | null>(null);
+  const leadingView = ambientView ?? settledView;
+  const anchorView = useCallback((id: ViewId) => {
+    setAmbientView(null);
+    setSettledView(id);
+  }, []);
 
-  // Active specialty always anchors slot 0 when settled so re-hover never shifts or flickers
   const orderedLenses = useMemo(() => {
     const lead = LENS_LIST.find((item) => item.id === leadingView);
     if (!lead) return LENS_LIST;
@@ -180,9 +182,9 @@ function DesktopLensSwitcher({
     if (prevViewRef.current !== viewId) {
       prevViewRef.current = viewId;
       if (viewId !== DEFAULT_VIEW_ID) setHasPicked(true);
-      if (!collapseTimerRef.current) setLeadingView(viewId);
+      if (!collapseTimerRef.current) anchorView(viewId);
     }
-  }, [viewId]);
+  }, [viewId, anchorView]);
 
   const openSwitcher = useCallback(
     (force = false) => {
@@ -219,7 +221,7 @@ function DesktopLensSwitcher({
 
       if (reducedMotion || !wasOpen) {
         setCollapseState(null);
-        setLeadingView(targetId);
+        anchorView(targetId);
         if (liveWidth > 0) paintBubble(0, liveWidth);
         if (scrollContainerRef.current) {
           scrollContainerRef.current.scrollLeft = 0;
@@ -268,7 +270,7 @@ function DesktopLensSwitcher({
         collapseTimerRef.current = null;
         stopBubbleRaf();
         setCollapseState(null);
-        setLeadingView(targetId);
+        anchorView(targetId);
         const targetBtn = tabRefs.current.get(targetId);
         if (targetBtn) {
           paintBubble(0, targetBtn.getBoundingClientRect().width);
@@ -284,7 +286,7 @@ function DesktopLensSwitcher({
         }
       }, COLLAPSE_DURATION_MS + 40);
     },
-    [cancelTimers, collapseState, isExpanded, paintBubble, stopBubbleRaf],
+    [anchorView, cancelTimers, collapseState, isExpanded, paintBubble, stopBubbleRaf],
   );
 
   const scheduleCloseSwitcher = useCallback(() => {
@@ -397,12 +399,14 @@ function DesktopLensSwitcher({
 
     const timer = window.setInterval(() => {
       if (!rowRef.current?.offsetWidth || document.documentElement.classList.contains("theme-switching")) return;
-      setAmbientIdx((prev) => (prev + 1) % AMBIENT_CYCLE_IDS.length);
-      setAmbientAnimKey((prev) => prev + 1);
+      setAmbientView((prev) => {
+        const index = LENS_IDS.indexOf(prev ?? viewId);
+        return LENS_IDS[(index + 1) % LENS_IDS.length];
+      });
     }, 2600);
 
     return () => window.clearInterval(timer);
-  }, [isExpanded, collapseState, hasPicked]);
+  }, [isExpanded, collapseState, hasPicked, viewId]);
 
   // Close on outside tap or Escape (supports touch & keyboard users)
   useEffect(() => {
@@ -427,19 +431,16 @@ function DesktopLensSwitcher({
     };
   }, [isExpanded, collapseTo, viewId]);
 
-  const isRestingAmbient = !isExpanded && !collapseState && !hasPicked;
-  const ambientViewId = AMBIENT_CYCLE_IDS[ambientIdx];
-  const targetView = hoveredView ?? viewId;
+  const targetView = isExpanded ? hoveredView ?? leadingView : leadingView;
 
   const measureActiveBubble = useCallback(() => {
-    const id = isExpanded ? targetView : leadingView;
-    const btn = tabRefs.current.get(id);
+    const btn = tabRefs.current.get(targetView);
     if (!btn) return null;
     return {
       left: isExpanded ? btn.offsetLeft : 0,
       width: btn.getBoundingClientRect().width,
     };
-  }, [isExpanded, leadingView, targetView]);
+  }, [isExpanded, targetView]);
 
   // Unified 120fps rAF bubble driver:
   // - Same tab expanding/contracting (400 <-> 600): tracks live sub-pixel width 1:1 with zero lag
@@ -458,9 +459,7 @@ function DesktopLensSwitcher({
 
     const prevPos = bubblePosRef.current;
     const targetChanged = prevTargetRef.current !== targetView;
-    const ambientChanged = prevAmbientRef.current !== ambientIdx;
     prevTargetRef.current = targetView;
-    prevAmbientRef.current = ambientIdx;
 
     if (!prevPos || reducedMotion) {
       paintBubble(target.left, target.width);
@@ -471,7 +470,6 @@ function DesktopLensSwitcher({
     setBubbleReady(true);
     const startLeft = prevPos.left;
     const startWidth = prevPos.width;
-    const shouldInterpolate = targetChanged || ambientChanged;
     const startTime = performance.now();
 
     // Run slightly past 220ms so final sub-pixel font-weight settle is captured cleanly
@@ -485,7 +483,7 @@ function DesktopLensSwitcher({
       }
 
       const elapsed = now - startTime;
-      if (shouldInterpolate) {
+      if (targetChanged) {
         const p = Math.min(1, elapsed / WEIGHT_TRANSITION_MS);
         const e = easeWeight(p);
         paintBubble(
@@ -506,7 +504,7 @@ function DesktopLensSwitcher({
       }
     };
 
-    if (!shouldInterpolate) {
+    if (!targetChanged) {
       paintBubble(target.left, target.width);
     }
     bubbleRafRef.current = window.requestAnimationFrame(tick);
@@ -517,7 +515,6 @@ function DesktopLensSwitcher({
     collapseState,
     leadingView,
     targetView,
-    ambientIdx,
     lang,
     measureActiveBubble,
     paintBubble,
@@ -534,11 +531,12 @@ function DesktopLensSwitcher({
     return () => window.removeEventListener("resize", onResize);
   }, [collapseState, measureActiveBubble, paintBubble]);
 
-  const handleTabClick = (id: ViewId, isSlot0: boolean) => {
+  const handleTabClick = (id: ViewId, isSlot0: boolean, isTouch: boolean) => {
     if (suppressNextClickRef.current) return;
     // Touch tap on collapsed slot 0 fires synthetic mouseenter right before click;
     // ignore the opening tap so mobile users can actually pick another specialty.
-    if (isSlot0 && (!isExpanded || performance.now() - openedAtRef.current < 240)) {
+    const openingTap = isTouch && performance.now() - openedAtRef.current < 240;
+    if (isSlot0 && (!isExpanded || openingTap)) {
       if (!isExpanded) openSwitcher(true);
       return;
     }
@@ -615,15 +613,7 @@ function DesktopLensSwitcher({
                 : isSlot0;
             const isHoveredInBubble = isExpanded && lens.id === targetView;
 
-            const showAmbientTeaser = isSlot0 && isRestingAmbient;
-            const displayLabel = showAmbientTeaser
-              ? isEn
-                ? LENSES[ambientViewId].label.en
-                : LENSES[ambientViewId].label.zh
-              : isEn
-                ? lens.label.en
-                : lens.label.zh;
-            const isBouncing = showAmbientTeaser && ambientAnimKey > 0;
+            const displayLabel = isEn ? lens.label.en : lens.label.zh;
 
             const isVisible =
               isExpanded || (collapseState ? isCollapsingTarget : isSlot0);
@@ -679,7 +669,11 @@ function DesktopLensSwitcher({
                   openSwitcher();
                   setHoveredView(lens.id);
                 }}
-                onClick={() => handleTabClick(lens.id, isSlot0)}
+                onClick={(event) => handleTabClick(
+                  lens.id,
+                  isSlot0,
+                  (event.nativeEvent as PointerEvent).pointerType === "touch",
+                )}
                 style={buttonStyle}
                 className={`relative z-10 inline-flex shrink-0 items-center whitespace-nowrap rounded-2xl px-3 py-1.5 text-xl md:text-3xl tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE9933] motion-reduce:!transition-none ${
                   isVisible
@@ -699,12 +693,7 @@ function DesktopLensSwitcher({
 
                 {/* Visible specialty text — naturally bolds 400 -> 600 on hover and pushes following items right */}
                 <span
-                  key={
-                    showAmbientTeaser
-                      ? `${ambientViewId}-${ambientAnimKey}`
-                      : lens.id
-                  }
-                  className={`relative z-10 inline-flex items-center bubble-specialty-text ${
+                  className={`pointer-events-none relative z-10 inline-flex items-center bubble-specialty-text ${
                     isInBubble
                       ? isHoveredInBubble
                         ? "bubble-specialty-text--hovered text-[#EE9933]"
@@ -712,11 +701,11 @@ function DesktopLensSwitcher({
                       : "text-neutral-400 dark:text-neutral-500"
                   }`}
                 >
-                  {isBouncing
+                  {lens.id === ambientView
                     ? displayLabel.split("").map((char, charIdx) => (
                         <span
                           key={`${char}-${charIdx}`}
-                          className="inline-block animate-letter-bounce"
+                          className={isScrollable ? "inline-block" : "inline-block animate-letter-bounce"}
                           style={{ animationDelay: `${charIdx * 35}ms` }}
                         >
                           {char === " " ? "\u00A0" : char}
