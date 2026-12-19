@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { RiCameraLine, RiCloseLine } from "react-icons/ri";
+import { RiCloseLine } from "react-icons/ri";
 import type { PostSummary } from "@/lib/api";
 import type { LifePhoto } from "@/lib/life-gallery";
 import DateFormatter from "./date-formatter";
@@ -127,12 +127,11 @@ export function LifeView({ lang, notes, photos, visuals }: Props) {
         </section>
       )}
 
-      {/* 2. Pets Corner (小动物专区) */}
-      <section className="mb-20">
-        <h2 className="mb-6 text-3xl md:text-4xl font-bold tracking-tighter leading-tight">
-          {isEn ? "Pets" : "小动物"}
-        </h2>
-        {petPhotos.length > 0 ? (
+      {petPhotos.length > 0 && (
+        <section className="mb-12 md:mb-20">
+          <h2 className="mb-6 text-3xl md:text-4xl font-bold tracking-tighter leading-tight">
+            {isEn ? "Pets" : "小动物"}
+          </h2>
           <div className="homepage-media-breakout grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {petPhotos.map((photo) => {
               const title = isEn ? photo.titleEn : photo.titleZh;
@@ -167,23 +166,8 @@ export function LifeView({ lang, notes, photos, visuals }: Props) {
               );
             })}
           </div>
-        ) : (
-          <div className="liquid-glass-panel rounded-3xl px-7 py-10 text-center">
-            <RiCameraLine
-              aria-hidden="true"
-              className="mx-auto mb-2.5 h-6 w-6 text-neutral-400 dark:text-neutral-500"
-            />
-            <p className="text-base font-medium text-neutral-800 dark:text-neutral-200">
-              {isEn ? "Pet album coming soon" : "宠物相册整理中"}
-            </p>
-            <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
-              {isEn
-                ? "Upload pet photos in Pages CMS (Pets & Photography Gallery) or content/life-gallery.md."
-                : "在 Pages CMS 的 Pets & Photography Gallery 或 content/life-gallery.md 中添加 category: pet 即可自动展示。"}
-            </p>
-          </div>
-        )}
-      </section>
+        </section>
+      )}
 
       {/* 3. Bottom: Masonry Visual Stream (摄影 Taste + 手绘/建模/渲染基本功) */}
       <section>
