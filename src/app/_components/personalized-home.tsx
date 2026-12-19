@@ -48,17 +48,16 @@ function readHydratedView(fallback: ViewId): ViewId {
   return fallback;
 }
 
+const INITIAL_PROJECT_COUNT = 6;
+const MAX_PROJECT_COUNT = 9;
+
 function ProjectSection({
-  featured,
-  display,
-  hidden,
+  projects,
   viewId,
   lang,
   isEn,
 }: {
-  featured: PostSummary[];
-  display: PostSummary[];
-  hidden: PostSummary[];
+  projects: PostSummary[];
   viewId: ViewId;
   lang: string;
   isEn: boolean;
@@ -74,11 +73,13 @@ function ProjectSection({
     sectionKey: `project-${viewId}`,
   });
 
-  const featuredSlugs = useMemo(
-    () => new Set(featured.map((item) => item.slug)),
-    [featured],
-  );
-  const visible = useMemo(() => [...featured, ...display], [featured, display]);
+  const priority = (post: PostSummary) =>
+    post.personaSorting?.[viewId] ?? post.sorting ?? 0;
+  const ranked = [...projects].sort((a, b) => priority(b) - priority(a));
+  const { featured, display } = partitionByTier(ranked, viewId);
+  const ordered = [...featured, ...display].slice(0, MAX_PROJECT_COUNT);
+  const extraCount = ordered.length - INITIAL_PROJECT_COUNT;
+  if (!ordered.length) return null;
 
   return (
     <section className="mb-12 md:mb-20">
@@ -89,37 +90,31 @@ function ProjectSection({
         ref={gridRef}
         className="homepage-media-breakout homepage-project-grid grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3"
       >
-        {visible.map((post, index) => (
-          <div key={post.slug} data-collapse-base="">
-            <ProjectCard
-              post={post}
-              lang={lang}
-              priority={index < 3}
-              introOverride={getViewIntro(post, viewId)}
-              featured={featuredSlugs.has(post.slug)}
-            />
-          </div>
-        ))}
-        {hidden.map((post) => (
-          <div
-            key={post.slug}
-            style={!expanded ? { display: "none" } : undefined}
-            inert={!contentVisible}
-            className={`transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${
-              contentVisible
-                ? "translate-y-0 opacity-100"
-                : "pointer-events-none -translate-y-2 opacity-0"
-            }`}
-          >
-            <ProjectCard
-              post={post}
-              lang={lang}
-              introOverride={getViewIntro(post, viewId)}
-            />
-          </div>
-        ))}
+        {ordered.map((post, index) => {
+          const isExtra = index >= INITIAL_PROJECT_COUNT;
+          const concealed = isExtra && !contentVisible;
+          return (
+            <div
+              key={post.slug}
+              data-collapse-base={isExtra ? undefined : ""}
+              style={isExtra && !expanded ? { display: "none" } : undefined}
+              inert={concealed}
+              className={`transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${
+                concealed ? "pointer-events-none -translate-y-2 opacity-0" : ""
+              }`}
+            >
+              <ProjectCard
+                post={post}
+                lang={lang}
+                priority={index < 3}
+                introOverride={getViewIntro(post, viewId)}
+                featured={index < featured.length}
+              />
+            </div>
+          );
+        })}
       </div>
-      {hidden.length > 0 && (
+      {extraCount > 0 && (
         <div className="mt-6 flex justify-center">
           <ExpandableToggleButton
             onClick={toggle}
@@ -129,10 +124,10 @@ function ProjectSection({
               expanded
                 ? isEn
                   ? "Show less"
-                  : "收起其余项目"
+                  : "收起项目"
                 : isEn
-                  ? `View ${hidden.length} more projects`
-                  : `查看其余 ${hidden.length} 个项目`
+                  ? `View ${extraCount} more ${extraCount === 1 ? "project" : "projects"}`
+                  : `再看 ${extraCount} 个项目`
             }
           />
         </div>
@@ -233,10 +228,6 @@ export function PersonalizedHome({
     [lang, router, transitionTo],
   );
 
-  const tieredProjects = useMemo(
-    () => partitionByTier(projects, displayedView, 6, 6),
-    [projects, displayedView],
-  );
   const tieredWritings = useMemo(
     () => partitionByTier(writings, displayedView, 6),
     [writings, displayedView],
@@ -294,18 +285,14 @@ export function PersonalizedHome({
               />
             </section>
 
-            {/* 2. Project (with Featured badges when a specific lens is active) */}
             <ProjectSection
               key={`project-${displayedView}`}
-              featured={tieredProjects.featured}
-              display={tieredProjects.display}
-              hidden={tieredProjects.hidden}
+              projects={projects}
               viewId={displayedView}
               lang={lang}
               isEn={isEn}
             />
 
-            {/* 3. Writing */}
             <WritingSection
               key={`writing-${displayedView}`}
               writings={[

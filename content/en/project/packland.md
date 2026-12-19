@@ -5,8 +5,8 @@ intro: "Self-operated physical TCG pack-opening platform"
 sorting: 9
 coverImage: "/assets/cover-image/PackLand.webp"
 favicon: "/assets/favicon/packland.svg"
-featuredIn: ["consumer", "fintech"]
-displayIn: []
+featuredIn: ["consumer"]
+displayIn: ["fintech"]
 personaIntros:
   consumer: "Physical TCG pack-ripping platform reimagining collectible unboxing UX"
   fintech: "Physical TCG platform with 7-day locked-valuation instant buyback, vaulting & settlement loop"

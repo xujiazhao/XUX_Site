@@ -6,7 +6,7 @@ coverImage: "/assets/cover-image/tiptoeingchina.webp"
 sorting: 1
 intro: "文化旅行品牌视觉体系与摄影叙事探索"
 featuredIn: []
-displayIn: []
+displayIn: ["consumer"]
 ---
 
 > 将复杂化为清晰——一个理解中国的品牌形象。

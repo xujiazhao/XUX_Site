@@ -56,6 +56,17 @@ function asStringArray(value: unknown): string[] {
     : [];
 }
 
+function asNumberRecord(value: unknown): Record<string, number> | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
+  const result: Record<string, number> = {};
+  for (const [key, entry] of Object.entries(value)) {
+    if (typeof entry === "number" && Number.isFinite(entry)) {
+      result[key] = entry;
+    }
+  }
+  return Object.keys(result).length ? result : undefined;
+}
+
 function asStringRecord(value: unknown): Record<string, string> | undefined {
   if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
   const result: Record<string, string> = {};
@@ -135,6 +146,7 @@ export const getItemBySlug = cache(
       dateRange: asString(data.dateRange),
       type: asString(data.type),
       sorting: typeof data.sorting === "number" ? data.sorting : 0,
+      personaSorting: asNumberRecord(data.personaSorting),
       area: asStringArray(data.area),
       skill: asStringArray(data.skill),
       favicon: asString(data.favicon),

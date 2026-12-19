@@ -6,7 +6,7 @@ coverImage: "/assets/cover-image/LandRover.webp"
 sorting: 2
 intro: "全流程 AIGC 打造的路虎品牌创意广告短片"
 featuredIn: []
-displayIn: ["consumer"]
+displayIn: ["ai", "consumer"]
 ---
 
 以下是我为路虎创作的广告宣传片，全部素材使用AI创作，并使用 Adobe Premiere Pro 剪辑拼接。AI 使用具体情况如下：

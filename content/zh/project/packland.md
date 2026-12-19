@@ -5,8 +5,8 @@ intro: "自营实物集换式卡牌（TCG）抽卡平台"
 sorting: 9
 coverImage: "/assets/cover-image/PackLand.webp"
 favicon: "/assets/favicon/packland.svg"
-featuredIn: ["consumer", "fintech"]
-displayIn: []
+featuredIn: ["consumer"]
+displayIn: ["fintech"]
 personaIntros:
   consumer: "自营实物集换式卡牌（TCG）抽卡平台，重构潮玩开箱消费体验"
   fintech: "内置 7 天锁定估值即时回购、入库托管与清算闭环的实物 TCG 交易平台"

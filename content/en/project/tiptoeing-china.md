@@ -6,7 +6,7 @@ coverImage: "/assets/cover-image/tiptoeingchina.webp"
 sorting: 1
 intro: "Cultural travel branding system and photographic storytelling"
 featuredIn: []
-displayIn: []
+displayIn: ["consumer"]
 ---
 
 > Translating complexity into clarity — a brand identity for understanding China.

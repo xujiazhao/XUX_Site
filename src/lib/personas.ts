@@ -113,18 +113,11 @@ export type TieredPartition = {
   hidden: PostSummary[];
 };
 
-/**
- * Tag-driven 3-tier partitioning (`featured` -> `display` -> `hide`).
- * When `minVisibleCount` is set (e.g. 6 for homepage Projects), the visible
- * set (`featured` + `display`) is guaranteed to have at least `minVisibleCount`
- * cards and fill complete 3-column desktop rows (zero orphan gaps), while
- * keeping `featured` count purely driven by `featuredIn` tags.
- */
+// Only collections with an explicit fallback may surface untagged items.
 export function partitionByTier(
   items: PostSummary[],
   viewId: ViewId,
   fallbackVisibleLimit?: number,
-  minVisibleCount?: number,
 ): TieredPartition {
   const featured: PostSummary[] = [];
   const display: PostSummary[] = [];
@@ -141,29 +134,11 @@ export function partitionByTier(
     }
   }
 
-  if (typeof minVisibleCount === "number") {
-    const taggedCount = featured.length + display.length;
-    const rawTarget = Math.max(minVisibleCount, taggedCount);
-    const gridAligned =
-      rawTarget % 3 === 0 ? rawTarget : rawTarget + (3 - (rawTarget % 3));
-    const target = Math.min(gridAligned, items.length);
-    const remainingSlots = Math.max(0, target - featured.length);
-    const pool = [...display, ...hidden];
+  if (fallbackVisibleLimit !== undefined && !featured.length && !display.length) {
     return {
       featured,
-      display: pool.slice(0, remainingSlots),
-      hidden: pool.slice(remainingSlots),
-    };
-  }
-
-  if (featured.length === 0 && display.length === 0) {
-    return {
-      featured: [],
-      display: items.slice(0, fallbackVisibleLimit ?? items.length),
-      hidden:
-        typeof fallbackVisibleLimit === "number"
-          ? items.slice(fallbackVisibleLimit)
-          : [],
+      display: items.slice(0, fallbackVisibleLimit),
+      hidden: items.slice(fallbackVisibleLimit),
     };
   }
 

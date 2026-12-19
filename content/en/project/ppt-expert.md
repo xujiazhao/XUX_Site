@@ -6,7 +6,7 @@ coverImage: "/assets/cover-image/PPT.webp"
 sorting: 4
 intro: "AI-assisted presentation craft and visual storytelling guide"
 featuredIn: []
-displayIn: []
+displayIn: ["ai"]
 ---
 
 Since my childhood, I've been particularly passionate about making Presentations. Throughout my career, I've been specifically responsible for presentation design and deck production for major launch events and professional reports on multiple occasions. I consider myself worthy of being called a "PPT Master."

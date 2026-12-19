@@ -13,6 +13,7 @@ export type Post = {
   dateRange?: string;
   type?: string;
   sorting?: number;
+  personaSorting?: Record<string, number>;
   area?: string[];
   skill?: string[];
   favicon?: string;

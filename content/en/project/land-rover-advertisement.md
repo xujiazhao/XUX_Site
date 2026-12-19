@@ -6,7 +6,7 @@ coverImage: "/assets/cover-image/LandRover.webp"
 sorting: 2
 intro: "End-to-end AIGC brand commercial film for Jaguar Land Rover"
 featuredIn: []
-displayIn: ["consumer"]
+displayIn: ["ai", "consumer"]
 ---
 
 These are promotional videos I created for Land Rover. All assets were created using AI and edited together with Adobe Premiere Pro. AI usage:
