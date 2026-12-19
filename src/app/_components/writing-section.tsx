@@ -40,7 +40,7 @@ export function WritingSection({
   const title = isNotes ? (isEn ? "Notes" : "随记") : (isEn ? "Writing" : "写作");
 
   return (
-    <section className="mb-12 md:mb-20">
+    <section id={variant} className="mb-12 scroll-mt-20 md:mb-20">
       <h2 className={`mb-6 font-bold tracking-tighter leading-tight ${isNotes ? "text-3xl md:text-4xl" : "text-4xl md:text-5xl"}`}>
         {title}
       </h2>

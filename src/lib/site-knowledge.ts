@@ -120,7 +120,7 @@ export function buildLlmsTxt(): string {
     `- [Chinese Portfolio (中文主页)](${SITE_URL}/zh)`,
     `- [Resume (EN)](${SITE_URL}/en/resume) | [简历 (ZH)](${SITE_URL}/zh/resume)`,
     `- [My Atlas (Interactive Travel & Story Globe)](${SITE_URL}/en/atlas)`,
-    `- [Projects](${SITE_URL}/en/project) | [Experience](${SITE_URL}/en/experience) | [Writing](${SITE_URL}/en/writing) | [Life & Photography](${SITE_URL}/en/life) | [Design Archive](${SITE_URL}/en/visual)`,
+    `- [Projects](${SITE_URL}/en#project) | [Experience](${SITE_URL}/en#experience) | [Writing](${SITE_URL}/en#writing) | [Life & Photography](${SITE_URL}/en/life) | [Design Archive](${SITE_URL}/en/visual)`,
     `- [RSS Feed](${SITE_URL}/feed.xml)`,
     "",
     "## Projects",

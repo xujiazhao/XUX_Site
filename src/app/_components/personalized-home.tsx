@@ -83,7 +83,7 @@ function ProjectSection({
   if (!ordered.length) return null;
 
   return (
-    <section className="mb-12 md:mb-20">
+    <section id="project" className="mb-12 scroll-mt-20 md:mb-20">
       <h2 className="mb-6 text-4xl md:text-5xl font-bold tracking-tighter leading-tight">
         {isEn ? "Project" : "项目"}
       </h2>
@@ -269,7 +269,7 @@ export function PersonalizedHome({
           />
         ) : (
           <>
-            <section className="mb-12 md:mb-20">
+            <section id="experience" className="mb-12 scroll-mt-20 md:mb-20">
               <h2 className="mb-6 text-4xl md:text-5xl font-bold tracking-tighter leading-tight">
                 {isEn ? "Experience" : "经历"}
               </h2>
