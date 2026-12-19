@@ -1,44 +1,64 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { CloseButton } from "./close-button";
 import type { PostSummary } from "@/lib/api";
 import type { LifePhoto } from "@/lib/life-gallery";
-import { GLASS_BUTTON } from "./control-styles";
 import { WritingList } from "./writing-list";
 
 type Props = {
   lang: string;
   notes: PostSummary[];
   photos: LifePhoto[];
-  visuals: PostSummary[];
 };
 
-type MasonryFilter = "all" | "photography" | "craft";
+const SECTION_TITLE = "mb-6 text-3xl md:text-4xl font-bold tracking-tighter leading-tight";
 
-type MasonryItem =
-  | {
-      kind: "photo";
-      id: string;
-      src: string;
-      title: string;
-      subtitle?: string;
-      photo: LifePhoto;
-    }
-  | {
-      kind: "visual";
-      id: string;
-      src: string;
-      title: string;
-      tags: string[];
-      href: string;
-    };
+function PhotoTile({ photo, isEn, onOpen }: {
+  photo: LifePhoto;
+  isEn: boolean;
+  onOpen: (photo: LifePhoto) => void;
+}) {
+  const title = isEn ? photo.titleEn : photo.titleZh;
+  const location = isEn ? photo.locationEn : photo.locationZh;
+  const isCat = photo.category === "pet";
+  const { dimensions, src } = photo;
+  const ratio = dimensions ? dimensions.width / dimensions.height : 1;
+  const wide = isCat && ratio > 1;
 
-export function LifeView({ lang, notes, photos, visuals }: Props) {
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(photo)}
+      style={isCat ? { flexGrow: ratio } : undefined}
+      className={`group block w-full min-w-0 cursor-pointer rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE9933] sm:rounded-[24px] ${
+        isCat ? "lg:basis-0 lg:min-w-[140px]" : "mb-5 break-inside-avoid sm:mb-6"
+      } ${wide ? "col-span-2" : ""}`}
+    >
+      <span className="liquid-glass-media block rounded-2xl sm:rounded-[24px]">
+        <img
+          src={photo.preview || src}
+          alt={title}
+          width={dimensions?.width}
+          height={dimensions?.height}
+          loading="lazy"
+          decoding="async"
+          className="block h-auto w-full motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.02]"
+        />
+      </span>
+      <span className="mt-2 flex flex-wrap items-baseline justify-between gap-x-2 px-1 text-sm">
+        <span className="font-semibold leading-snug group-hover:underline">{title}</span>
+        {location && (
+          <span className="text-xs text-neutral-500 dark:text-neutral-400">{location}</span>
+        )}
+      </span>
+    </button>
+  );
+}
+
+export function LifeView({ lang, notes, photos }: Props) {
   const isEn = lang === "en";
-  const [filter, setFilter] = useState<MasonryFilter>("all");
   const [activePhoto, setActivePhoto] = useState<LifePhoto | null>(null);
 
   const closeLightbox = useCallback(() => setActivePhoto(null), []);
@@ -55,192 +75,37 @@ export function LifeView({ lang, notes, photos, visuals }: Props) {
   const petPhotos = photos.filter((p) => p.category === "pet");
   const photographyPhotos = photos.filter((p) => p.category === "photography");
 
-  const masonryItems: MasonryItem[] = [];
-  if (filter === "all" || filter === "photography") {
-    for (const photo of photographyPhotos) {
-      masonryItems.push({
-        kind: "photo",
-        id: `photo-${photo.id}`,
-        src: photo.src,
-        title: isEn ? photo.titleEn : photo.titleZh,
-        subtitle: isEn ? photo.locationEn : photo.locationZh,
-        photo,
-      });
-    }
-  }
-  if (filter === "all" || filter === "craft") {
-    for (const item of visuals) {
-      const src = item.coverImage || item.firstImage;
-      if (!src) continue;
-      masonryItems.push({
-        kind: "visual",
-        id: `visual-${item.slug}`,
-        src,
-        title: item.title,
-        tags: (item.skill || []).filter((t) => t !== "Archive"),
-        href: `/${lang}/visual/${item.slug}`,
-      });
-    }
-  }
-
-  const filterTabs: { id: MasonryFilter; label: string }[] = [
-    { id: "all", label: isEn ? "All" : "全部" },
-    { id: "photography", label: isEn ? "Photography" : "摄影" },
-    { id: "craft", label: isEn ? "Sketch & 3D Craft" : "手绘与建模" },
-  ];
+  const renderPhoto = (photo: LifePhoto) => (
+    <PhotoTile key={photo.id} photo={photo} isEn={isEn} onOpen={setActivePhoto} />
+  );
 
   return (
-    <div className="mb-12 md:mb-20">
-      {/* 1. Top: Life Notes (随记) */}
+    <div className="mb-12 space-y-12 md:mb-20 md:space-y-20">
       {notes.length > 0 && (
-        <section className="mb-12 md:mb-20">
-          <h2 className="mb-6 text-3xl md:text-4xl font-bold tracking-tighter leading-tight">
-            {isEn ? "Notes & Travels" : "随记与旅途"}
-          </h2>
+        <section>
+          <h2 className={SECTION_TITLE}>{isEn ? "Notes" : "随记"}</h2>
           <WritingList lang={lang} posts={notes} />
         </section>
       )}
 
       {petPhotos.length > 0 && (
-        <section className="mb-12 md:mb-20">
-          <h2 className="mb-6 text-3xl md:text-4xl font-bold tracking-tighter leading-tight">
-            {isEn ? "Pets" : "小动物"}
-          </h2>
-          <div className="homepage-media-breakout grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {petPhotos.map((photo) => {
-              const title = isEn ? photo.titleEn : photo.titleZh;
-              const loc = isEn ? photo.locationEn : photo.locationZh;
-              return (
-                <button
-                  key={photo.id}
-                  type="button"
-                  onClick={() => setActivePhoto(photo)}
-                  className="group block w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE9933] rounded-[24px]"
-                >
-                  <div className="liquid-glass-media overflow-hidden rounded-[24px]">
-                    <img
-                      src={photo.src}
-                      alt={title}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-auto w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                    />
-                  </div>
-                  <div className="mt-2 flex items-baseline justify-between gap-2 px-1">
-                    <span className="text-sm font-semibold group-hover:underline">
-                      {title}
-                    </span>
-                    {loc && (
-                      <span className="text-xs text-neutral-500 dark:text-neutral-400">
-                        {loc}
-                      </span>
-                    )}
-                  </div>
-                </button>
-              );
-            })}
+        <section>
+          <h2 className={SECTION_TITLE}>{isEn ? "Cats" : "猫猫"}</h2>
+          <div className="homepage-media-breakout grid grid-cols-2 items-start gap-x-3 gap-y-5 sm:grid-cols-3 sm:gap-4 lg:flex lg:flex-wrap">
+            {petPhotos.map(renderPhoto)}
           </div>
         </section>
       )}
 
-      {/* 3. Bottom: Masonry Visual Stream (摄影 Taste + 手绘/建模/渲染基本功) */}
-      <section>
-        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4">
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tighter leading-tight">
-            {isEn ? "Photography & Visual Craft" : "摄影与视觉基本功"}
-          </h2>
-
-          <div className="flex w-full items-center gap-1.5 text-[13px] sm:w-auto sm:gap-2 sm:text-sm">
-            {filterTabs.map((tab) => {
-              const isActive = filter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  aria-pressed={isActive}
-                  onClick={() => setFilter(tab.id)}
-                  className={`${GLASS_BUTTON} min-h-11 grow px-1 py-1.5 sm:min-h-9 sm:px-3.5 ${
-                    isActive
-                      ? "text-[#af5200] dark:text-[#ffb358] font-medium"
-                      : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
+      {photographyPhotos.length > 0 && (
+        <section>
+          <h2 className={SECTION_TITLE}>{isEn ? "Photos" : "照片"}</h2>
+          <div className="homepage-media-breakout columns-2 gap-3 sm:gap-5 lg:columns-3">
+            {photographyPhotos.map(renderPhoto)}
           </div>
-        </div>
+        </section>
+      )}
 
-        {/* True natural-aspect-ratio Masonry layout */}
-        <div className="homepage-media-breakout columns-1 gap-5 sm:columns-2 lg:columns-3">
-          {masonryItems.map((item) =>
-            item.kind === "photo" ? (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActivePhoto(item.photo)}
-                className="group mb-5 block w-full break-inside-avoid cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE9933] rounded-[24px]"
-              >
-                <div className="liquid-glass-media overflow-hidden rounded-[24px]">
-                  <img
-                    src={item.src}
-                    alt={item.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                  />
-                </div>
-                <div className="mt-2 flex items-baseline justify-between gap-2 px-1">
-                  <h3 className="text-sm font-semibold leading-snug group-hover:underline">
-                    {item.title}
-                  </h3>
-                  {item.subtitle && (
-                    <span className="shrink-0 text-xs text-neutral-500 dark:text-neutral-400">
-                      {item.subtitle}
-                    </span>
-                  )}
-                </div>
-              </button>
-            ) : (
-              <Link
-                key={item.id}
-                href={item.href}
-                className="group mb-5 block w-full break-inside-avoid rounded-[24px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE9933]"
-              >
-                <div className="liquid-glass-media overflow-hidden rounded-[24px]">
-                  <img
-                    src={item.src}
-                    alt={item.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                  />
-                </div>
-                <div className="mt-2 px-1">
-                  <h3 className="text-sm font-semibold leading-snug group-hover:underline">
-                    {item.title}
-                  </h3>
-                  {item.tags.length > 0 && (
-                    <div className="mt-1 flex flex-wrap gap-1">
-                      {item.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="inline-block rounded-md bg-neutral-200 px-1.5 py-0.5 text-xs font-medium text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </Link>
-            ),
-          )}
-        </div>
-      </section>
-
-      {/* Fullscreen Lightbox for Photography & Pet shots */}
       {activePhoto &&
         createPortal(
           <div

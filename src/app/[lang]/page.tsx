@@ -24,8 +24,7 @@ export default async function Index({
     (a, b) => (b.sorting || 0) - (a.sorting || 0),
   );
   const writings = getAllItemSummaries("writing", lang);
-  const visuals = getAllItemSummaries("visual", lang);
-  const lifePhotos = getLifePhotos();
+  const lifePhotos = await getLifePhotos();
 
   const isEn = lang === "en";
   const description = isEn ? SITE_DESCRIPTION_EN : SITE_DESCRIPTION_ZH;
@@ -96,7 +95,6 @@ export default async function Index({
           experiences={experiences}
           projects={projects}
           writings={writings}
-          visuals={visuals}
           lifePhotos={lifePhotos}
         />
       </Container>

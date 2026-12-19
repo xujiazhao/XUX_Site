@@ -28,7 +28,6 @@ type Props = {
   experiences: PostSummary[];
   projects: PostSummary[];
   writings: PostSummary[];
-  visuals: PostSummary[];
   lifePhotos: LifePhoto[];
   initialView?: ViewId;
 };
@@ -146,7 +145,6 @@ export function PersonalizedHome({
   experiences,
   projects,
   writings,
-  visuals,
   lifePhotos,
   initialView = DEFAULT_VIEW_ID,
 }: Props) {
@@ -278,7 +276,6 @@ export function PersonalizedHome({
             lang={lang}
             notes={lifeNotes}
             photos={lifePhotos}
-            visuals={visuals}
           />
         ) : (
           <>

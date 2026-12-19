@@ -61,8 +61,8 @@ export const LENSES: Record<LensId, LensDefinition> = {
     kind: "life",
     label: { zh: "猫奴", en: "Cat Lover" },
     tagline: {
-      zh: "工作之外的松弛时刻：生活随记、宠物日常、摄影与造型基本功",
-      en: "Off-duty moments: notes, pets, photography, and foundational craft",
+      zh: "生活随记、猫猫日常和旅途中的照片",
+      en: "Personal notes, cats, and photos from the road",
     },
     resumeVariant: "product-designer",
   },

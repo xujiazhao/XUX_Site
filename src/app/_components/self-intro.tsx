@@ -845,15 +845,9 @@ function ViewBio({ lang, viewId }: { lang: string; viewId: ViewId }) {
   }
 
   if (viewId === "life") {
-    return isEn ? (
-      <>
-        Away from screens and product roadmaps, I’m a devoted pet person who loves wandering with a camera—and keeping my hands warm with sketching and 3D craft. No metrics here, just travel notes, pets, photography, and visual studies.
-      </>
-    ) : (
-      <>
-        工作之外，我是一个重度猫奴，也喜欢带着相机在旅途中记录光影，偶尔翻翻当年打磨手绘、建模与渲染的基本功。这里没有 KPI 和路线图，只有随记、小动物、摄影和纯粹的视觉作品。
-      </>
-    );
+    return isEn
+      ? "I’m a cat person, and I like to travel with a camera. Here are a few notes, the cats I’ve met, and photos from along the way."
+      : "工作之外，我是个重度猫奴，也喜欢带着相机去旅行。这里收着一些生活随记、遇见的猫猫，还有沿途拍下的风景。";
   }
 
   // Default "all" overview

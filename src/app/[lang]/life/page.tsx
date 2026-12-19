@@ -18,10 +18,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang } = await params;
   const isEn = lang === "en";
-  const title = isEn ? "Photography & Pets" : "摄影与宠物";
+  const title = isEn ? "Notes, Cats & Photos" : "随记、猫猫与照片";
   const description = isEn
-    ? "Off-duty moments from Jiazhao Xu: travel notes, pets, photography, and foundational sketching & 3D craft."
-    : "许嘉昭工作之外的松弛时刻：随记、小动物、摄影作品与手绘建模基本功。";
+    ? "Jiazhao Xu’s personal notes, cats, and photos from the road."
+    : "许嘉昭的生活随记、猫猫日常和旅途中的照片。";
 
   return {
     title,
@@ -44,8 +44,7 @@ export default async function LifePage({
     (a, b) => (b.sorting || 0) - (a.sorting || 0),
   );
   const writings = getAllItemSummaries("writing", lang);
-  const visuals = getAllItemSummaries("visual", lang);
-  const lifePhotos = getLifePhotos();
+  const lifePhotos = await getLifePhotos();
 
   return (
     <main data-page-language={lang} className="overflow-x-clip">
@@ -55,7 +54,6 @@ export default async function LifePage({
           experiences={experiences}
           projects={projects}
           writings={writings}
-          visuals={visuals}
           lifePhotos={lifePhotos}
           initialView="life"
         />
