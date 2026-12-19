@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { RiCloseLine } from "react-icons/ri";
+import { CloseButton } from "./close-button";
 import type { PostSummary } from "@/lib/api";
 import type { LifePhoto } from "@/lib/life-gallery";
 import { GLASS_BUTTON } from "./control-styles";
@@ -276,14 +276,7 @@ export function LifeView({ lang, notes, photos, visuals }: Props) {
             onClick={closeLightbox}
             className="fixed inset-0 z-[70] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md animate-lightbox-in"
           >
-            <button
-              type="button"
-              onClick={closeLightbox}
-              aria-label={isEn ? "Close" : "关闭"}
-              className="fixed right-5 top-5 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
-            >
-              <RiCloseLine className="h-5 w-5" aria-hidden="true" />
-            </button>
+            <CloseButton overlay label={isEn ? "Close" : "关闭"} onClose={closeLightbox} />
             <div
               className="max-h-[88vh] max-w-5xl"
               onClick={(event) => event.stopPropagation()}

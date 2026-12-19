@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { RiArrowLeftSLine, RiArrowRightSLine, RiCloseLine } from "react-icons/ri";
+import { RiArrowLeftSLine, RiArrowRightSLine } from "react-icons/ri";
+import { CloseButton } from "./close-button";
 
 type LightboxItem = {
   src: string;
@@ -135,17 +136,7 @@ export function Lightbox({ children }: { children: React.ReactNode }) {
             aria-modal="true"
             aria-label={activeItem.alt || "Image preview"}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                close();
-              }}
-              className="absolute top-4 right-4 z-10 rounded-full p-2 text-white/70 transition-colors hover:text-white"
-              aria-label="Close"
-            >
-              <RiCloseLine size={24} aria-hidden="true" />
-            </button>
+            <CloseButton overlay label="Close" onClose={close} />
 
             {hasMultiple && (
               <>

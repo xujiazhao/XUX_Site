@@ -14,7 +14,7 @@ import { useScrollReveal } from "./use-overflow-fade";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { GlassDropdown } from "./glass-dropdown";
-import { RiCloseLine } from "react-icons/ri";
+import { CloseButton } from "./close-button";
 
 type Props = {
   lang: string;
@@ -1054,14 +1054,7 @@ export function SelfIntro({
               <h3 id="wechat-qr-title" className="text-lg font-semibold">
                 {isEn ? "Scan to add WeChat" : "扫码添加微信"}
               </h3>
-              <button
-                type="button"
-                onClick={closeQR}
-                aria-label={isEn ? "Close" : "关闭"}
-                className="text-xl leading-none text-neutral-400 transition-colors hover:text-neutral-600 dark:hover:text-neutral-200"
-              >
-                <RiCloseLine aria-hidden="true" />
-              </button>
+              <CloseButton label={isEn ? "Close" : "关闭"} onClose={closeQR} />
             </div>
             <img
               src="/assets/functional-images/wechat-qr.webp"
@@ -1100,14 +1093,7 @@ export function SelfIntro({
               <h3 id="wechat-mobile-title" className="text-lg font-semibold">
                 {isEn ? "WeChat" : "微信"}
               </h3>
-              <button
-                type="button"
-                onClick={closeMobile}
-                aria-label={isEn ? "Close" : "关闭"}
-                className="text-xl leading-none text-neutral-400 transition-colors hover:text-neutral-600 dark:hover:text-neutral-200"
-              >
-                <RiCloseLine aria-hidden="true" />
-              </button>
+              <CloseButton label={isEn ? "Close" : "关闭"} onClose={closeMobile} />
             </div>
             <p className="mb-4 text-center text-base text-neutral-700 dark:text-neutral-300">
               WeChat ID: <span className="font-semibold">xux-ai</span>

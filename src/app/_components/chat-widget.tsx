@@ -2,7 +2,8 @@
 
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { RiChatSmile3Line, RiCloseLine, RiSendPlane2Line } from "react-icons/ri";
+import { RiChatSmile3Line, RiSendPlane2Line } from "react-icons/ri";
+import { CloseButton } from "./close-button";
 import { ChatMessageContent } from "./chat-message-content";
 
 type Message = {
@@ -282,14 +283,10 @@ export function ChatWidget({ lang }: Props) {
                     {isEn ? "Chat with Jiazhao" : "和嘉昭聊聊"}
                   </span>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setIsOpen(false)}
-                  aria-label={isEn ? "Close chat" : "关闭对话"}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-neutral-400 transition-colors hover:bg-neutral-200/50 hover:text-neutral-600 dark:text-neutral-500 dark:hover:bg-neutral-800 dark:hover:text-neutral-200"
-                >
-                  <RiCloseLine className="w-4 h-4" aria-hidden="true" />
-                </button>
+                <CloseButton
+                  label={isEn ? "Close chat" : "关闭对话"}
+                  onClose={() => setIsOpen(false)}
+                />
               </div>
 
               {/* Messages */}
