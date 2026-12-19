@@ -8,6 +8,7 @@ import {
   type NavigationRequest,
 } from "./navigation-transition";
 import {
+  canReturnToHomeHistory,
   clearPendingHomeDeparture,
   getHomePathname,
   markHomeDeparture,
@@ -373,6 +374,14 @@ export function NavigationTransitionController() {
       if (isTransitioningRef.current) {
         cancelTransition();
       }
+      if (
+        anchor.hasAttribute("data-breadcrumb-home") &&
+        canReturnToHomeHistory(window.location.pathname, url.pathname)
+      ) {
+        beginTransition(url.pathname, () => window.history.back());
+        return;
+      }
+
       const href = `${url.pathname}${url.search}${url.hash}`;
       const transitionStarted = beginTransition(url.pathname, () => {
         // Returning home restores its saved view; language switches and other

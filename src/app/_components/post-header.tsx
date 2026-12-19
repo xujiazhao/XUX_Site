@@ -14,7 +14,7 @@ type Props = {
 
 export function PostHeader({ title, byline, favicon, skill, area, type, dateRange, location }: Props) {
   return (
-    <header className={byline ? "mb-8 mt-8 border-b border-neutral-200 pb-6 dark:border-neutral-800 md:mt-14" : "mt-8"}>
+    <header className={byline ? "mt-4 mb-8 border-b border-neutral-200 pb-6 dark:border-neutral-800" : "mt-4"}>
       <PostTitle favicon={favicon}>{title}</PostTitle>
       {byline}
       {(skill && skill.length > 0) || (area && area.length > 0) || type || dateRange || location ? (

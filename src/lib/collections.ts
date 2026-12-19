@@ -1,5 +1,8 @@
 import type { ContentCollection } from "@/lib/api";
 
+// These projects also appear in the design archive under their original URLs.
+export const ARCHIVE_PROJECTS = new Set(["ppt-expert", "tiptoeing-china"]);
+
 export type CollectionMeta = {
   singularEn: string;
   singularZh: string;

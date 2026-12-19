@@ -1,7 +1,9 @@
+import { Breadcrumbs } from "@/app/_components/breadcrumbs";
+import { breadcrumbSchema, getBreadcrumbs } from "@/lib/breadcrumbs";
 import { getAllResumes } from "@resume/lib/resume-api";
 import markdownToHtml from "@/lib/markdownToHtml";
 import { ResumeViewer } from "@resume/components/resume-viewer";
-import { CMS_NAME, SITE_URL } from "@/lib/constants";
+import { SITE_URL } from "@/lib/constants";
 import type { Metadata } from "next";
 import { getPageAlternates, getPageSocialMetadata } from "@/lib/seo";
 import "@resume/resume.css";
@@ -47,6 +49,7 @@ export default async function ResumePage({
   const currentResumes = await getProcessedResumes(lang);
   const pageUrl = `${SITE_URL}/${lang}/resume`;
 
+  const breadcrumbs = getBreadcrumbs(lang, "resume");
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -58,24 +61,7 @@ export default async function ResumePage({
       isPartOf: { "@id": `${SITE_URL}/#website` },
       mainEntity: { "@id": `${SITE_URL}/#person` },
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: isEn ? CMS_NAME : "许嘉昭",
-          item: `${SITE_URL}/${lang}`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: isEn ? "Resume" : "简历",
-          item: pageUrl,
-        },
-      ],
-    },
+    breadcrumbSchema(breadcrumbs),
   ];
 
   return (
@@ -86,6 +72,11 @@ export default async function ResumePage({
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
+      <div className="shrink-0 bg-white dark:bg-neutral-950 print:hidden">
+        <div className="mx-auto max-w-[1200px] px-5 pt-2">
+          <Breadcrumbs lang={lang} items={breadcrumbs} />
+        </div>
+      </div>
       <ResumeViewer
         variants={currentResumes}
         lang={lang}

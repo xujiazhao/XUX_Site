@@ -1,19 +1,18 @@
+import { Breadcrumbs } from "@/app/_components/breadcrumbs";
+import { breadcrumbSchema, getBreadcrumbs } from "@/lib/breadcrumbs";
 import Container from "@/app/_components/container";
 import { ProjectCard } from "@/app/_components/content-cards";
 import { CoverImage } from "@/app/_components/cover-image";
 import { WritingList } from "./writing-list";
 import { ExperienceGrid } from "@/app/_components/experience-grid";
 import { getAllItemSummaries, type ContentCollection } from "@/lib/api";
-import { COLLECTION_META } from "@/lib/collections";
+import { ARCHIVE_PROJECTS, COLLECTION_META } from "@/lib/collections";
 import { CMS_NAME, SITE_URL } from "@/lib/constants";
 import { getLanguage } from "@/lib/i18n";
 import { getPageAlternates, getPageSocialMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RiBriefcaseLine } from "react-icons/ri";
-
-// These projects also appear in the design archive under their original URLs.
-const ARCHIVE_PROJECTS = new Set(["ppt-expert", "tiptoeing-china"]);
 
 export function getCollectionIndexMetadata(
   collection: ContentCollection,
@@ -64,6 +63,7 @@ export function CollectionIndexPage({
   }
 
   const pageUrl = `${SITE_URL}/${lang}/${collection}`;
+  const breadcrumbs = getBreadcrumbs(lang, collection);
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -86,24 +86,7 @@ export function CollectionIndexPage({
         })),
       },
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: isEn ? CMS_NAME : "许嘉昭",
-          item: `${SITE_URL}/${lang}`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: title,
-          item: pageUrl,
-        },
-      ],
-    },
+    breadcrumbSchema(breadcrumbs),
   ];
 
   return (
@@ -115,13 +98,9 @@ export function CollectionIndexPage({
         }}
       />
       <Container>
-        <section className="mt-12 mb-24">
-          <nav aria-label={isEn ? "Breadcrumb" : "面包屑导航"} className="mb-4 text-sm text-neutral-500 dark:text-neutral-400">
-            <Link href={`/${lang}`} className="hover:underline">
-              ← {isEn ? "Home" : "首页"}
-            </Link>
-          </nav>
-          <h1 className="mb-3 text-4xl font-bold tracking-tighter leading-tight md:text-6xl">
+        <section className="mt-4 mb-24 md:mt-6">
+          <Breadcrumbs lang={lang} items={breadcrumbs} />
+          <h1 className="mt-4 mb-3 text-4xl font-bold tracking-tighter leading-tight md:text-6xl">
             {title}
           </h1>
           <p className="mb-10 max-w-2xl text-base leading-relaxed text-neutral-600 dark:text-neutral-400 md:text-lg">
@@ -165,7 +144,7 @@ export function CollectionIndexPage({
               {items.map((post, index) => (
                 <Link
                   key={post.href}
-                  href={post.href}
+                  href={post.source === "project" ? `${post.href}?from=visual` : post.href}
                   className={post.source === "project" ? "group col-span-2 block sm:col-span-1 lg:col-span-2" : "group block"}
                 >
                   {(post.coverImage || post.firstImage) && (

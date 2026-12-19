@@ -1,3 +1,8 @@
+import { Suspense } from "react";
+import { ARCHIVE_PROJECTS } from "@/lib/collections";
+import { ArchiveBreadcrumbs } from "./archive-breadcrumbs";
+import { Breadcrumbs } from "@/app/_components/breadcrumbs";
+import { breadcrumbSchema, getBreadcrumbs } from "@/lib/breadcrumbs";
 import Link from "next/link";
 import { CMS_NAME, HOME_OG_IMAGE_URL, SITE_URL } from "@/lib/constants";
 import DateFormatter from "@/app/_components/date-formatter";
@@ -7,7 +12,6 @@ import { PostHeader } from "@/app/_components/post-header";
 import { WritingTag } from "./writing-tag";
 import type { ContentCollection } from "@/lib/api";
 import { getItemBySlug } from "@/lib/api";
-import { COLLECTION_META } from "@/lib/collections";
 import markdownToHtml from "@/lib/markdownToHtml";
 import { notFound } from "next/navigation";
 
@@ -79,32 +83,17 @@ export async function ContentDetailPage({ collection, lang, slug }: Props) {
         ...(post.skill && post.skill.length > 0 ? { keywords: post.skill.join(", ") } : {}),
       };
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: isEn ? CMS_NAME : "许嘉昭",
-        item: `${SITE_URL}/${lang}`,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: isEn ? COLLECTION_META[collection].pluralEn : COLLECTION_META[collection].pluralZh,
-        item: `${SITE_URL}/${lang}/${collection}`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: post.title,
-        item: pageUrl,
-      },
-    ],
-  };
-
-  const structuredData = [primaryEntity, breadcrumbSchema];
+  const detail = { label: post.title, href: `/${lang}/${collection}/${post.slug}` };
+  const breadcrumbs = getBreadcrumbs(lang, collection, detail);
+  const archiveTrail = collection === "project" && ARCHIVE_PROJECTS.has(slug)
+    ? getBreadcrumbs(lang, "visual", detail)
+    : null;
+  const primaryTrail = <Breadcrumbs lang={lang} items={breadcrumbs} />;
+  const structuredData = [
+    primaryEntity,
+    breadcrumbSchema(breadcrumbs),
+    ...(archiveTrail ? [breadcrumbSchema(archiveTrail)] : []),
+  ];
 
   return (
     <main data-page-language={lang}>
@@ -115,7 +104,15 @@ export async function ContentDetailPage({ collection, lang, slug }: Props) {
         }}
       />
       <Container>
-        <article className={`mx-auto mb-12 ${isWriting ? "writing-article max-w-[46rem]" : "max-w-[1024px]"}`}>
+        <article className={`mx-auto mt-4 mb-12 md:mt-6 ${isWriting ? "writing-article max-w-[46rem]" : "max-w-[1024px]"}`}>
+          {archiveTrail ? (
+            <Suspense fallback={primaryTrail}>
+              <ArchiveBreadcrumbs
+                project={primaryTrail}
+                archive={<Breadcrumbs lang={lang} items={archiveTrail} />}
+              />
+            </Suspense>
+          ) : primaryTrail}
           <PostHeader
             title={isWriting && lang === "zh" ? wrapChineseTitle(post.title) : post.title}
             favicon={post.favicon}

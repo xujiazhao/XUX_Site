@@ -1,6 +1,8 @@
+import { Breadcrumbs } from "@/app/_components/breadcrumbs";
+import { breadcrumbSchema, getBreadcrumbs } from "@/lib/breadcrumbs";
 import type { Metadata } from "next";
 import { PersonalGlobeOverlay } from "@/app/_components/personal-globe-overlay";
-import { CMS_NAME, SITE_URL } from "@/lib/constants";
+import { SITE_URL } from "@/lib/constants";
 import { getLanguage } from "@/lib/i18n";
 import { getPersonalGlobeData } from "@/lib/personal-globe";
 import { getPageAlternates, getPageSocialMetadata } from "@/lib/seo";
@@ -38,6 +40,7 @@ export default async function AtlasPage({
   const { places, routes } = getPersonalGlobeData(lang);
   const pageUrl = `${SITE_URL}/${lang}/atlas`;
 
+  const breadcrumbs = getBreadcrumbs(lang, "atlas");
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -54,24 +57,7 @@ export default async function AtlasPage({
         description: place.content,
       })),
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: isEn ? CMS_NAME : "许嘉昭",
-          item: `${SITE_URL}/${lang}`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: isEn ? "My Atlas" : "我的地图集",
-          item: pageUrl,
-        },
-      ],
-    },
+    breadcrumbSchema(breadcrumbs),
   ];
 
   return (
@@ -82,7 +68,9 @@ export default async function AtlasPage({
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <PersonalGlobeOverlay lang={lang} places={places} routes={routes} />
+      <PersonalGlobeOverlay lang={lang} places={places} routes={routes}>
+        <Breadcrumbs lang={lang} items={breadcrumbs} />
+      </PersonalGlobeOverlay>
     </>
   );
 }
