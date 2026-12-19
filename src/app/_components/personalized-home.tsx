@@ -9,6 +9,7 @@ import {
   DEFAULT_VIEW_ID,
   VIEW_QUERY_PARAM,
   VIEW_STORAGE_KEY,
+  getItemTier,
   getViewIntro,
   partitionByTier,
   resolveViewParam,
@@ -245,8 +246,9 @@ export function PersonalizedHome({
     [writings, displayedView],
   );
   const lifeNotes = useMemo(() => {
-    const part = partitionByTier(writings, "life");
-    return [...part.featured, ...part.display];
+    // Keep the archive's newest-first order across both visible tiers.
+    const notes = writings.filter((post) => getItemTier(post, "life") !== "hide");
+    return notes.length ? notes : writings;
   }, [writings]);
 
   return (

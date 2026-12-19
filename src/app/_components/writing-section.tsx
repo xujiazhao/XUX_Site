@@ -9,6 +9,7 @@ type Props = {
   writings: PostSummary[];
   extraWritings?: PostSummary[];
   sectionKeySuffix?: string;
+  variant?: "writing" | "notes";
   lang: string;
   isEn: boolean;
 };
@@ -17,9 +18,12 @@ export function WritingSection({
   writings,
   extraWritings,
   sectionKeySuffix,
+  variant = "writing",
   lang,
   isEn,
 }: Props) {
+  const isNotes = variant === "notes";
+  const limit = isNotes ? 5 : 6;
   const {
     containerRef,
     contentVisible,
@@ -27,17 +31,18 @@ export function WritingSection({
     isAnimating,
     toggle,
   } = useExpandableGrid<HTMLDivElement>({
-    homePathname: `/${lang}`,
-    sectionKey: sectionKeySuffix ? `writing-${sectionKeySuffix}` : "writing",
+    homePathname: isNotes ? `/${lang}/life` : `/${lang}`,
+    sectionKey: sectionKeySuffix ? `${variant}-${sectionKeySuffix}` : variant,
   });
 
-  const visible = extraWritings ? writings : writings.slice(0, 6);
-  const extra = extraWritings ?? writings.slice(6);
+  const visible = extraWritings ? writings : writings.slice(0, limit);
+  const extra = extraWritings ?? writings.slice(limit);
+  const title = isNotes ? (isEn ? "Notes" : "随记") : (isEn ? "Writing" : "写作");
 
   return (
     <section className="mb-12 md:mb-20">
-      <h2 className="mb-6 text-4xl md:text-5xl font-bold tracking-tighter leading-tight">
-        {isEn ? "Writing" : "写作"}
+      <h2 className={`mb-6 font-bold tracking-tighter leading-tight ${isNotes ? "text-3xl md:text-4xl" : "text-4xl md:text-5xl"}`}>
+        {title}
       </h2>
       <WritingList
         lang={lang}

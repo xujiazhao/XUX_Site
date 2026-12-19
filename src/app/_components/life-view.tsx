@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { CloseButton } from "./close-button";
 import type { PostSummary } from "@/lib/api";
 import type { LifePhoto } from "@/lib/life-gallery";
-import { WritingList } from "./writing-list";
+import { WritingSection } from "./writing-section";
 
 type Props = {
   lang: string;
@@ -82,10 +82,7 @@ export function LifeView({ lang, notes, photos }: Props) {
   return (
     <div className="mb-12 space-y-12 md:mb-20 md:space-y-20">
       {notes.length > 0 && (
-        <section>
-          <h2 className={SECTION_TITLE}>{isEn ? "Notes" : "随记"}</h2>
-          <WritingList lang={lang} posts={notes} />
-        </section>
+        <WritingSection variant="notes" writings={notes} lang={lang} isEn={isEn} />
       )}
 
       {petPhotos.length > 0 && (
