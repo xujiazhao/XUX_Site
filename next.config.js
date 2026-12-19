@@ -43,6 +43,11 @@ const sharedConfig = {
   },
   async redirects() {
     return [
+      ...["experience", "project", "writing"].map((section) => ({
+        source: `/:lang(en|zh)/${section}`,
+        destination: `/:lang#${section}`,
+        permanent: true,
+      })),
       {
         source: "/:lang(en|zh)/creation/:slug(copilot-podcast|ppt-expert|redotpay-reimagine|sig-combione|land-rover-advertisement|tiptoeing-china)",
         destination: "/:lang/project/:slug",
@@ -55,7 +60,7 @@ const sharedConfig = {
       },
       {
         source: "/:lang(en|zh)/creation",
-        destination: "/:lang/project",
+        destination: "/:lang#project",
         permanent: true,
       },
     ];
