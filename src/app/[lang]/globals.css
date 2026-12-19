@@ -1032,6 +1032,21 @@ html[data-language-transition-running] [data-language-transition-floating] {
   }
 }
 
+/* Reserve the hover interaction for large screens with a fine pointer. */
+.desktop-lenses {
+  display: none;
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .compact-lenses {
+    display: none;
+  }
+
+  .desktop-lenses {
+    display: block;
+  }
+}
+
 .bubble-specialty-text {
   font-weight: 400;
   transition:

@@ -81,7 +81,7 @@ function ProjectSection({
   const visible = useMemo(() => [...featured, ...display], [featured, display]);
 
   return (
-    <section className="mb-20">
+    <section className="mb-12 md:mb-20">
       <h2 className="mb-6 text-4xl md:text-5xl font-bold tracking-tighter leading-tight">
         {isEn ? "Project" : "项目"}
       </h2>
@@ -252,7 +252,7 @@ export function PersonalizedHome({
   }, [writings]);
 
   return (
-    <div className="mt-16">
+    <div className="mt-9 md:mt-16">
       {/* Stable anchor: Name + Interactive Subtitle Lens */}
       <h1 className="text-5xl md:text-8xl font-bold tracking-tighter leading-tight md:pr-8 mb-2">
         {isEn ? "Jiazhao Xu" : "许嘉昭"}
@@ -283,7 +283,7 @@ export function PersonalizedHome({
         ) : (
           <>
             {/* 1. Experience (always show all rows, reordered by tier without folding) */}
-            <section key={`experience-${displayedView}`} className="mb-20">
+            <section key={`experience-${displayedView}`} className="mb-12 md:mb-20">
               <h2 className="mb-6 text-4xl md:text-5xl font-bold tracking-tighter leading-tight">
                 {isEn ? "Experience" : "经历"}
               </h2>
