@@ -89,36 +89,35 @@ export function LifeView({ lang, notes, photos, visuals }: Props) {
   ];
 
   return (
-    <div className="mb-20">
+    <div className="mb-12 md:mb-20">
       {/* 1. Top: Life Notes (随记) */}
       {notes.length > 0 && (
-        <section className="mb-20">
+        <section className="mb-12 md:mb-20">
           <h2 className="mb-6 text-3xl md:text-4xl font-bold tracking-tighter leading-tight">
             {isEn ? "Notes & Travels" : "随记与旅途"}
           </h2>
           <div
-            className="grid"
-            style={{ gridTemplateColumns: "1fr auto auto", columnGap: "0.5rem" }}
+            className="grid grid-cols-1 gap-x-2 sm:grid-cols-[1fr_auto_auto]"
           >
             {notes.map((post) => (
               <Link
                 key={post.slug}
                 href={`/${lang}/writing/${post.slug}`}
-                className="group col-span-3 grid grid-cols-subgrid items-baseline border-b border-neutral-100 py-2.5 transition-[color,background-color] duration-200 hover:bg-neutral-100 dark:border-neutral-800 dark:hover:bg-neutral-900"
+                className="group grid grid-cols-[1fr_auto] items-baseline gap-y-1.5 sm:col-span-3 sm:grid-cols-subgrid sm:gap-y-0 border-b border-neutral-100 py-2.5 transition-[color,background-color] duration-200 hover:bg-neutral-100 dark:border-neutral-800 dark:hover:bg-neutral-900"
               >
-                <div className="min-w-0 mr-3">
+                <div className="col-span-2 min-w-0 sm:col-span-1 sm:mr-3">
                   <h3 className="text-base font-semibold group-hover:underline">
                     {post.title}
                   </h3>
                 </div>
-                <div className="flex items-baseline justify-end">
+                <div className="flex items-baseline sm:justify-end">
                   {post.type && (
                     <span className="inline-block rounded-lg bg-neutral-200 px-2 py-0.5 text-sm font-medium text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">
                       {post.type}
                     </span>
                   )}
                 </div>
-                <span className="whitespace-nowrap text-right text-base text-neutral-600 dark:text-neutral-400">
+                <span className="whitespace-nowrap text-right text-sm sm:text-base text-neutral-600 dark:text-neutral-400">
                   <DateFormatter dateString={post.date} lang={lang} />
                 </span>
               </Link>
@@ -176,17 +175,18 @@ export function LifeView({ lang, notes, photos, visuals }: Props) {
             {isEn ? "Photography & Visual Craft" : "摄影与视觉基本功"}
           </h2>
 
-          <div className="inline-flex flex-wrap items-center gap-2 text-sm">
+          <div className="flex w-full items-center gap-1.5 text-[13px] sm:w-auto sm:gap-2 sm:text-sm">
             {filterTabs.map((tab) => {
               const isActive = filter === tab.id;
               return (
                 <button
                   key={tab.id}
                   type="button"
+                  aria-pressed={isActive}
                   onClick={() => setFilter(tab.id)}
-                  className={`liquid-glass-control cursor-pointer rounded-xl px-3.5 py-1.5 transition-colors ${
+                  className={`liquid-glass-control min-h-11 grow cursor-pointer rounded-xl px-1 py-1.5 sm:min-h-0 sm:px-3.5 transition-colors ${
                     isActive
-                      ? "text-[#EE9933] font-medium"
+                      ? "text-[#af5200] dark:text-[#ffb358] font-medium"
                       : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
                   }`}
                 >

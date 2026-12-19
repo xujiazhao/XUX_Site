@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { RiArrowRightSLine } from "react-icons/ri";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ExpandableToggleButton } from "./expandable-toggle-button";
 import { EXPANDABLE_GRID_DURATION_MS } from "./use-expandable-grid";
@@ -159,9 +160,39 @@ export function ExperienceGrid({
 
   return (
     <div>
+      <div className="divide-y divide-neutral-100 dark:divide-neutral-800 md:hidden">
+        {allExperiences.map(({ exp, isExtra }) => {
+          if (isExtra && !expanded) return null;
+          return (
+            <Link
+              key={exp.slug}
+              href={`/${lang}/experience/${exp.slug}`}
+              className="flex items-center gap-3 py-3 active:bg-neutral-100 dark:active:bg-neutral-900"
+            >
+              {exp.favicon && (
+                <img
+                  src={exp.favicon}
+                  alt=""
+                  width={20}
+                  height={20}
+                  className={`h-5 w-5 shrink-0 object-contain ${exp.favicon === "/assets/favicon/one2x.svg" ? "dark:invert" : ""}`}
+                />
+              )}
+              <div className="min-w-0 flex-1">
+                <div className="font-semibold leading-snug">{exp.title}</div>
+                <div className="mt-1 flex flex-wrap gap-x-2 text-[13px] leading-5 text-neutral-600 dark:text-neutral-400">
+                  <span>{exp.dateRange || exp.date}</span>
+                  <span>{[exp.location, exp.type].filter(Boolean).join(" · ")}</span>
+                </div>
+              </div>
+              <RiArrowRightSLine aria-hidden="true" className="h-4 w-4 shrink-0 text-neutral-400" />
+            </Link>
+          );
+        })}
+      </div>
       <div
         ref={containerRef}
-        className="scroll-reveal-trigger relative flex text-base whitespace-nowrap"
+        className="scroll-reveal-trigger relative hidden text-base whitespace-nowrap md:flex"
         onMouseEnter={hoverProps.onMouseEnter}
         onMouseOver={(event) => {
           const cell = (event.target as HTMLElement).closest<HTMLElement>("[data-row]");
