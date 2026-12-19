@@ -17,9 +17,10 @@ Personal portfolio site for Jiazhao Xu (许嘉昭) — Product Manager for Medeo
 
 ```
 content/
-  en/           # English content (experience, project, writing, creation)
+  en/           # English content (experience, project, writing)
   zh/           # Chinese content
-  creation/     # Shared across languages (non-localized)
+  visual/       # Shared sketches, models, and visual studies
+  life-gallery.md  # Pet and photography entries with bilingual captions
 public/
   assets/
     cover-image/  # Cover images for content cards
@@ -62,10 +63,20 @@ Content is managed via Markdown files with frontmatter. Use [Pages CMS](https://
 
 ### Adding / Editing Content
 
-1. **Projects, Writings, Experiences, Creations** — Edit or create `.md` files in `content/en/` and `content/zh/`. Each file needs frontmatter with `title`, `date`, `intro`, `coverImage`, `favicon`, and optionally `sorting` (higher = displayed first for projects/experiences).
-2. **Resumes** — Edit `resume/content/en/*.md` and `resume/content/zh/*.md`. Resumes use HTML within markdown for precise layout control (icons, meta spans, etc.).
-3. **Images** — Place images in `public/assets/images/{project-name}/`. Use `.webp` format for optimized loading. Convert from PNG if needed: `cwebp input.png -o output.webp -q 85`.
-4. **Chatbot prompt** — Update the `SYSTEM_PROMPT` in `src/app/api/chat/route.ts` when project or experience information changes.
+1. **Projects, writing, and experience** — Use matching filenames under `content/en/` and `content/zh/`. Higher `sorting` values come first within each project and experience tier. Writing is ordered by date within each tier.
+2. **Visual work** — Put shared Markdown in `content/visual/`. The old Creation URLs redirect to the corresponding project or visual page.
+3. **Life** — Edit `content/life-gallery.md` or the Pets & Photography Gallery in Pages CMS. Each photo needs a unique ID, an image, a category (`pet` or `photography`) and both titles. The pet section appears when the first pet photo is added.
+4. **Resumes** — Edit `resume/content/en/*.md` and `resume/content/zh/*.md`. Resumes use HTML within Markdown for precise layout control.
+5. **Images** — Place images in `public/assets/images/{project-name}/`. Use WebP for optimized loading.
+6. **Chatbot prompt** — Update `SYSTEM_PROMPT` in `src/app/api/chat/route.ts` when project or experience information changes.
+
+### Homepage lenses
+
+The default lens is `ai`. Link to `/en?view=consumer`, `/en?view=fintech` or `/en/life` for other views. Use `/zh` for Chinese.
+
+- For projects and experience, assign `ai`, `consumer` or `fintech` in `featuredIn` and `displayIn`. Featured entries come first. All experiences remain visible. Project grids draw from untagged entries to reach at least six cards and complete rows of three when possible.
+- Set each project's optional `personaIntros` fields in both languages. Cards use the matching introduction, then fall back to `intro` or `excerpt`.
+- Writing also accepts `life` for Notes & Travels. Keep at least one article tagged for Life to show a curated list. With no matching tags the current fallback includes all articles.
 
 ### Image Production Guidelines
 
