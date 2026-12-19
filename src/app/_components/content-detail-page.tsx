@@ -103,7 +103,7 @@ export async function ContentDetailPage({ collection, lang, slug }: Props) {
         }}
       />
       <Container>
-        <article className="mx-auto mb-12 max-w-[1024px]">
+        <article className={`mx-auto mb-12 max-w-[1024px] ${isWriting ? "writing-article" : ""}`}>
           <PostHeader
             title={post.title}
             date={post.date}
