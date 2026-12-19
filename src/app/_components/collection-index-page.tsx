@@ -12,6 +12,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { RiBriefcaseLine } from "react-icons/ri";
 
+// These projects also appear in the design archive under their original URLs.
+const ARCHIVE_PROJECTS = new Set(["ppt-expert", "tiptoeing-china"]);
+
 export function getCollectionIndexMetadata(
   collection: ContentCollection,
   requestedLanguage: string,
@@ -44,7 +47,18 @@ export function CollectionIndexPage({
   const title = isEn ? meta.pluralEn : meta.pluralZh;
   const description = isEn ? meta.descriptionEn : meta.descriptionZh;
 
-  let items = getAllItemSummaries(collection, lang);
+  const entriesFor = (source: ContentCollection) =>
+    getAllItemSummaries(source, lang).map((post) => ({
+      ...post,
+      source,
+      href: `/${lang}/${source}/${post.slug}`,
+    }));
+
+  let items = entriesFor(collection);
+  if (collection === "visual") {
+    const projects = entriesFor("project").filter((post) => ARCHIVE_PROJECTS.has(post.slug));
+    items = [...projects, ...items];
+  }
   if (collection === "project" || collection === "experience") {
     items = [...items].sort((a, b) => (b.sorting || 0) - (a.sorting || 0));
   }
@@ -68,7 +82,7 @@ export function CollectionIndexPage({
           "@type": "ListItem",
           position: index + 1,
           name: item.title,
-          url: `${SITE_URL}/${lang}/${collection}/${item.slug}`,
+          url: `${SITE_URL}${item.href}`,
         })),
       },
     },
@@ -147,19 +161,21 @@ export function CollectionIndexPage({
           )}
 
           {collection === "visual" && (
-            <div className="homepage-media-breakout homepage-creation-grid grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+            <div className="homepage-media-breakout homepage-creation-grid grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
               {items.map((post, index) => (
                 <Link
-                  key={post.slug}
-                  href={`/${lang}/visual/${post.slug}`}
-                  className="group block"
+                  key={post.href}
+                  href={post.href}
+                  className={post.source === "project" ? "group col-span-2 block sm:col-span-1 lg:col-span-2" : "group block"}
                 >
                   {(post.coverImage || post.firstImage) && (
                     <CoverImage
                       src={post.coverImage || post.firstImage || ""}
                       alt={post.title}
-                      priority={index < 4}
-                      sizes="(min-width: 1280px) 310px, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                      priority={index < 2}
+                      sizes={post.source === "project"
+                        ? "(min-width: 1280px) 620px, (min-width: 640px) 50vw, 100vw"
+                        : "(min-width: 1280px) 302px, (min-width: 1024px) 25vw, 50vw"}
                     />
                   )}
                   <div className="homepage-media-caption">

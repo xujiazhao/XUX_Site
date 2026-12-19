@@ -43,11 +43,11 @@ export const COLLECTION_META: Record<ContentCollection, CollectionMeta> = {
   visual: {
     singularEn: "Visual & Craft",
     singularZh: "视觉与基本功",
-    pluralEn: "Visual & Craft",
-    pluralZh: "视觉与基本功",
+    pluralEn: "Design Archive",
+    pluralZh: "设计档案",
     descriptionEn:
-      "Industrial design sketches, 3D modeling, rendering, ZBrush sculpting, and foundational visual craft by Jiazhao Xu.",
+      "Presentation design, brand identity, industrial design sketches, and 3D studies by Jiazhao Xu.",
     descriptionZh:
-      "许嘉昭的工业设计手绘、3D 建模渲染、ZBrush 雕刻与造型视觉基本功合集。",
+      "许嘉昭的演示设计、品牌视觉、工业设计手绘与三维造型作品。",
   },
 };
