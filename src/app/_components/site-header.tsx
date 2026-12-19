@@ -251,7 +251,12 @@ export function SiteHeader({ lang }: Props) {
               headerModeVisible ? "translate-y-0 opacity-100" : "-translate-y-0.5 opacity-0"
             }`}
           >
-            {displayAtlas ? "My Atlas" : "许嘉昭 Jiazhao Xu"}
+            {displayAtlas ? "My Atlas" : (
+              <>
+                <span className="hidden min-[380px]:inline">许嘉昭 Jiazhao Xu</span>
+                <span className="min-[380px]:hidden">{isEn ? "Jiazhao Xu" : "许嘉昭"}</span>
+              </>
+            )}
           </span>
         </Link>
         <div

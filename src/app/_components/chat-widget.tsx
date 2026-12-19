@@ -223,22 +223,22 @@ export function ChatWidget({ lang }: Props) {
 
   return (
     <>
-      {/* Bottom-center trigger button */}
+      {/* Chat trigger */}
       {createPortal(
         <button
           data-language-transition-floating
           data-language={lang}
           onClick={() => setIsOpen(true)}
-          className={`liquid-glass-control liquid-glass-control--strong fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 animate-chat-trigger-in items-center gap-2.5 whitespace-nowrap rounded-full px-6 py-3 text-neutral-900 transition-all dark:text-neutral-100 ${
+          className={`liquid-glass-control liquid-glass-control--strong fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-50 flex h-12 w-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-full md:bottom-6 md:left-1/2 md:right-auto md:h-auto md:w-auto md:-translate-x-1/2 md:px-6 md:py-3 animate-chat-trigger-in text-neutral-900 transition-all dark:text-neutral-100 ${
             isVisible
               ? "opacity-0 pointer-events-none"
               : "opacity-100"
           }`}
           style={{ transitionDuration: "300ms" }}
-          aria-label="Open chat"
+          aria-label={isEn ? "Open chat" : "和嘉昭聊聊"}
         >
           <RiChatSmile3Line className="w-5 h-5" />
-          <span className="text-base font-medium">
+          <span className="hidden text-base font-medium md:inline">
             {isEn ? "Chat with Jiazhao" : "和嘉昭聊聊"}
           </span>
         </button>,
