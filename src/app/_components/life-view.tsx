@@ -7,7 +7,7 @@ import { CloseButton } from "./close-button";
 import type { PostSummary } from "@/lib/api";
 import type { LifePhoto } from "@/lib/life-gallery";
 import { GLASS_BUTTON } from "./control-styles";
-import DateFormatter from "./date-formatter";
+import { WritingList } from "./writing-list";
 
 type Props = {
   lang: string;
@@ -97,33 +97,7 @@ export function LifeView({ lang, notes, photos, visuals }: Props) {
           <h2 className="mb-6 text-3xl md:text-4xl font-bold tracking-tighter leading-tight">
             {isEn ? "Notes & Travels" : "随记与旅途"}
           </h2>
-          <div
-            className="grid grid-cols-1 gap-x-2 sm:grid-cols-[1fr_auto_auto]"
-          >
-            {notes.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/${lang}/writing/${post.slug}`}
-                className="group grid grid-cols-[1fr_auto] items-baseline gap-y-1.5 sm:col-span-3 sm:grid-cols-subgrid sm:gap-y-0 border-b border-neutral-100 py-2.5 transition-[color,background-color] duration-200 hover:bg-neutral-100 dark:border-neutral-800 dark:hover:bg-neutral-900"
-              >
-                <div className="col-span-2 min-w-0 sm:col-span-1 sm:mr-3">
-                  <h3 className="text-base font-semibold group-hover:underline">
-                    {post.title}
-                  </h3>
-                </div>
-                <div className="flex items-baseline sm:justify-end">
-                  {post.type && (
-                    <span className="inline-block rounded-lg bg-neutral-200 px-2 py-0.5 text-sm font-medium text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">
-                      {post.type}
-                    </span>
-                  )}
-                </div>
-                <span className="whitespace-nowrap text-right text-sm sm:text-base text-neutral-600 dark:text-neutral-400">
-                  <DateFormatter dateString={post.date} lang={lang} />
-                </span>
-              </Link>
-            ))}
-          </div>
+          <WritingList lang={lang} posts={notes} />
         </section>
       )}
 

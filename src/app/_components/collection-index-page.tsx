@@ -1,7 +1,7 @@
 import Container from "@/app/_components/container";
 import { ProjectCard } from "@/app/_components/content-cards";
 import { CoverImage } from "@/app/_components/cover-image";
-import DateFormatter from "@/app/_components/date-formatter";
+import { WritingList } from "./writing-list";
 import { ExperienceGrid } from "@/app/_components/experience-grid";
 import { getAllItemSummaries, type ContentCollection } from "@/lib/api";
 import { COLLECTION_META } from "@/lib/collections";
@@ -143,33 +143,7 @@ export function CollectionIndexPage({
           )}
 
           {collection === "writing" && (
-            <div
-              className="grid grid-cols-1 gap-x-2 sm:grid-cols-[1fr_auto_auto]"
-            >
-              {items.map((post) => (
-                <Link
-                  key={post.slug}
-                  href={`/${lang}/writing/${post.slug}`}
-                  className="group grid grid-cols-[1fr_auto] items-baseline gap-y-1.5 sm:col-span-3 sm:grid-cols-subgrid sm:gap-y-0 border-b border-neutral-100 py-2.5 transition-colors hover:bg-neutral-100 dark:border-neutral-800 dark:hover:bg-neutral-900"
-                >
-                  <div className="mr-3 min-w-0">
-                    <h2 className="text-base font-semibold group-hover:underline">
-                      {post.title}
-                    </h2>
-                  </div>
-                  <div className="flex items-baseline sm:justify-end">
-                    {post.type && (
-                      <span className="inline-block rounded-lg bg-neutral-200 px-2 py-0.5 text-sm font-medium text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">
-                        {post.type}
-                      </span>
-                    )}
-                  </div>
-                  <span className="whitespace-nowrap text-right text-sm sm:text-base text-neutral-600 dark:text-neutral-400">
-                    <DateFormatter dateString={post.date} lang={lang} />
-                  </span>
-                </Link>
-              ))}
-            </div>
+            <WritingList lang={lang} posts={items} headingAs="h2" />
           )}
 
           {collection === "visual" && (
