@@ -2,9 +2,14 @@
 title: "Copilot Content Ecosystem"
 date: "2026-02-16"
 intro: "End to end content experience for AI"
-sorting: 7
+sorting: 13
 coverImage: "/assets/cover-image/Copilot.webp"
 favicon: "/assets/favicon/Copilot icon.webp"
+featuredIn: ["ai"]
+displayIn: ["fintech"]
+personaIntros:
+  ai: "Shaping end-to-end AI content strategy and experience for Microsoft Copilot"
+  consumer: "Reimagining news and content consumption for global everyday users"
 ---
 
 > **End to end content experience for AI**

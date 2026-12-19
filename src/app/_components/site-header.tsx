@@ -38,11 +38,25 @@ export function SiteHeader({ lang }: Props) {
   const [headerModeVisible, setHeaderModeVisible] = useState(true);
   const displayAtlas = headerMode === "atlas";
 
-  // Build the target path for language toggle
+  // Build the fallback target path for SSR / prefetch
   const targetPath = pathname.replace(
     /^\/(?:en|zh)(?=\/|$)/,
     `/${targetLang}`,
   ) || `/${targetLang}`;
+
+  const getLiveLanguageTargetUrl = () => {
+    const livePathname =
+      typeof window !== "undefined" ? window.location.pathname : pathname;
+    const nextPathname =
+      livePathname.replace(/^\/(?:en|zh)(?=\/|$)/, `/${targetLang}`) ||
+      `/${targetLang}`;
+
+    if (typeof window === "undefined") return nextPathname;
+
+    const params = new URLSearchParams(window.location.search);
+    const query = params.toString();
+    return query ? `${nextPathname}?${query}` : nextPathname;
+  };
 
   const languageSwitchingRef = useRef(false);
   const pendingLanguageRef = useRef<string | null>(null);
@@ -116,7 +130,7 @@ export function SiteHeader({ lang }: Props) {
     if (isAtlas) {
       document.documentElement.setAttribute(ATLAS_LANGUAGE_SWITCH_ATTRIBUTE, "");
     }
-    router.replace(targetPath, { scroll: false });
+    router.replace(getLiveLanguageTargetUrl(), { scroll: false });
 
     if (fallbackTimerRef.current !== undefined) {
       window.clearTimeout(fallbackTimerRef.current);
@@ -197,13 +211,14 @@ export function SiteHeader({ lang }: Props) {
             }
 
             event.preventDefault();
-            if (pathname === homePath || pathname === `${homePath}/`) {
+            const livePathname = window.location.pathname;
+            if (livePathname === homePath || livePathname === `${homePath}/`) {
               window.scrollTo({ top: 0, behavior: "smooth" });
               return;
             }
 
             const returnThroughHistory = canReturnToHomeHistory(
-              pathname,
+              livePathname,
               homePath,
             );
             navigateWithPageLoader({

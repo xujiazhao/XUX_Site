@@ -2,6 +2,8 @@
 title: "Documentation Product · Case Study"
 date: "2021-10-14"
 type: "Case Study"
+featuredIn: []
+displayIn: ["ai", "fintech"]
 ---
 
 <aside>

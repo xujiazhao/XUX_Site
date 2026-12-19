@@ -8,6 +8,8 @@ location: "Beijing"
 coverImage: "/assets/cover-image/bjmun.webp"
 favicon: "/assets/favicon/bjmun.svg"
 sorting: 1
+featuredIn: []
+displayIn: []
 ---
 
 > A 11-year dream of educational social activities.

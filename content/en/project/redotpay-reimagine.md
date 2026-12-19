@@ -3,6 +3,10 @@ title: "RedotPay Reimagine"
 date: "2026-02-21"
 skill: ["Vibe Coding"]
 coverImage: "/assets/cover-image/redotpay.webp"
+sorting: 5
+intro: "Reimagining crypto card UX and key payment flows for RedotPay"
+featuredIn: []
+displayIn: ["fintech", "ai"]
 ---
 
 <div class="side-by-side">

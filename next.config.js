@@ -41,6 +41,25 @@ const sharedConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      {
+        source: "/:lang(en|zh)/creation/:slug(copilot-podcast|ppt-expert|redotpay-reimagine|sig-combione|land-rover-advertisement|tiptoeing-china)",
+        destination: "/:lang/project/:slug",
+        permanent: true,
+      },
+      {
+        source: "/:lang(en|zh)/creation/:slug(3d-modeling-rendering|a-faucet-design|dynamic-sketch|fulljet-fan|marker-sketch|meyer-s-clean-day-illustration|photobashing|zbrush)",
+        destination: "/:lang/visual/:slug",
+        permanent: true,
+      },
+      {
+        source: "/:lang(en|zh)/creation",
+        destination: "/:lang/project",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 module.exports = (phase) => {

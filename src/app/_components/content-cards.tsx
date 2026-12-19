@@ -7,6 +7,8 @@ type ProjectCardProps = {
   lang: string;
   priority?: boolean;
   headingAs?: "h2" | "h3";
+  introOverride?: string;
+  featured?: boolean;
 };
 
 export function ProjectCard({
@@ -14,18 +16,30 @@ export function ProjectCard({
   lang,
   priority = false,
   headingAs: Heading = "h3",
+  introOverride,
+  featured = false,
 }: ProjectCardProps) {
+  const displayIntro = introOverride || post.intro || post.excerpt;
+  const coverSrc = post.coverImage || post.firstImage || "";
+  const featuredNotch = featured ? (
+    <span className="liquid-glass-notch text-[11px] font-medium tracking-wide text-[#EE9933]">
+      Featured
+    </span>
+  ) : null;
+
   return (
     <Link href={`/${lang}/project/${post.slug}`} className="group block">
-      {post.coverImage ? (
+      {coverSrc ? (
         <CoverImage
-          src={post.coverImage}
+          src={coverSrc}
           alt={post.title}
           priority={priority}
+          topBadge={featuredNotch}
           sizes="(min-width: 1280px) 416px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
         />
       ) : (
-        <div className="overflow-hidden rounded-[24px] sm:rounded-[48px]">
+        <div className="relative overflow-hidden rounded-[24px] sm:rounded-[48px]">
+          {featuredNotch}
           <div className="aspect-video w-full bg-neutral-100 dark:bg-neutral-900" />
         </div>
       )}
@@ -48,9 +62,9 @@ export function ProjectCard({
             {post.title}
           </Heading>
         </div>
-        {(post.intro || post.excerpt) && (
+        {displayIntro && (
           <p className="mt-1 line-clamp-2 text-sm text-neutral-500 dark:text-neutral-400">
-            {post.intro || post.excerpt}
+            {displayIntro}
           </p>
         )}
       </div>

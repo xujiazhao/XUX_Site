@@ -2,7 +2,8 @@
 title: "Merchant Checkout Frontend Capability Abstraction"
 date: "2022-08-12"
 type: "Thinking"
-
+featuredIn: ["fintech"]
+displayIn: []
 ---
 
 <aside>

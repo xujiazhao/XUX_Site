@@ -2,7 +2,8 @@
 title: "2024 California Trip"
 date: "2024-05-04"
 type: "Essay"
-
+featuredIn: ["life"]
+displayIn: ["consumer"]
 ---
 
 4.24-5.3 LA+SF

@@ -2,6 +2,8 @@
 title: "3 i Design Toolkit"
 date: "2020-02-12"
 type: "Thinking"
+featuredIn: []
+displayIn: ["ai", "consumer"]
 ---
 
 <aside>

@@ -23,7 +23,7 @@ export async function ContentDetailPage({ collection, lang, slug }: Props) {
   const isEn = lang === "en";
   const isExperience = collection === "experience";
   const isWriting = collection === "writing";
-  const isCreation = collection === "creation";
+  const isVisual = collection === "visual";
 
   const pageUrl = `${SITE_URL}/${lang}/${collection}/${post.slug}`;
   const imageUrl = new URL(post.ogImage.url || HOME_OG_IMAGE_URL, SITE_URL).href;
@@ -108,7 +108,7 @@ export async function ContentDetailPage({ collection, lang, slug }: Props) {
             title={post.title}
             date={post.date}
             favicon={post.favicon}
-            skill={isCreation ? post.skill : undefined}
+            skill={isVisual || post.skill?.length ? post.skill : undefined}
             type={isExperience ? post.type : isWriting ? post.type : undefined}
             typeBadge={!isExperience}
             area={isExperience ? post.area : undefined}

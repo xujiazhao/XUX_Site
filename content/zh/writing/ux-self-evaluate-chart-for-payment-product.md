@@ -2,7 +2,8 @@
 title: "收银支付UX自查表"
 date: "2022-04-14"
 type: "规范"
-
+featuredIn: ["fintech"]
+displayIn: []
 ---
 
 <aside>

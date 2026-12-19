@@ -2,7 +2,8 @@
 title: "Payment Acceptance Mark Myth"
 date: "2022-08-05"
 type: "Thinking"
-
+featuredIn: ["fintech"]
+displayIn: ["consumer"]
 ---
 
 <aside>

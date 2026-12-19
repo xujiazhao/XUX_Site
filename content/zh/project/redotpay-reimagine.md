@@ -3,6 +3,10 @@ title: "RedotPay 体验优化"
 date: "2026-02-21"
 skill: ["Vibe Coding"]
 coverImage: "/assets/cover-image/redotpay.webp"
+sorting: 5
+intro: "加密支付卡 RedotPay 的核心体验重塑与交互升级"
+featuredIn: []
+displayIn: ["fintech", "ai"]
 ---
 
 <div class="side-by-side">

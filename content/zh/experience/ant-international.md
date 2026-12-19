@@ -8,6 +8,8 @@ location: "上海"
 coverImage: "/assets/cover-image/Ant.webp"
 favicon: "/assets/favicon/anticon.webp"
 sorting: 5
+featuredIn: ["fintech", "consumer"]
+displayIn: ["ai"]
 ---
 
 > **略通支付**

@@ -2,7 +2,8 @@
 title: "Leaving Microsoft"
 date: "2026-06-04"
 type: "Essay"
-
+featuredIn: ["ai", "life"]
+displayIn: []
 ---
 
 I’ve handed in my resignation at Microsoft. There are still two weeks before my last day, but honestly, I don’t feel like waiting. So here are a few notes.

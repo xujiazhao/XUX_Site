@@ -8,6 +8,8 @@ location: "Singapore"
 coverImage: "/assets/cover-image/INSEAD.webp"
 favicon: "/assets/favicon/insead.webp"
 sorting: 2
+featuredIn: []
+displayIn: ["ai", "consumer", "fintech"]
 ---
 
 > Teaching design at the best business school in the world.

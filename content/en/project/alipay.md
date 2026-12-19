@@ -2,9 +2,13 @@
 title: "Alipay+"
 date: "2026-02-16"
 intro: "Pay beyond borders"
-sorting: 2
+sorting: 7
 coverImage: "/assets/cover-image/Alipay+.webp"
 favicon: "/assets/favicon/plusicon.webp"
+featuredIn: ["fintech"]
+displayIn: []
+personaIntros:
+  fintech: "Global cross-border payment network: online, in-store & auto-debit PSR optimization"
 ---
 
 > **Pay beyond borders**

@@ -2,7 +2,8 @@
 title: "关于小米智能家居产品的思考"
 date: "2020-08-08"
 type: "思考"
-
+featuredIn: ["consumer"]
+displayIn: ["ai"]
 ---
 
 <aside>

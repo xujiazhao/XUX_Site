@@ -122,10 +122,12 @@ export default async function RootLayout({
       <SiteHeader lang={lang} />
       <NavigationTransitionController />
       <LanguageTransition lang={lang}>
-        <div className="min-h-screen pt-14">
-          {children}
+        <div className="flex min-h-[100dvh] flex-col">
+          <div className="flex-1 pt-14">
+            {children}
+          </div>
+          <Footer lang={lang} />
         </div>
-        <Footer lang={lang} />
       </LanguageTransition>
     </DocumentShell>
   );

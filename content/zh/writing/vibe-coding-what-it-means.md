@@ -2,7 +2,8 @@
 title: "Vibe Coding 到底意味着什么？"
 date: "2025-09-13"
 type: "思考"
-
+featuredIn: ["ai"]
+displayIn: []
 ---
 
 最近又一次加班到深夜十一点，仍然是因为 AI 项目。

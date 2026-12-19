@@ -17,4 +17,7 @@ export type Post = {
   skill?: string[];
   favicon?: string;
   firstImage?: string;
+  featuredIn?: string[];
+  displayIn?: string[];
+  personaIntros?: Record<string, string>;
 };

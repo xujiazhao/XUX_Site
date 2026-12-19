@@ -2,7 +2,8 @@
 title: "Thinking on Mi Home product"
 date: "2020-08-08"
 type: "Thinking"
-
+featuredIn: ["consumer"]
+displayIn: ["ai"]
 ---
 
 <aside>

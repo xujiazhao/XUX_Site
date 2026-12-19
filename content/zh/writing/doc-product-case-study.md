@@ -2,6 +2,8 @@
 title: "文档产品 · 案例分析"
 date: "2021-10-14"
 type: "案例分析"
+featuredIn: []
+displayIn: ["ai", "fintech"]
 ---
 
 <aside>

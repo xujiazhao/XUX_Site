@@ -3,6 +3,13 @@ title: "Copilot Podcast"
 date: "2026-02-21"
 skill: ["Vibe Coding"]
 coverImage: "/assets/cover-image/copilot-podcast.webp"
+sorting: 11
+intro: "Led Copilot Podcast from 0 to 1 as DRI at Microsoft"
+featuredIn: ["ai"]
+displayIn: ["consumer"]
+personaIntros:
+  ai: "Led a cross-functional team as DRI to ship Copilot Podcast 0→1"
+  consumer: "Consumer-ready AI audio storytelling inside Copilot"
 ---
 
 <div class="side-by-side">

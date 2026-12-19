@@ -31,6 +31,26 @@ content:
         label: Area
         type: string
         list: true
+      - name: featuredIn
+        label: Featured Lenses
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: ai, label: "AI" }
+            - { value: consumer, label: "Consumer" }
+            - { value: fintech, label: "Fintech" }
+            - { value: life, label: "Life" }
+      - name: displayIn
+        label: Display Lenses
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: ai, label: "AI" }
+            - { value: consumer, label: "Consumer" }
+            - { value: fintech, label: "Fintech" }
+            - { value: life, label: "Life" }
       - name: favicon
         label: Favicon
         type: image
@@ -69,6 +89,26 @@ content:
         label: Area
         type: string
         list: true
+      - name: featuredIn
+        label: Featured Lenses
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: ai, label: "AI" }
+            - { value: consumer, label: "消费品" }
+            - { value: fintech, label: "金融科技" }
+            - { value: life, label: "猫奴与生活" }
+      - name: displayIn
+        label: Display Lenses
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: ai, label: "AI" }
+            - { value: consumer, label: "消费品" }
+            - { value: fintech, label: "金融科技" }
+            - { value: life, label: "猫奴与生活" }
       - name: favicon
         label: Favicon
         type: image
@@ -98,6 +138,28 @@ content:
       - name: sorting
         label: Sorting
         type: number
+      - name: featuredIn
+        label: Featured Lenses
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: ai, label: "AI" }
+            - { value: consumer, label: "Consumer" }
+            - { value: fintech, label: "Fintech" }
+      - name: displayIn
+        label: Display Lenses
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: ai, label: "AI" }
+            - { value: consumer, label: "Consumer" }
+            - { value: fintech, label: "Fintech" }
+      - name: skill
+        label: Skills
+        type: string
+        list: true
       - name: favicon
         label: Favicon
         type: image
@@ -127,6 +189,28 @@ content:
       - name: sorting
         label: Sorting
         type: number
+      - name: featuredIn
+        label: Featured Lenses
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: ai, label: "AI" }
+            - { value: consumer, label: "消费品" }
+            - { value: fintech, label: "金融科技" }
+      - name: displayIn
+        label: Display Lenses
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: ai, label: "AI" }
+            - { value: consumer, label: "消费品" }
+            - { value: fintech, label: "金融科技" }
+      - name: skill
+        label: Skills
+        type: string
+        list: true
       - name: favicon
         label: Favicon
         type: image
@@ -153,6 +237,26 @@ content:
       - name: type
         label: Type
         type: string
+      - name: featuredIn
+        label: Featured Lenses
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: ai, label: "AI" }
+            - { value: consumer, label: "Consumer" }
+            - { value: fintech, label: "Fintech" }
+            - { value: life, label: "Life" }
+      - name: displayIn
+        label: Display Lenses
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: ai, label: "AI" }
+            - { value: consumer, label: "Consumer" }
+            - { value: fintech, label: "Fintech" }
+            - { value: life, label: "Life" }
       - name: coverImage
         label: Cover Image
         type: image
@@ -176,6 +280,26 @@ content:
       - name: type
         label: Type
         type: string
+      - name: featuredIn
+        label: Featured Lenses
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: ai, label: "AI" }
+            - { value: consumer, label: "消费品" }
+            - { value: fintech, label: "金融科技" }
+            - { value: life, label: "猫奴与生活" }
+      - name: displayIn
+        label: Display Lenses
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: ai, label: "AI" }
+            - { value: consumer, label: "消费品" }
+            - { value: fintech, label: "金融科技" }
+            - { value: life, label: "猫奴与生活" }
       - name: coverImage
         label: Cover Image
         type: image
@@ -183,10 +307,10 @@ content:
         label: Body
         type: rich-text
 
-  - name: creation
-    label: Creation
+  - name: visual
+    label: Visual & Craft (Shared)
     type: collection
-    path: content/creation
+    path: content/visual
     fields:
       - name: title
         label: Title
@@ -197,7 +321,7 @@ content:
         type: date
         required: true
       - name: skill
-        label: Skill
+        label: Skill Tags
         type: string
         list: true
       - name: coverImage
@@ -205,4 +329,51 @@ content:
         type: image
       - name: body
         label: Body
+        type: rich-text
+
+  - name: life-gallery
+    label: Pets & Photography Gallery
+    type: file
+    path: content/life-gallery.md
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: photos
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: ID
+            type: string
+            required: true
+          - name: src
+            label: Image
+            type: image
+            required: true
+          - name: category
+            label: Category
+            type: select
+            required: true
+            options:
+              values:
+                - { value: pet, label: "Pet" }
+                - { value: photography, label: "Photography" }
+          - name: titleEn
+            label: Title (English)
+            type: string
+            required: true
+          - name: titleZh
+            label: Title (Chinese)
+            type: string
+            required: true
+          - name: locationEn
+            label: Location (English)
+            type: string
+          - name: locationZh
+            label: Location (Chinese)
+            type: string
+      - name: body
+        label: Notes
         type: rich-text

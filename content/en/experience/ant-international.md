@@ -8,6 +8,8 @@ location: "Shanghai"
 coverImage: "/assets/cover-image/Ant.webp"
 favicon: "/assets/favicon/anticon.webp"
 sorting: 5
+featuredIn: ["fintech", "consumer"]
+displayIn: ["ai"]
 ---
 > **Master a little of the Payment**
 > 

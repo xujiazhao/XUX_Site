@@ -1,23 +1,27 @@
 ---
-title: "路虎创意广告片"
+title: "Land Rover Creative Ad Film"
 date: "2025-10-01"
 skill: ["AIGC", "Short Film", "Premiere Pro"]
 coverImage: "/assets/cover-image/LandRover.webp"
+sorting: 2
+intro: "End-to-end AIGC brand commercial film for Jaguar Land Rover"
+featuredIn: []
+displayIn: ["consumer"]
 ---
 
-以下是我为路虎创作的广告宣传片，全部素材使用AI创作，并使用 Adobe Premiere Pro 剪辑拼接。AI 使用具体情况如下：
+These are promotional videos I created for Land Rover. All assets were created using AI and edited together with Adobe Premiere Pro. AI usage:
 
-- 关键帧提示词：ChatGPT
-- 关键帧：Google Gemini
-- 关键帧生成视频：MiniMax 海螺
-- 独白：ElevenLabs
+- Keyframe prompts: ChatGPT
+- Keyframes: Google Gemini
+- Keyframe to video clips: MiniMax Hailuo
+- Voiceover: ElevenLabs
 
 
 <div class="relative w-full aspect-video mb-8 rounded-lg overflow-hidden">
   <iframe
     class="absolute top-0 left-0 w-full h-full"
     src="https://www.youtube.com/embed/cdMHS-6cuQQ"
-    title="路虎视频 1"
+    title="Land Rover Video 1"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen
@@ -28,7 +32,7 @@ coverImage: "/assets/cover-image/LandRover.webp"
   <iframe
     class="absolute top-0 left-0 w-full h-full"
     src="https://www.youtube.com/embed/8iULxgtkJ2M"
-    title="路虎视频 2"
+    title="Land Rover Video 2"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen

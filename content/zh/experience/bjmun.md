@@ -8,6 +8,8 @@ location: "北京"
 coverImage: "/assets/cover-image/bjmun.webp"
 favicon: "/assets/favicon/bjmun.svg"
 sorting: 1
+featuredIn: []
+displayIn: []
 ---
 
 > 11年公益教育之梦

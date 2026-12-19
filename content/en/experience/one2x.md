@@ -7,6 +7,8 @@ area: ["*AI", "*Product Management", "Video Creation", "Generative AI"]
 location: "Beijing"
 favicon: "/assets/favicon/one2x.svg"
 sorting: 7
+featuredIn: ["ai"]
+displayIn: ["consumer", "fintech"]
 ---
 
 > Product Manager for Medeo · AI video creation

@@ -2,7 +2,8 @@
 title: "Thoughts on Design Tools After Figma Revoked DJI's Account"
 date: "2022-03-14"
 type: "Essay"
-
+featuredIn: ["ai"]
+displayIn: ["consumer"]
 ---
 
 <aside>

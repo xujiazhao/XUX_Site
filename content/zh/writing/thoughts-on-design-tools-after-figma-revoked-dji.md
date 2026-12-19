@@ -2,7 +2,8 @@
 title: "写在Figma收回DJI账号之后 - 关于设计工具的思考"
 date: "2022-03-14"
 type: "随记"
-
+featuredIn: ["ai"]
+displayIn: ["consumer"]
 ---
 
 <aside>

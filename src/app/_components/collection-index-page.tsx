@@ -173,12 +173,12 @@ export function CollectionIndexPage({
             </div>
           )}
 
-          {collection === "creation" && (
+          {collection === "visual" && (
             <div className="homepage-media-breakout homepage-creation-grid grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
               {items.map((post, index) => (
                 <Link
                   key={post.slug}
-                  href={`/${lang}/creation/${post.slug}`}
+                  href={`/${lang}/visual/${post.slug}`}
                   className="group block"
                 >
                   {(post.coverImage || post.firstImage) && (

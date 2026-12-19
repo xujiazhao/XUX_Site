@@ -12,10 +12,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "",
       "/atlas",
       "/resume",
+      "/life",
       "/project",
       "/experience",
       "/writing",
-      "/creation",
+      "/visual",
     ]) {
       entries.push({
         url: `${SITE_URL}/${lang}${path}`,

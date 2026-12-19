@@ -27,6 +27,16 @@ export function ResumeViewer({ variants, lang }: ResumeViewerProps) {
   const paperClass = isEn ? "resume-paper-letter" : "resume-paper-a4";
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const urlVariant = params.get("variant");
+    if (urlVariant) {
+      const urlIndex = variants.findIndex((variant) => variant.variant === urlVariant);
+      if (urlIndex >= 0) {
+        setActiveVariant(urlIndex);
+        localStorage.setItem("resume-variant", urlVariant);
+        return;
+      }
+    }
     const saved = localStorage.getItem("resume-variant");
     const savedIndex = variants.findIndex((variant) => variant.variant === saved);
     if (savedIndex >= 0) setActiveVariant(savedIndex);

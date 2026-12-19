@@ -3,6 +3,10 @@ title: "Tiptoeing China"
 date: "2025-04-10"
 skill: ["Branding", "Graphic Design"]
 coverImage: "/assets/cover-image/tiptoeingchina.webp"
+sorting: 1
+intro: "Cultural travel branding system and photographic storytelling"
+featuredIn: []
+displayIn: []
 ---
 
 > Translating complexity into clarity — a brand identity for understanding China.

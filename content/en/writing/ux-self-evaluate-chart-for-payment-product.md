@@ -2,7 +2,8 @@
 title: "UX Self-Evaluate Chart for Payment Product"
 date: "2022-04-14"
 type: "Guidence"
-
+featuredIn: ["fintech"]
+displayIn: []
 ---
 
 <aside>

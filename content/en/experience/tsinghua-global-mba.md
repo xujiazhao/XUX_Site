@@ -8,6 +8,8 @@ location: "Beijing"
 coverImage: "/assets/cover-image/SEM.webp"
 favicon: "/assets/favicon/THU.webp"
 sorting: 4
+featuredIn: ["fintech"]
+displayIn: ["ai"]
 ---
 
 > Expanding perspective at the intersection of business strategy and frontier tech
@@ -36,6 +38,6 @@ Alongside cohort leadership, I also serve as **Head / VP of the Tsinghua MBA Emb
 
 In December 2025, my team won **First Prize in the 2025 Tsinghua Business Case Competition** for our Jaguar Land Rover China strategy case.
 
-To bring our brand strategy beyond slides, I produced an accompanying AI-generated promotional short film end-to-end—bridging commercial analysis with tangible creative execution. Watch the full film and workflow in my creation: [Land Rover Creative Ad Film](/en/creation/land-rover-advertisement).
+To bring our brand strategy beyond slides, I produced an accompanying AI-generated promotional short film end-to-end—bridging commercial analysis with tangible creative execution. Watch the full film and workflow in my creation: [Land Rover Creative Ad Film](/en/project/land-rover-advertisement).
 
 ![Team award photo — First Prize at the 2025 Tsinghua Business Case Competition](/assets/images/tsinghua-global-mba/tsinghua-case-competition-stage.webp)

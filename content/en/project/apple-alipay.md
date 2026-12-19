@@ -2,9 +2,14 @@
 title: "Apple ✕ Alipay"
 date: "2026-02-16"
 intro: "Build the best purchasing experience at AppStore"
-sorting: 1
+sorting: 6
 coverImage: "/assets/cover-image/AppleAlipay.webp"
 favicon: "/assets/favicon/appleicon.webp"
+featuredIn: ["fintech", "consumer"]
+displayIn: []
+personaIntros:
+  fintech: "App Store wallet binding & authorization flow serving 7M+ users"
+  consumer: "1.3M DAU Alipay Apple Zone—first mini-program collaboration approved by Apple"
 ---
 
 > **Build the best purchasing experience at AppStore**

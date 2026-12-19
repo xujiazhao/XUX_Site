@@ -2,9 +2,14 @@
 title: "必应新闻"
 date: "2026-02-16"
 intro: "帮人们打破信息茧房"
-sorting: 3
+sorting: 8
 coverImage: "/assets/cover-image/Bing News.webp"
 favicon: "/assets/favicon/Bing icon.webp"
+featuredIn: []
+displayIn: ["ai", "consumer"]
+personaIntros:
+  consumer: "依托大规模灰度实验，兼顾亿级用户 DAU 增长与沉浸阅读体验"
+  ai: "用大规模 A/B 实验与信息流策略平衡 DAU 增长与阅读深度"
 ---
 
 > 帮人们打破信息茧房

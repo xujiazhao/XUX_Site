@@ -401,6 +401,67 @@ body {
   margin-inline: calc(0px - var(--homepage-media-overhang));
 }
 
+/* Smoothly animatable mask properties for hover-reveal scrolling inside the
+   main 1200px column without changing element width (zero layout shift). */
+@property --reveal-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --fade-left-size {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --fade-right-size {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.scroll-reveal-row {
+  --main-right-gutter: max(0px, calc((100vw - 1200px) / 2));
+  --reveal-progress: 0;
+  --mask-right-end: calc(100% - var(--main-right-gutter) * (1 - var(--reveal-progress)));
+  margin-right: calc(-1 * var(--main-right-gutter));
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0px,
+    #000 var(--fade-left-size, 0px),
+    #000 calc(var(--mask-right-end) - var(--fade-right-size, 0px)),
+    transparent var(--mask-right-end)
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0px,
+    #000 var(--fade-left-size, 0px),
+    #000 calc(var(--mask-right-end) - var(--fade-right-size, 0px)),
+    transparent var(--mask-right-end)
+  );
+  transition: --reveal-progress 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-reveal-content {
+  width: max-content;
+  min-width: 100%;
+  padding-right: var(--main-right-gutter, 0px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scroll-reveal-row:hover,
+  .scroll-reveal-trigger:hover .scroll-reveal-row {
+    --reveal-progress: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal-row {
+    transition: none;
+  }
+}
+
 /* Match each caption's inset to the card's 48px corner radius. On narrower
    screens the inset follows the available overhang so captions stay usable. */
 .homepage-project-grid .homepage-media-caption,
@@ -620,6 +681,98 @@ html[data-language-transition-running] .language-switch-control::after {
     0 2px 5px -2px var(--glass-near-shadow),
     0 22px 46px -34px var(--glass-shadow),
     0 6px 16px -14px var(--glass-shadow);
+}
+
+/* Top-center glass canopy notch nested seamlessly against the top edge of a
+   .liquid-glass-media card (flat top edge, squircle bottom corners, tight
+   physical contact shadow). */
+.liquid-glass-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 10;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.8rem 0.25rem;
+  border-radius: 0 0 14px 14px;
+  border-left: 1px solid var(--glass-outline);
+  border-right: 1px solid var(--glass-outline);
+  border-bottom: 1px solid var(--glass-outline);
+  background: rgba(255, 255, 255, 0.74);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  box-shadow:
+    inset 0 -1px 0 var(--glass-top-highlight),
+    0 1px 2px rgba(0, 0, 0, 0.045);
+  pointer-events: none;
+}
+
+.dark .liquid-glass-notch {
+  background: rgba(20, 20, 22, 0.7);
+  box-shadow:
+    inset 0 -1px 0 var(--glass-top-highlight),
+    0 1px 3px rgba(0, 0, 0, 0.26);
+}
+
+/* Progressive G-continuity squircle corners across cards, panels, controls,
+   and notches in browsers supporting CSS Borders Level 4 `corner-shape`.
+   Because squircles (superellipses) curve more gradually than circular arcs,
+   increase border-radius by ~1.5x inside @supports to preserve the original
+   visual roundness while gaining smooth G2/G3 curvature. */
+@supports (corner-shape: squircle) {
+  .liquid-glass-media,
+  .liquid-glass-panel,
+  .liquid-glass-control:not(.rounded-full),
+  .liquid-glass-notch,
+  .rounded-lg,
+  .rounded-xl,
+  .rounded-2xl,
+  .rounded-3xl,
+  .rounded-\[24px\],
+  .rounded-\[32px\],
+  .rounded-\[48px\] {
+    corner-shape: squircle;
+  }
+
+  .liquid-glass-media.rounded-\[24px\] {
+    border-radius: 36px;
+  }
+
+  @media (min-width: 640px) {
+    .liquid-glass-media.sm\:rounded-\[48px\] {
+      border-radius: 72px;
+    }
+  }
+
+  .liquid-glass-panel.rounded-\[32px\] {
+    border-radius: 48px;
+  }
+
+  .liquid-glass-panel.rounded-3xl {
+    border-radius: 36px;
+  }
+
+  .liquid-glass-control.rounded-xl {
+    border-radius: 18px;
+  }
+
+  .liquid-glass-control.rounded-2xl {
+    border-radius: 24px;
+  }
+
+  .liquid-glass-notch {
+    border-radius: 0 0 22px 22px;
+  }
+
+  .liquid-glass-media > img,
+  .liquid-glass-media::before,
+  .liquid-glass-media::after,
+  .liquid-glass-panel::after,
+  .liquid-glass-control::before,
+  .liquid-glass-control::after {
+    corner-shape: inherit;
+  }
 }
 
 .liquid-glass-media > img {
@@ -876,6 +1029,34 @@ html[data-language-transition-running] [data-language-transition-floating] {
 @media (prefers-reduced-motion: reduce) {
   .animate-letter-bounce {
     animation: none;
+  }
+}
+
+.bubble-specialty-text {
+  font-weight: 400;
+  transition:
+    font-weight 220ms cubic-bezier(0.2, 0, 0, 1),
+    color 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.bubble-specialty-text--hovered {
+  font-weight: 600;
+}
+
+/* System CJK fonts lack a continuous variable weight axis; keep Chinese weight
+   steady at 400 so hover never stutters. */
+html[lang="zh"] .bubble-specialty-text {
+  transition: color 160ms ease;
+}
+
+html[lang="zh"] .bubble-specialty-text--hovered {
+  font-weight: 400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble-specialty-text,
+  html[lang="zh"] .bubble-specialty-text {
+    transition: none;
   }
 }
 

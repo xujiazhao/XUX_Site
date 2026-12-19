@@ -34,7 +34,7 @@ function sortCollection(collection: ContentCollection, lang: "en" | "zh") {
 export function buildChatKnowledgeDirectory(): string {
   const collections: ContentCollection[] = [
     "project",
-    "creation",
+    "visual",
     "experience",
     "writing",
   ];
@@ -87,7 +87,7 @@ export function buildLlmsTxt(): string {
   const projects = sortCollection("project", "en");
   const experiences = sortCollection("experience", "en");
   const writings = sortCollection("writing", "en");
-  const creations = sortCollection("creation", "en");
+  const visuals = sortCollection("visual", "en");
 
   const formatItem = (
     collection: ContentCollection,
@@ -119,7 +119,7 @@ export function buildLlmsTxt(): string {
     `- [Chinese Portfolio (中文主页)](${SITE_URL}/zh)`,
     `- [Resume (EN)](${SITE_URL}/en/resume) | [简历 (ZH)](${SITE_URL}/zh/resume)`,
     `- [My Atlas (Interactive Travel & Story Globe)](${SITE_URL}/en/atlas)`,
-    `- [Projects](${SITE_URL}/en/project) | [Experience](${SITE_URL}/en/experience) | [Writing](${SITE_URL}/en/writing) | [Creations](${SITE_URL}/en/creation)`,
+    `- [Projects](${SITE_URL}/en/project) | [Experience](${SITE_URL}/en/experience) | [Writing](${SITE_URL}/en/writing) | [Life & Photography](${SITE_URL}/en/life) | [Visual & Craft](${SITE_URL}/en/visual)`,
     `- [RSS Feed](${SITE_URL}/feed.xml)`,
     "",
     "## Projects",
@@ -131,8 +131,8 @@ export function buildLlmsTxt(): string {
     "## Writing",
     ...writings.map((item) => formatItem("writing", item)),
     "",
-    "## Creations",
-    ...creations.map((item) => formatItem("creation", item)),
+    "## Visual & Craft",
+    ...visuals.map((item) => formatItem("visual", item)),
     "",
     `<!-- Auto-generated from ${CONTENT_COLLECTIONS.join(", ")} collections (SSOT) -->`,
   ].join("\n");

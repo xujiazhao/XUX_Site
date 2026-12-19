@@ -2,7 +2,8 @@
 title: "支付受理标迷思"
 date: "2022-08-05"
 type: "思考"
-
+featuredIn: ["fintech"]
+displayIn: ["consumer"]
 ---
 
 <aside>

@@ -2,7 +2,8 @@
 title: "Leaving Microsoft"
 date: "2026-06-04"
 type: "随记"
-
+featuredIn: ["ai", "life"]
+displayIn: []
 ---
 
 微软提离职了，距离 Last day 还有两周，但确实不想等了，简单记录一下。

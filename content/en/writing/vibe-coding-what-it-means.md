@@ -2,7 +2,8 @@
 title: "What Does Vibe Coding Really Mean?"
 date: "2025-09-13"
 type: "Thinking"
-
+featuredIn: ["ai"]
+displayIn: []
 ---
 
 Once again, I worked overtime until eleven at night — still because of an AI project.
