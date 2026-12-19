@@ -4,9 +4,9 @@ date: "2023-09-01"
 skill: ["Industrial Design", "Packaging"]
 coverImage: "/assets/cover-image/SIG.webp"
 favicon: "/assets/favicon/SIG_logo.svg"
-sorting: 3
-intro: "Innovative packaging architecture & consumer industrial design for SIG"
-featuredIn: ["consumer"]
+sorting: 9
+intro: "Six carton and cap designs for SIG, from paper models to store tests"
+featuredIn: []
 displayIn: []
 ---
 

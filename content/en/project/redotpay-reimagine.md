@@ -3,10 +3,14 @@ title: "RedotPay Reimagine"
 date: "2026-02-21"
 skill: ["Vibe Coding"]
 coverImage: "/assets/cover-image/redotpay.webp"
-sorting: 5
-intro: "Reimagining crypto card UX and key payment flows for RedotPay"
+sorting: 4
+intro: "An independent redesign prototype for the RedotPay mobile app"
 featuredIn: []
-displayIn: ["fintech", "ai"]
+displayIn: ["fintech", "ai", "consumer"]
+personaIntros:
+  consumer: "Redesigned the wallet, currency switcher and payment animations in an unofficial prototype"
+  ai: "Built an interactive, unofficial RedotPay prototype with AI coding tools"
+  fintech: "An unofficial redesign of the mobile crypto card and wallet experience"
 ---
 
 <div class="side-by-side">

@@ -3,10 +3,13 @@ title: "Land Rover Creative Ad Film"
 date: "2025-10-01"
 skill: ["AIGC", "Short Film", "Premiere Pro"]
 coverImage: "/assets/cover-image/LandRover.webp"
-sorting: 2
+sorting: 5
 intro: "End-to-end AIGC brand commercial film for Jaguar Land Rover"
-featuredIn: []
-displayIn: ["ai", "consumer"]
+featuredIn: ["consumer"]
+displayIn: []
+personaIntros:
+  ai: "Combined Gemini keyframes, Hailuo video and ElevenLabs narration in one short film"
+  consumer: "Edited AI-generated footage and narration into a short brand film for Land Rover"
 ---
 
 These are promotional videos I created for Land Rover. All assets were created using AI and edited together with Adobe Premiere Pro. AI usage:

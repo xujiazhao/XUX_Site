@@ -8,8 +8,8 @@ favicon: "/assets/favicon/Bing icon.webp"
 featuredIn: []
 displayIn: ["ai", "consumer"]
 personaIntros:
-  consumer: "Balancing DAU growth and immersive reading via large-scale experimentation"
-  ai: "Driving DAU growth and feed relevance through large-scale A/B testing"
+  consumer: "Tested news cards and topic pages to balance audience growth and reading comfort"
+  ai: "Designed how readers browse news stories in a Bing Chat conversation"
 ---
 
 > Help people break their information cocoons

@@ -3,13 +3,13 @@ title: "Copilot 播客"
 date: "2026-02-21"
 skill: ["Vibe Coding"]
 coverImage: "/assets/cover-image/copilot-podcast.webp"
-sorting: 11
+sorting: 13
 intro: "作为 DRI 从 0 到 1 主导微软 Copilot 播客能力落地"
 featuredIn: ["ai"]
 displayIn: ["consumer"]
 personaIntros:
-  ai: "作为 DRI 带领跨职能团队从 0 到 1 推出 Copilot 播客能力"
-  consumer: "面向大众用户的 AI 语音播客消费新形态"
+  ai: "带队从零上线 Copilot 播客，把新闻变成个性化的音频节目"
+  consumer: "把个性化新闻做成通勤时能连续收听的播客"
 ---
 
 <div class="side-by-side">

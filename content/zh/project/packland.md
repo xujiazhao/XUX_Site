@@ -2,14 +2,15 @@
 title: "Pack Land"
 date: "2026-11-15"
 intro: "自营实物集换式卡牌（TCG）抽卡平台"
-sorting: 9
+sorting: 10
 coverImage: "/assets/cover-image/PackLand.webp"
 favicon: "/assets/favicon/packland.svg"
-featuredIn: ["consumer"]
-displayIn: ["fintech"]
+featuredIn: ["fintech", "consumer"]
+displayIn: ["ai"]
 personaIntros:
-  consumer: "自营实物集换式卡牌（TCG）抽卡平台，重构潮玩开箱消费体验"
-  fintech: "内置 7 天锁定估值即时回购、入库托管与清算闭环的实物 TCG 交易平台"
+  consumer: "联合创办卡牌平台，设计线上开包与实卡寄送体验"
+  ai: "联合创办实物卡牌平台，设计开包、估值回购与寄送流程"
+  fintech: "开包时锁定卡价，用户可在 7 天内按该价格卖回实卡"
 ---
 
 > 自营实物集换式卡牌（TCG）抽卡平台

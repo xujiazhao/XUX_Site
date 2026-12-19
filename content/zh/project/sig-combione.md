@@ -4,9 +4,9 @@ date: "2023-09-01"
 skill: ["工业设计", "包装设计"]
 coverImage: "/assets/cover-image/SIG.webp"
 favicon: "/assets/favicon/SIG_logo.svg"
-sorting: 3
-intro: "SIG 康美包创新包装结构与消费品工业设计"
-featuredIn: ["consumer"]
+sorting: 9
+intro: "从折纸模型到商超实测，为 SIG 设计 6 套纸包装与瓶口方案"
+featuredIn: []
 displayIn: []
 ---
 

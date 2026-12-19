@@ -3,12 +3,16 @@ title: "Alipay+"
 date: "2026-02-16"
 intro: "Pay beyond borders"
 sorting: 7
+personaSorting:
+  ai: 2
 coverImage: "/assets/cover-image/Alipay+.webp"
 favicon: "/assets/favicon/plusicon.webp"
 featuredIn: ["fintech"]
-displayIn: []
+displayIn: ["consumer", "ai"]
 personaIntros:
-  fintech: "Global cross-border payment network: online, in-store & auto-debit PSR optimization"
+  ai: "Improved checkout and auto-debit with usability tests and payment data"
+  consumer: "Used usability tests to improve in-store QR payments and online checkout abroad"
+  fintech: "Improved checkout and auto-debit with usability tests and payment data"
 ---
 
 > **Pay beyond borders**

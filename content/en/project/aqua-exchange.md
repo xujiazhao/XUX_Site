@@ -2,14 +2,16 @@
 title: "AQUA Exchange"
 date: "2026-02-21"
 intro: "Web3 Full-Spectrum Derivatives Exchange"
-sorting: 10
+sorting: 11
+personaSorting:
+  consumer: 1
 coverImage: "/assets/cover-image/Aqua.webp"
 favicon: "/assets/favicon/aqua-icon.webp"
 featuredIn: ["fintech"]
-displayIn: ["ai"]
+displayIn: ["ai", "consumer"]
 personaIntros:
-  fintech: "Mobile-first on-chain derivatives exchange on Hyperliquid with vaults & fiat ramps"
-  ai: "Next-gen social trading app integrating AI & KOL copy-trading"
+  fintech: "Co-founded a mobile derivatives exchange and led product and UX"
+  ai: "Designed mobile copy trading for both AI strategies and human traders"
   consumer: "One-tap mobile social trading turning complex DeFi into consumer UX"
 ---
 

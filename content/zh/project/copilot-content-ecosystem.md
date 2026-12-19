@@ -2,14 +2,18 @@
 title: "Copilot 内容生态"
 date: "2026-02-16"
 intro: "为AI设计端到端内容体验"
-sorting: 13
+sorting: 3
+personaSorting:
+  ai: 14
+  consumer: 5
 coverImage: "/assets/cover-image/Copilot.webp"
 favicon: "/assets/favicon/Copilot icon.webp"
 featuredIn: ["ai"]
-displayIn: ["fintech"]
+displayIn: ["fintech", "consumer"]
 personaIntros:
-  ai: "定义微软 Copilot 端到端 AI 内容体验与生态策略"
+  ai: "设计连接两万多家媒体与 Copilot 用户的内容发布和浏览体验"
   consumer: "为全球海量用户重塑 AI 时代的新闻与内容消费体验"
+  fintech: "为 Copilot 的快速查价和 MSN 财经的深入看盘设计不同的股票界面"
 ---
 
 > 为AI设计端到端内容体验

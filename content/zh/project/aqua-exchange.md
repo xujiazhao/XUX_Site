@@ -2,14 +2,16 @@
 title: "AQUA Exchange"
 date: "2026-02-21"
 intro: "Web3 全衍生品交易所"
-sorting: 10
+sorting: 11
+personaSorting:
+  consumer: 1
 coverImage: "/assets/cover-image/Aqua.webp"
 favicon: "/assets/favicon/aqua-icon.webp"
 featuredIn: ["fintech"]
-displayIn: ["ai"]
+displayIn: ["ai", "consumer"]
 personaIntros:
-  fintech: "基于 Hyperliquid 的移动优先链上衍生品交易所，覆盖合约与法币出入金"
-  ai: "整合名人与 AI 跟单的下一代社交化移动交易产品"
+  fintech: "联合创办链上衍生品交易所，负责移动端产品、交互与前端开发"
+  ai: "把 AI 跟单和交易员跟单整合到同一款移动交易应用里"
   consumer: "把复杂链上交易化繁为简的一键式移动端社交交易体验"
 ---
 

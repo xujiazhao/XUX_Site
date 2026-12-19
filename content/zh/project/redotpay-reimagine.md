@@ -3,10 +3,14 @@ title: "RedotPay 体验优化"
 date: "2026-02-21"
 skill: ["Vibe Coding"]
 coverImage: "/assets/cover-image/redotpay.webp"
-sorting: 5
-intro: "加密支付卡 RedotPay 的核心体验重塑与交互升级"
+sorting: 4
+intro: "RedotPay 移动端体验的非官方改版原型"
 featuredIn: []
-displayIn: ["fintech", "ai"]
+displayIn: ["fintech", "ai", "consumer"]
+personaIntros:
+  consumer: "在非官方原型中重新设计钱包首页、币种切换和支付动效"
+  ai: "用 AI 辅助编程做出可交互的 RedotPay 改版原型（非官方）"
+  fintech: "重新设计加密支付卡与钱包的移动端交互（非官方概念）"
 ---
 
 <div class="side-by-side">

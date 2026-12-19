@@ -3,10 +3,13 @@ title: "路虎创意广告片"
 date: "2025-10-01"
 skill: ["AIGC", "Short Film", "Premiere Pro"]
 coverImage: "/assets/cover-image/LandRover.webp"
-sorting: 2
+sorting: 5
 intro: "全流程 AIGC 打造的路虎品牌创意广告短片"
-featuredIn: []
-displayIn: ["ai", "consumer"]
+featuredIn: ["consumer"]
+displayIn: []
+personaIntros:
+  ai: "用 Gemini 生成关键帧、海螺制作动态镜头、ElevenLabs 配音"
+  consumer: "用 AI 生成画面与旁白，剪辑成一支路虎品牌短片"
 ---
 
 以下是我为路虎创作的广告宣传片，全部素材使用AI创作，并使用 Adobe Premiere Pro 剪辑拼接。AI 使用具体情况如下：

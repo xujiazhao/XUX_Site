@@ -8,8 +8,8 @@ favicon: "/assets/favicon/Bing icon.webp"
 featuredIn: []
 displayIn: ["ai", "consumer"]
 personaIntros:
-  consumer: "依托大规模灰度实验，兼顾亿级用户 DAU 增长与沉浸阅读体验"
-  ai: "用大规模 A/B 实验与信息流策略平衡 DAU 增长与阅读深度"
+  consumer: "通过 A/B 测试调整新闻卡片和专题页，兼顾用户增长与阅读体验"
+  ai: "为 Bing Chat 设计新闻模块，让用户在对话中浏览新闻报道"
 ---
 
 > 帮人们打破信息茧房

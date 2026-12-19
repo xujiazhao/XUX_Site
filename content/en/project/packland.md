@@ -2,14 +2,15 @@
 title: "Pack Land"
 date: "2026-11-15"
 intro: "Self-operated physical TCG pack-opening platform"
-sorting: 9
+sorting: 10
 coverImage: "/assets/cover-image/PackLand.webp"
 favicon: "/assets/favicon/packland.svg"
-featuredIn: ["consumer"]
-displayIn: ["fintech"]
+featuredIn: ["fintech", "consumer"]
+displayIn: ["ai"]
 personaIntros:
-  consumer: "Physical TCG pack-ripping platform reimagining collectible unboxing UX"
-  fintech: "Physical TCG platform with 7-day locked-valuation instant buyback, vaulting & settlement loop"
+  consumer: "Co-founded a platform to open packs online and receive real cards"
+  ai: "Co-founded a trading card platform and designed pack opening, buybacks and delivery"
+  fintech: "Collectors can sell cards back at a fixed price for seven days"
 ---
 
 > Self-operated physical TCG pack-opening platform

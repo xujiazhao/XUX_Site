@@ -8,7 +8,7 @@ favicon: "/assets/favicon/ezmba.webp"
 featuredIn: ["ai"]
 displayIn: []
 personaIntros:
-  ai: "0→1 AI writing & formatting product built for MBA thesis workflows"
+  ai: "Built an AI thesis editor that applies university formatting rules"
 ---
 
 > AI writing and automated academic typesetting desktop app for MBA theses

@@ -3,10 +3,10 @@ title: "神州散闻"
 date: "2025-04-10"
 skill: ["品牌设计", "平面设计"]
 coverImage: "/assets/cover-image/tiptoeingchina.webp"
-sorting: 1
-intro: "文化旅行品牌视觉体系与摄影叙事探索"
+sorting: 2
+intro: "为面向海外读者的中国观察平台设计标志、配色与字体系统"
 featuredIn: []
-displayIn: ["consumer"]
+displayIn: []
 ---
 
 > 将复杂化为清晰——一个理解中国的品牌形象。

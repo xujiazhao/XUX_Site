@@ -819,11 +819,11 @@ function ViewBio({ lang, viewId }: { lang: string; viewId: ViewId }) {
         <Link href="/en/project/apple-alipay" className="animated-weight-link underline">
           Apple Zone
         </Link>{" "}
-        to founding the physical TCG platform{" "}
-        <Link href="/en/project/packland" className="animated-weight-link underline">
-          Pack Land
+        to testing new carton and cap designs for{" "}
+        <Link href="/en/project/sig-combione" className="animated-weight-link underline">
+          SIG CombiONE
         </Link>{" "}
-        and creating consumer brand work.
+        in stores.
       </>
     ) : (
       <>
@@ -835,11 +835,11 @@ function ViewBio({ lang, viewId }: { lang: string; viewId: ViewId }) {
         <Link href="/zh/project/bing-news" className="animated-weight-link underline">
           必应新闻
         </Link>
-        体验增长，也独立操盘过实物潮玩抽卡平台{" "}
-        <Link href="/zh/project/packland" className="animated-weight-link underline">
-          Pack Land
+        体验增长，也为{" "}
+        <Link href="/zh/project/sig-combione" className="animated-weight-link underline">
+          SIG CombiONE
         </Link>
-        与多款消费品牌视觉创作。
+        {" "}设计了 6 套纸包装与瓶口方案，并在商超进行实测。
       </>
     );
   }
