@@ -11,9 +11,10 @@ import {
 import { GLASS_ACTION_BUTTON, GLASS_BUTTON } from "./control-styles";
 import { Tooltip } from "./tooltip";
 import { useScrollReveal } from "./use-overflow-fade";
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { RiArrowDownSLine, RiCheckLine, RiCloseLine } from "react-icons/ri";
+import { GlassDropdown } from "./glass-dropdown";
+import { RiCloseLine } from "react-icons/ri";
 
 type Props = {
   lang: string;
@@ -81,79 +82,15 @@ function CompactLensSwitcher({
   onSelectView,
 }: SwitcherProps) {
   const locale = lang === "en" ? "en" : "zh";
-  const label = locale === "en" ? "Switch specialty" : "切换专长视角";
-  const [open, setOpen] = useState(false);
-  const listId = useId();
-  const root = useRef<HTMLDivElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const dismiss = (event: Event) => {
-      if (!root.current?.contains(event.target as Node)) setOpen(false);
-    };
-    const escape = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      setOpen(false);
-      trigger.current?.focus({ preventScroll: true });
-    };
-    document.addEventListener("pointerdown", dismiss);
-    document.addEventListener("focusin", dismiss);
-    document.addEventListener("keydown", escape);
-    return () => {
-      document.removeEventListener("pointerdown", dismiss);
-      document.removeEventListener("focusin", dismiss);
-      document.removeEventListener("keydown", escape);
-    };
-  }, [open]);
-
   return (
-    <div
-      ref={root}
-      className="compact-lenses relative z-20 mb-5 flex w-fit max-w-full flex-wrap items-center gap-x-1.5 gap-y-1 text-lg tracking-tight"
-    >
-      <span className="text-[#b85b09] dark:text-[#ee9933]">
-        {locale === "en" ? "Full-stack Designer" : "全栈设计师"} &amp;
-      </span>
-      <button
-        ref={trigger}
-        type="button"
-        aria-expanded={open}
-        aria-controls={listId}
-        aria-label={`${label} · ${LENSES[viewId].label[locale]}`}
-        onClick={() => setOpen((current) => !current)}
-        className="liquid-glass-control inline-flex min-h-11 max-w-full cursor-pointer touch-manipulation select-none items-center gap-1.5 rounded-xl px-3 text-left font-medium text-[#b85b09] transition-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 motion-reduce:transition-none dark:text-[#ee9933]"
-      >
-        {LENSES[viewId].label[locale]}
-        <RiArrowDownSLine
-          aria-hidden="true"
-          className={`h-5 w-5 shrink-0 motion-safe:transition-transform ${open ? "rotate-180" : ""}`}
-        />
-      </button>
-      <div
-        id={listId}
-        role="group"
-        aria-label={label}
-        hidden={!open}
-        className="liquid-glass-panel !absolute right-0 top-full mt-1.5 w-full rounded-xl p-1 sm:max-w-[280px]"
-      >
-        {LENS_LIST.map(({ id, label }) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={id === viewId}
-            onClick={() => {
-              setOpen(false);
-              trigger.current?.focus({ preventScroll: true });
-              if (id !== viewId) onSelectView?.(id);
-            }}
-            className="flex min-h-12 w-full cursor-pointer touch-manipulation items-center justify-between rounded-lg px-3 text-left text-base hover:bg-neutral-100 aria-pressed:bg-neutral-100 aria-pressed:font-medium aria-pressed:text-[#af5200] dark:hover:bg-neutral-800 dark:aria-pressed:bg-neutral-800 dark:aria-pressed:text-[#ffb358]"
-          >
-            {label[locale]}
-            {id === viewId && <RiCheckLine aria-hidden="true" className="h-5 w-5" />}
-          </button>
-        ))}
-      </div>
+    <div className="compact-lenses relative z-20 mb-5 text-lg font-normal tracking-tight text-[#EE9933]">
+      <GlassDropdown
+        label={locale === "en" ? "Switch specialty" : "切换专长视角"}
+        prefix={<span>{locale === "en" ? "Full-stack Designer" : "全栈设计师"} &amp;</span>}
+        options={LENS_LIST.map(({ id, label }) => ({ value: id, label: label[locale] }))}
+        value={viewId}
+        onChange={(id) => onSelectView?.(id)}
+      />
     </div>
   );
 }

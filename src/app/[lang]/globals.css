@@ -621,6 +621,12 @@ html[data-language-transition-running] .language-switch-control::after {
   }
 }
 
+/* Menus can overlap article text or white resume paper in either theme. */
+.liquid-glass-control.glass-dropdown-list {
+  --glass-control-fill: color-mix(in srgb, var(--glass-panel-fill) 98%, transparent);
+  --glass-control-fill-hover: var(--glass-control-fill);
+}
+
 .liquid-glass-control--strong {
   --liquid-glass-blur: 9px;
   -webkit-backdrop-filter: var(--liquid-glass-filter, blur(20px) saturate(150%));
