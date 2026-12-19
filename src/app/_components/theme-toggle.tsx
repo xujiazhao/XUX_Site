@@ -1,5 +1,6 @@
 "use client";
 
+import { GLASS_ICON_BUTTON } from "./control-styles";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { RiMoonLine, RiSunLine } from "react-icons/ri";
@@ -183,7 +184,7 @@ export function ThemeToggle({ lang }: Props) {
     <button
       type="button"
       onClick={toggleTheme}
-      className="liquid-glass-control relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl text-neutral-900 transition-[color,background-color,border-color,box-shadow,transform] duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:text-neutral-100 dark:focus-visible:ring-offset-neutral-950"
+      className={GLASS_ICON_BUTTON}
       role="switch"
       aria-checked={isDark}
       aria-label={label}
@@ -191,7 +192,7 @@ export function ThemeToggle({ lang }: Props) {
     >
       <RiSunLine
         aria-hidden="true"
-        className={`absolute h-[18px] w-[18px] ${iconTransition} ${
+        className={`absolute ${iconTransition} ${
           theme === null
             ? "rotate-0 scale-100 opacity-100 dark:rotate-90 dark:scale-50 dark:opacity-0"
             : isDark
@@ -201,7 +202,7 @@ export function ThemeToggle({ lang }: Props) {
       />
       <RiMoonLine
         aria-hidden="true"
-        className={`absolute h-[17px] w-[17px] ${iconTransition} ${
+        className={`absolute ${iconTransition} ${
           theme === null
             ? "-rotate-90 scale-50 opacity-0 dark:rotate-0 dark:scale-100 dark:opacity-100"
             : isDark

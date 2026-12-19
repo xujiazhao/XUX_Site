@@ -1,5 +1,6 @@
 "use client";
 
+import { GLASS_ICON_BUTTON } from "./control-styles";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -270,7 +271,7 @@ export function SiteHeader({ lang }: Props) {
               <Link
                 href={homePath}
                 scroll={false}
-                className="personal-globe-close liquid-glass-control"
+                className={GLASS_ICON_BUTTON}
                 aria-label={isEn ? "Close My Atlas" : "关闭 My Atlas"}
                 title={isEn ? "Close" : "关闭"}
               >

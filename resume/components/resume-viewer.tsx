@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
+import { RiDownloadLine, RiLoader4Line } from "react-icons/ri";
+import { GLASS_ICON_BUTTON } from "@/app/_components/control-styles";
 
 interface ResumeVariant {
   variant: string;
@@ -214,18 +216,19 @@ export function ResumeViewer({ variants, lang }: ResumeViewerProps) {
             <span className="resume-download-hint">
               {isEn ? "PDF generation may take ~10s" : "PDF生成约需10秒"}
             </span>
-            {/* Download Button */}
-            <button onClick={handleDownloadPDF} className="liquid-glass-control resume-download-btn" disabled={downloading}>
+            <button
+              type="button"
+              className={GLASS_ICON_BUTTON}
+              onClick={handleDownloadPDF}
+              disabled={downloading}
+              aria-busy={downloading}
+              aria-label={isEn ? "Download PDF" : "下载 PDF"}
+              title={isEn ? "Download PDF" : "下载 PDF"}
+            >
               {downloading ? (
-                <svg className="resume-spinner" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-                </svg>
+                <RiLoader4Line aria-hidden="true" className="motion-safe:animate-spin" />
               ) : (
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
+                <RiDownloadLine aria-hidden="true" />
               )}
             </button>
           </div>

@@ -8,6 +8,7 @@ import {
   LENS_LIST,
   type ViewId,
 } from "@/lib/personas";
+import { GLASS_ACTION_BUTTON, GLASS_BUTTON } from "./control-styles";
 import { Tooltip } from "./tooltip";
 import { useScrollReveal } from "./use-overflow-fade";
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -24,8 +25,8 @@ type Props = {
 
 const ANIM_DURATION = 200; // ms, keep in sync with CSS duration-200
 
-export const CONTACT_ACTION_CLASS =
-  "liquid-glass-control inline-flex h-11 md:h-10 w-full appearance-none select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-1 md:px-5 text-sm font-normal text-neutral-900 transition-[color,background-color,border-color,box-shadow,transform] duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:text-neutral-100 dark:focus-visible:ring-offset-neutral-950 md:w-auto";
+const CONTACT_ACTION_CLASS =
+  `${GLASS_BUTTON} h-11 w-full whitespace-nowrap px-1 text-sm text-neutral-900 dark:text-neutral-100 md:h-10 md:w-auto md:px-5`;
 
 const AMBIENT_CYCLE_IDS: ViewId[] = ["ai", "consumer", "fintech", "life"];
 const WEIGHT_TRANSITION_MS = 220;
@@ -1086,7 +1087,7 @@ export function SelfIntro({
             </a>
             <button
               type="button"
-              className={`${CONTACT_ACTION_CLASS} cursor-pointer`}
+              className={CONTACT_ACTION_CLASS}
               onClick={handleWeChat}
             >
               {isEn ? "WeChat" : "微信"}
@@ -1177,7 +1178,7 @@ export function SelfIntro({
             <button
               type="button"
               onClick={() => void handleCopyWeChat()}
-              className="liquid-glass-control liquid-glass-control--strong w-full rounded-xl py-2.5 text-sm font-medium text-neutral-900 transition-[background-color,box-shadow,transform] active:scale-[0.98] dark:text-neutral-100"
+              className={`${GLASS_ACTION_BUTTON} w-full`}
             >
               {isEn ? "Copy WeChat ID" : "复制 WeChat ID 到剪贴板"}
             </button>

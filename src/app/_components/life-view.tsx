@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { RiCloseLine } from "react-icons/ri";
 import type { PostSummary } from "@/lib/api";
 import type { LifePhoto } from "@/lib/life-gallery";
+import { GLASS_BUTTON } from "./control-styles";
 import DateFormatter from "./date-formatter";
 
 type Props = {
@@ -184,7 +185,7 @@ export function LifeView({ lang, notes, photos, visuals }: Props) {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setFilter(tab.id)}
-                  className={`liquid-glass-control min-h-11 grow cursor-pointer rounded-xl px-1 py-1.5 sm:min-h-0 sm:px-3.5 transition-colors ${
+                  className={`${GLASS_BUTTON} min-h-11 grow px-1 py-1.5 sm:min-h-9 sm:px-3.5 ${
                     isActive
                       ? "text-[#af5200] dark:text-[#ffb358] font-medium"
                       : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
