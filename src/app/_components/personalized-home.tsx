@@ -233,10 +233,6 @@ export function PersonalizedHome({
     [lang, router, transitionTo],
   );
 
-  const tieredExperiences = useMemo(
-    () => partitionByTier(experiences, displayedView),
-    [experiences, displayedView],
-  );
   const tieredProjects = useMemo(
     () => partitionByTier(projects, displayedView, 6, 6),
     [projects, displayedView],
@@ -281,18 +277,12 @@ export function PersonalizedHome({
           />
         ) : (
           <>
-            {/* 1. Experience (always show all rows, reordered by tier without folding) */}
-            <section key={`experience-${displayedView}`} className="mb-12 md:mb-20">
+            <section className="mb-12 md:mb-20">
               <h2 className="mb-6 text-4xl md:text-5xl font-bold tracking-tighter leading-tight">
                 {isEn ? "Experience" : "经历"}
               </h2>
               <ExperienceGrid
-                experiences={[
-                  ...tieredExperiences.featured,
-                  ...tieredExperiences.display,
-                  ...tieredExperiences.hidden,
-                ]}
-                sectionKeySuffix={displayedView}
+                experiences={experiences}
                 lang={lang}
                 isEn={isEn}
                 icon={
