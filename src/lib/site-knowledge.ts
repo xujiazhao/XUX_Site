@@ -1,3 +1,4 @@
+import { isMonthOnly } from "@/lib/writing-date";
 import {
   CONTENT_COLLECTIONS,
   getAllItemSummaries,
@@ -158,14 +159,15 @@ export function buildRssFeed(): string {
   const itemXml = items
     .map(({ post, lang }) => {
       const link = `${SITE_URL}/${lang}/writing/${post.slug}`;
-      const pubDate = new Date(post.date).toUTCString();
+      // RSS needs a complete date. A month-only entry has no known day.
+      const pubDate = isMonthOnly(post.date) ? null : new Date(post.date).toUTCString();
       const description = post.intro || post.excerpt || post.title;
       return [
         "    <item>",
         `      <title>${escapeXml(post.title)}</title>`,
         `      <link>${escapeXml(link)}</link>`,
         `      <guid isPermaLink="true">${escapeXml(link)}</guid>`,
-        `      <pubDate>${escapeXml(pubDate)}</pubDate>`,
+        pubDate ? `      <pubDate>${escapeXml(pubDate)}</pubDate>` : "",
         `      <description>${escapeXml(description)}</description>`,
         post.type ? `      <category>${escapeXml(post.type)}</category>` : "",
         "    </item>",

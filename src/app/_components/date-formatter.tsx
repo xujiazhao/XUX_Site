@@ -1,3 +1,5 @@
+import { isMonthOnly } from "@/lib/writing-date";
+
 type Props = {
   dateString: string;
   lang?: string;
@@ -37,6 +39,15 @@ function parseDateParts(dateString: string): { year: number; month: number; day:
 }
 
 const DateFormatter = ({ dateString, lang }: Props) => {
+  if (isMonthOnly(dateString)) {
+    const [year, month] = dateString.split("-");
+    return (
+      <time dateTime={dateString}>
+        {lang === "zh" ? `${year}.${month}` : `${EN_MONTHS[Number(month) - 1]} ${year}`}
+      </time>
+    );
+  }
+
   const parts = parseDateParts(dateString);
   if (!parts) return <span>{dateString}</span>;
 
