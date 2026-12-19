@@ -167,6 +167,21 @@ html[lang="zh"] .markdown a {
   @apply text-base leading-relaxed text-neutral-600 dark:text-neutral-400;
 }
 
+.writing-article {
+  overflow-wrap: anywhere;
+}
+.writing-article h1 {
+  text-wrap: balance;
+}
+.writing-article .markdown {
+  @apply text-[17px] leading-[1.8] md:text-lg md:leading-[1.8];
+}
+.writing-article .markdown :is(h2, h3, h4, p) {
+  text-wrap: pretty;
+}
+.writing-article .markdown aside {
+  @apply px-3.5 py-3 text-base leading-relaxed md:px-5 md:py-4 md:text-lg md:leading-relaxed;
+}
 .writing-article .markdown table {
   overflow-wrap: anywhere;
   @apply text-sm leading-relaxed md:text-base md:leading-relaxed;
@@ -176,6 +191,17 @@ html[lang="zh"] .markdown a {
 }
 .writing-article .markdown :is(th, td):first-child {
   @apply w-1/3 whitespace-normal md:w-1/4;
+}
+@media (max-width: 767px) {
+  .writing-article .markdown h2 {
+    @apply mt-9 mb-3 text-2xl leading-snug;
+  }
+  .writing-article .markdown h3 {
+    @apply mt-7 mb-3 text-xl leading-snug;
+  }
+  .writing-article .markdown blockquote {
+    @apply pl-4 text-lg leading-relaxed;
+  }
 }
 
 @tailwind base;

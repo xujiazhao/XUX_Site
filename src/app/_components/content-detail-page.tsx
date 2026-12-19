@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { CMS_NAME, HOME_OG_IMAGE_URL, SITE_URL } from "@/lib/constants";
+import DateFormatter from "@/app/_components/date-formatter";
 import Container from "@/app/_components/container";
 import { PostBody } from "@/app/_components/post-body";
 import { PostHeader } from "@/app/_components/post-header";
+import { WritingTag } from "./writing-tag";
 import type { ContentCollection } from "@/lib/api";
 import { getItemBySlug } from "@/lib/api";
 import { COLLECTION_META } from "@/lib/collections";
@@ -14,6 +16,16 @@ type Props = {
   lang: string;
   slug: string;
 };
+
+// Keep short Chinese words together when a headline wraps across lines.
+function wrapChineseTitle(title: string) {
+  const words = new Intl.Segmenter("zh", { granularity: "word" }).segment(title);
+  return Array.from(words, ({ segment, index }) =>
+    /^\p{Script=Han}{2,5}$/u.test(segment) ? (
+      <span key={index} className="whitespace-nowrap">{segment}</span>
+    ) : segment,
+  );
+}
 
 export async function ContentDetailPage({ collection, lang, slug }: Props) {
   const post = getItemBySlug(collection, slug, lang);
@@ -103,28 +115,26 @@ export async function ContentDetailPage({ collection, lang, slug }: Props) {
         }}
       />
       <Container>
-        <article className={`mx-auto mb-12 max-w-[1024px] ${isWriting ? "writing-article" : ""}`}>
+        <article className={`mx-auto mb-12 ${isWriting ? "writing-article max-w-[46rem]" : "max-w-[1024px]"}`}>
           <PostHeader
-            title={post.title}
-            date={post.date}
+            title={isWriting && lang === "zh" ? wrapChineseTitle(post.title) : post.title}
             favicon={post.favicon}
             skill={isVisual || post.skill?.length ? post.skill : undefined}
-            type={isExperience ? post.type : isWriting ? post.type : undefined}
-            typeBadge={!isExperience}
+            type={isExperience ? post.type : undefined}
             area={isExperience ? post.area : undefined}
             dateRange={isExperience ? post.dateRange : undefined}
             location={isExperience ? post.location : undefined}
-            showDate={isWriting}
-            lang={lang}
+            byline={isWriting && (
+              <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] leading-5 text-neutral-600 dark:text-neutral-400 sm:text-sm">
+                <Link href={`/${lang}`} rel="author" className="font-medium underline underline-offset-4">
+                  {isEn ? CMS_NAME : "许嘉昭"}
+                </Link>
+                <span aria-hidden="true">·</span>
+                <DateFormatter dateString={post.date} lang={lang} />
+                {post.type && <WritingTag type={post.type} />}
+              </p>
+            )}
           />
-          {isWriting && (
-            <p className="mb-8 text-sm text-neutral-500 dark:text-neutral-400">
-              {isEn ? "By " : "作者："}
-              <Link href={`/${lang}`} className="underline">
-                {isEn ? CMS_NAME : "许嘉昭"}
-              </Link>
-            </p>
-          )}
           <PostBody content={content} />
           <nav
             aria-label={isEn ? "Back to home" : "返回首页"}
