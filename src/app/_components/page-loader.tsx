@@ -10,6 +10,7 @@ import {
   languageSwitchPending,
 } from "./language-transition";
 import {
+  HOME_TRANSITION_CLASS,
   NAVIGATION_EVENT,
   type NavigationRequest,
 } from "./navigation-transition";
@@ -32,6 +33,10 @@ const MIN_VISIBLE_DURATION = 160;
 const ROUTE_TIMEOUT = 6000;
 const HYDRATED_ATTRIBUTE = "data-site-hydrated";
 const TRANSITIONING_CLASS = "page-route-transitioning";
+
+function clearTransitionClasses() {
+  document.documentElement.classList.remove(TRANSITIONING_CLASS, HOME_TRANSITION_CLASS);
+}
 
 export function PageLoader({
   overlay = false,
@@ -134,7 +139,7 @@ export function NavigationTransitionController() {
       targetPathnameRef.current = null;
       loaderVisibleRef.current = false;
       isTransitioningRef.current = false;
-      document.documentElement.classList.remove(TRANSITIONING_CLASS);
+      clearTransitionClasses();
     }, delay);
   }, []);
 
@@ -177,7 +182,11 @@ export function NavigationTransitionController() {
   }, [hideLoader]);
 
   const beginTransition = useCallback(
-    (targetPathname: string | null, navigate?: () => void) => {
+    (
+      targetPathname: string | null,
+      navigate?: () => void,
+      scope: NavigationRequest["scope"] = "page",
+    ) => {
       if (languageSwitchPending()) return false;
       // Supersede an earlier request without restoring opacity between fades.
       clearTransitionTimers();
@@ -189,7 +198,7 @@ export function NavigationTransitionController() {
 
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         cancelPageFade();
-        document.documentElement.classList.remove(TRANSITIONING_CLASS);
+        clearTransitionClasses();
         targetPathnameRef.current = targetPathname;
         navigate?.();
         isTransitioningRef.current = false;
@@ -197,6 +206,7 @@ export function NavigationTransitionController() {
       }
 
       document.documentElement.classList.add(TRANSITIONING_CLASS);
+      document.documentElement.classList.toggle(HOME_TRANSITION_CLASS, scope === "home-content");
       targetPathnameRef.current = targetPathname;
       void fadeOutPageContent().then(() => {
         if (
@@ -256,7 +266,7 @@ export function NavigationTransitionController() {
     loaderVisibleRef.current = false;
     isTransitioningRef.current = false;
     flushSync(() => setPhase(null));
-    document.documentElement.classList.remove(TRANSITIONING_CLASS);
+    clearTransitionClasses();
   }, [clearTransitionTimers]);
 
   useEffect(() => {
@@ -269,7 +279,7 @@ export function NavigationTransitionController() {
       isTransitioningRef.current = false;
       transitionIdRef.current += 1;
       clearTransitionTimers();
-      document.documentElement.classList.remove(TRANSITIONING_CLASS);
+      clearTransitionClasses();
     };
   }, [clearTransitionTimers]);
 
@@ -357,10 +367,10 @@ export function NavigationTransitionController() {
     };
 
     const handleRequestedNavigation = (event: Event) => {
-      const { navigate, targetPathname = null } = (
+      const { navigate, targetPathname = null, scope } = (
         event as CustomEvent<NavigationRequest>
       ).detail;
-      beginTransition(targetPathname, navigate);
+      beginTransition(targetPathname, navigate, scope);
     };
 
     // Regular same-origin links share one navigation timeline. Preventing the

@@ -90,6 +90,7 @@ function CompactLensSwitcher({
         options={LENS_LIST.map(({ id, label }) => ({ value: id, label: label[locale] }))}
         value={viewId}
         onChange={(id) => onSelectView?.(id)}
+        onReselect={onSelectView}
       />
     </div>
   );
@@ -542,9 +543,7 @@ function DesktopLensSwitcher({
     }
     setHasPicked(true);
     suppressReopenUntilLeaveRef.current = true;
-    if (id !== viewId) {
-      onSelectView?.(id);
-    }
+    onSelectView?.(id);
     collapseTo(id);
   };
 

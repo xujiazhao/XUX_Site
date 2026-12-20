@@ -1,9 +1,4 @@
-import Container from "@/app/_components/container";
-import { getAllItemSummaries } from "@/lib/api";
-import { getLifePhotos } from "@/lib/life-gallery";
-import { PersonalizedHome } from "@/app/_components/personalized-home";
 import { HomeViewStateRestorer } from "@/app/_components/home-view-state-restorer";
-import { ChatWidget } from "@/app/_components/chat-widget";
 import {
   SITE_DESCRIPTION_EN,
   SITE_DESCRIPTION_ZH,
@@ -17,15 +12,6 @@ export default async function Index({
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
-  const experiences = getAllItemSummaries("experience", lang).sort(
-    (a, b) => (b.sorting || 0) - (a.sorting || 0),
-  );
-  const projects = getAllItemSummaries("project", lang).sort(
-    (a, b) => (b.sorting || 0) - (a.sorting || 0),
-  );
-  const writings = getAllItemSummaries("writing", lang);
-  const lifePhotos = await getLifePhotos();
-
   const isEn = lang === "en";
   const description = isEn ? SITE_DESCRIPTION_EN : SITE_DESCRIPTION_ZH;
   const structuredData = [
@@ -81,7 +67,7 @@ export default async function Index({
   ];
 
   return (
-    <main data-page-language={lang} className="overflow-x-clip">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -89,16 +75,6 @@ export default async function Index({
         }}
       />
       <HomeViewStateRestorer homePathname={`/${lang}`} />
-      <Container>
-        <PersonalizedHome
-          lang={lang}
-          experiences={experiences}
-          projects={projects}
-          writings={writings}
-          lifePhotos={lifePhotos}
-        />
-      </Container>
-      <ChatWidget lang={lang} />
-    </main>
+    </>
   );
 }

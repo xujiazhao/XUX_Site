@@ -1023,6 +1023,20 @@ html[data-language-transition-language] [data-language-transition-floating] {
   transition: none !important;
 }
 
+/* A title selection shares the page timeline, but only the content below
+   the title changes. Keep the surrounding layout and controls in place. */
+html.home-view-transitioning [data-language-transition-layer][data-language] {
+  opacity: 1;
+}
+
+html.home-view-transitioning [data-language-transition-floating][data-language] {
+  filter: none;
+}
+
+html.home-view-transitioning [data-home-content] {
+  opacity: var(--language-transition-opacity, 1);
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 280ms;

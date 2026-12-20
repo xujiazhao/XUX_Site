@@ -9,6 +9,7 @@ type Props<T extends string | number> = {
   options: readonly { value: T; label: string }[];
   value: T;
   onChange: (value: T) => void;
+  onReselect?: (value: T) => void;
   prefix?: ReactNode;
 };
 
@@ -17,6 +18,7 @@ export function GlassDropdown<T extends string | number>({
   options,
   value,
   onChange,
+  onReselect,
   prefix,
 }: Props<T>) {
   const [open, setOpen] = useState(false);
@@ -116,7 +118,8 @@ export function GlassDropdown<T extends string | number>({
                 tabIndex={-1}
                 onClick={() => {
                   close();
-                  if (!selected) onChange(option.value);
+                  if (selected) onReselect?.(option.value);
+                  else onChange(option.value);
                 }}
                 className="flex min-h-11 w-full cursor-pointer touch-manipulation select-none items-center gap-2 rounded-lg px-2 py-1.5 text-left text-neutral-600 hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-orange-400 aria-selected:bg-neutral-200 aria-selected:font-medium aria-selected:text-neutral-900 motion-safe:transition-colors dark:text-neutral-300 dark:hover:bg-neutral-800 dark:aria-selected:bg-neutral-700 dark:aria-selected:text-neutral-100 [@media(pointer:fine)]:min-h-8"
               >

@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter, useSelectedLayoutSegment } from "next/navigation";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { RiBriefcaseLine } from "react-icons/ri";
 import type { PostSummary } from "@/lib/api";
 import type { LifePhoto } from "@/lib/life-gallery";
@@ -23,7 +23,8 @@ import { WritingSection } from "./writing-section";
 import { LifeView } from "./life-view";
 import { ExpandableToggleButton } from "./expandable-toggle-button";
 import { useExpandableGrid } from "./use-expandable-grid";
-import { usePersonaTransition } from "./use-persona-transition";
+import { replaceHomeViewUrl } from "./home-return-history";
+import { HOME_TRANSITION_CLASS, navigateWithPageLoader } from "./navigation-transition";
 
 type Props = {
   lang: string;
@@ -31,7 +32,6 @@ type Props = {
   projects: PostSummary[];
   writings: PostSummary[];
   lifePhotos: LifePhoto[];
-  initialView?: ViewId;
 };
 
 function isClientHydrated(): boolean {
@@ -143,70 +143,53 @@ export function PersonalizedHome({
   projects,
   writings,
   lifePhotos,
-  initialView = DEFAULT_VIEW_ID,
 }: Props) {
   const isEn = lang === "en";
   const router = useRouter();
-  const contentLayerRef = useRef<HTMLDivElement>(null);
-  const [hydratedInitial] = useState<ViewId>(() =>
-    readHydratedView(initialView),
+  const isDedicatedLifeRoute = useSelectedLayoutSegment() === "life";
+  const [professionalView, setProfessionalView] = useState<ViewId>(() =>
+    readHydratedView(DEFAULT_VIEW_ID),
   );
-  const { selectedView, displayedView, setImmediate, transitionTo } =
-    usePersonaTransition(hydratedInitial, contentLayerRef);
-
-  const isDedicatedLifeRoute = initialView === "life";
+  const displayedView = isDedicatedLifeRoute ? "life" : professionalView;
 
   useEffect(() => {
     router.prefetch(isDedicatedLifeRoute ? `/${lang}` : `/${lang}/life`);
   }, [isDedicatedLifeRoute, lang, router]);
 
-  // Sync URL query on initial load (only when not on dedicated /life route)
-  useEffect(() => {
-    if (isDedicatedLifeRoute) {
-      setImmediate("life");
-      return;
-    }
-    const params = new URLSearchParams(window.location.search);
-    const urlView = resolveViewParam(params.get(VIEW_QUERY_PARAM));
-    if (urlView === "life") {
+  // Resolve deep links before the incoming page becomes visible. Next owns
+  // navigation between the home and Life routes, including browser history.
+  useLayoutEffect(() => {
+    if (isDedicatedLifeRoute) return;
+    const syncView = () => {
       const url = new URL(window.location.href);
-      url.searchParams.delete(VIEW_QUERY_PARAM);
-      router.replace(`/${lang}/life${url.search}${url.hash}`, { scroll: false });
-    } else if (urlView) {
-      setImmediate(urlView);
-      try {
-        localStorage.setItem(VIEW_STORAGE_KEY, urlView);
-      } catch {
-        // ignore
-      }
-    }
-  }, [isDedicatedLifeRoute, lang, router, setImmediate]);
-
-  // Keep synced with browser back/forward
-  useEffect(() => {
-    const onPopState = () => {
-      const path = window.location.pathname;
-      if (path === `/${lang}/life` || path === `/${lang}/life/`) {
-        void transitionTo("life");
+      if (url.pathname !== `/${lang}`) return;
+      const view = resolveViewParam(url.searchParams.get(VIEW_QUERY_PARAM));
+      if (view === "life") {
+        url.searchParams.delete(VIEW_QUERY_PARAM);
+        router.replace(`/${lang}/life${url.search}${url.hash}`, { scroll: false });
         return;
       }
-      const params = new URLSearchParams(window.location.search);
-      const urlView =
-        resolveViewParam(params.get(VIEW_QUERY_PARAM)) ?? DEFAULT_VIEW_ID;
-      void transitionTo(urlView);
+      setProfessionalView(view ?? DEFAULT_VIEW_ID);
+      if (view) {
+        try {
+          localStorage.setItem(VIEW_STORAGE_KEY, view);
+        } catch {
+          // Storage is optional.
+        }
+      }
     };
-    window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
-  }, [lang, transitionTo]);
+    syncView();
+    window.addEventListener("popstate", syncView);
+    return () => window.removeEventListener("popstate", syncView);
+  }, [isDedicatedLifeRoute, lang, router]);
 
   const handleSelectView = useCallback(
     (nextView: ViewId) => {
-      try {
-        localStorage.setItem(VIEW_STORAGE_KEY, nextView);
-      } catch {
-        // ignore
-      }
-
+      // Reselecting the current title can supersede an in-flight selection.
+      if (
+        nextView === displayedView &&
+        !document.documentElement.classList.contains(HOME_TRANSITION_CLASS)
+      ) return;
       const url = new URL(window.location.href);
       const path = nextView === "life" ? `/${lang}/life` : `/${lang}`;
       if (nextView === DEFAULT_VIEW_ID || nextView === "life") {
@@ -216,17 +199,25 @@ export function PersonalizedHome({
       }
 
       const target = path + url.search + url.hash;
-      // A pathname change must commit the matching Next route, metadata and
-      // history tree. Only query-only switches share the current page.
-      if (path !== url.pathname) {
-        router.replace(target, { scroll: false });
-        return;
-      }
-
-      window.history.replaceState(window.history.state, "", target);
-      void transitionTo(nextView);
+      navigateWithPageLoader({
+        scope: "home-content",
+        targetPathname: path,
+        navigate: () => {
+          try {
+            localStorage.setItem(VIEW_STORAGE_KEY, nextView);
+          } catch {
+            // The URL remains the source of truth.
+          }
+          if (path !== window.location.pathname) {
+            router.replace(target, { scroll: false });
+          } else {
+            replaceHomeViewUrl(target);
+            if (nextView !== "life") setProfessionalView(nextView);
+          }
+        },
+      });
     },
-    [lang, router, transitionTo],
+    [displayedView, lang, router],
   );
 
   const tieredWritings = useMemo(
@@ -241,18 +232,16 @@ export function PersonalizedHome({
 
   return (
     <div className="mt-9 md:mt-16">
-      {/* Stable anchor: Name + Interactive Subtitle Lens */}
       <h1 className="text-5xl md:text-8xl font-bold tracking-tighter leading-tight md:pr-8 mb-2">
         {isEn ? "Jiazhao Xu" : "许嘉昭"}
       </h1>
       <SubtitleLensSwitcher
         lang={lang}
-        viewId={selectedView}
+        viewId={displayedView}
         onSelectView={handleSelectView}
       />
 
-      {/* Unified fade-out -> swap -> fade-in content layer */}
-      <div ref={contentLayerRef}>
+      <div data-home-content>
         <SelfIntro
           lang={lang}
           viewId={displayedView}
