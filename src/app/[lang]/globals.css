@@ -1019,7 +1019,7 @@ html[data-language-transition-language="zh"] [data-language-transition-floating]
 /* Floating controls already use transition-all for their own interaction
    states. Disable that interpolation only while the shared language timeline
    is running, otherwise their filter trails behind the page content. */
-html[data-language-transition-running] [data-language-transition-floating] {
+html[data-language-transition-language] [data-language-transition-floating] {
   transition: none !important;
 }
 

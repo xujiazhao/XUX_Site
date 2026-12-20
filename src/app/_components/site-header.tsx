@@ -6,8 +6,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { RiCloseLine } from "react-icons/ri";
 import {
-  cancelLanguageTransition,
-  fadeOutLanguageContent,
+  cancelPageFade,
+  fadeOutPageContent,
 } from "./language-transition";
 import {
   canReturnToHomeHistory,
@@ -127,7 +127,7 @@ export function SiteHeader({ lang }: Props) {
     // Fading the entire Atlas layer forces its WebGL canvas, animated backdrop,
     // and every glass surface into one large offscreen composition. Keep the
     // lightweight header animation, but switch the route directly.
-    if (!reduceMotion && !isAtlas) await fadeOutLanguageContent(targetLang);
+    if (!reduceMotion && !isAtlas) await fadeOutPageContent(targetLang);
     if (isAtlas) {
       document.documentElement.setAttribute(ATLAS_LANGUAGE_SWITCH_ATTRIBUTE, "");
     }
@@ -143,7 +143,7 @@ export function SiteHeader({ lang }: Props) {
         document.documentElement.lang === targetLang;
       if (navigationCommitted) return;
 
-      cancelLanguageTransition();
+      cancelPageFade();
       document.documentElement.removeAttribute(ATLAS_LANGUAGE_SWITCH_ATTRIBUTE);
       pendingLanguageRef.current = null;
       languageSwitchingRef.current = false;

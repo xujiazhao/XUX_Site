@@ -40,7 +40,7 @@ function cancelActiveOpacityAnimation() {
   document.documentElement.removeAttribute(RUNNING_ATTRIBUTE);
 }
 
-function animateLanguageOpacity({
+function animatePageOpacity({
   from,
   to,
   duration,
@@ -59,7 +59,7 @@ function animateLanguageOpacity({
   return new Promise<boolean>((resolve) => {
     const startedAt = performance.now();
     const tick = (now: number) => {
-      const progress = Math.min(1, (now - startedAt) / duration);
+      const progress = Math.max(0, Math.min(1, (now - startedAt) / duration));
       const easedProgress = easeOut
         ? 1 - Math.pow(1 - progress, 3)
         : progress;
@@ -82,7 +82,7 @@ function animateLanguageOpacity({
   });
 }
 
-async function fadeInCommittedLanguage(language: string) {
+export async function fadeInPageContent(language = document.documentElement.lang) {
   const root = document.documentElement;
   const targets = getTransitionTargets().filter(
     (target) => target.dataset.language === language,
@@ -101,7 +101,7 @@ async function fadeInCommittedLanguage(language: string) {
   });
   root.removeAttribute(TARGET_ATTRIBUTE);
 
-  const completed = await animateLanguageOpacity({
+  const completed = await animatePageOpacity({
     from: 0,
     to: 1,
     duration: ENTER_DURATION,
@@ -113,7 +113,8 @@ async function fadeInCommittedLanguage(language: string) {
     root.getAttribute(ACTIVE_LANGUAGE_ATTRIBUTE) === language &&
     !root.hasAttribute(TARGET_ATTRIBUTE)
   ) {
-    targets.forEach((target) => {
+    // A route can mount a new floating control during the fade.
+    getTransitionTargets().forEach((target) => {
       target.setAttribute("data-language-transition-managed", "");
     });
     root.removeAttribute(ACTIVE_LANGUAGE_ATTRIBUTE);
@@ -121,9 +122,13 @@ async function fadeInCommittedLanguage(language: string) {
   }
 }
 
-export async function fadeOutLanguageContent(targetLanguage: string) {
+export function languageSwitchPending() {
+  return document.documentElement.hasAttribute(TARGET_ATTRIBUTE);
+}
+
+export async function fadeOutPageContent(targetLanguage?: string) {
   if (prefersReducedMotion()) return false;
-  if (document.querySelector(".personal-globe-page")) return false;
+  if (targetLanguage && document.querySelector(".personal-globe-page")) return false;
 
   const targets = getTransitionTargets();
   if (targets.length === 0) return false;
@@ -144,7 +149,7 @@ export async function fadeOutLanguageContent(targetLanguage: string) {
         ? layerOpacity
         : 1;
 
-  root.setAttribute(TARGET_ATTRIBUTE, targetLanguage);
+  if (targetLanguage) root.setAttribute(TARGET_ATTRIBUTE, targetLanguage);
   root.setAttribute(ACTIVE_LANGUAGE_ATTRIBUTE, currentLanguage);
   root.style.setProperty(OPACITY_PROPERTY, String(currentOpacity));
   targets.forEach((target) => {
@@ -153,14 +158,14 @@ export async function fadeOutLanguageContent(targetLanguage: string) {
     target.style.removeProperty("opacity");
   });
 
-  return animateLanguageOpacity({
+  return animatePageOpacity({
     from: currentOpacity,
     to: 0,
-    duration: 200,
+    duration: Math.max(1, 200 * currentOpacity),
   });
 }
 
-export function cancelLanguageTransition() {
+export function cancelPageFade() {
   const root = document.documentElement;
   cancelActiveOpacityAnimation();
   root.removeAttribute(TARGET_ATTRIBUTE);
@@ -214,7 +219,7 @@ export function LanguageTransition({
       firstFrame = window.requestAnimationFrame(() => {
         secondFrame = window.requestAnimationFrame(() => {
           if (root.getAttribute(TARGET_ATTRIBUTE) === lang) {
-            void fadeInCommittedLanguage(lang);
+            void fadeInPageContent(lang);
           }
         });
       });
