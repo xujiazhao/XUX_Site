@@ -51,6 +51,8 @@ function readHydratedView(fallback: ViewId): ViewId {
 
 const INITIAL_PROJECT_COUNT = 6;
 const MAX_PROJECT_COUNT = 9;
+const FOOTER_LINK_CLASS =
+  "inline-flex min-h-11 items-center px-2 text-sm text-neutral-600 underline underline-offset-4 hover:decoration-2 dark:text-neutral-300 md:min-h-8";
 
 function ProjectSection({
   projects,
@@ -151,6 +153,9 @@ export function PersonalizedHome({
     readHydratedView(DEFAULT_VIEW_ID),
   );
   const displayedView = isDedicatedLifeRoute ? "life" : professionalView;
+  const workHref = professionalView === DEFAULT_VIEW_ID || professionalView === "life"
+    ? `/${lang}`
+    : `/${lang}?${VIEW_QUERY_PARAM}=${professionalView}`;
 
   useEffect(() => {
     router.prefetch(isDedicatedLifeRoute ? `/${lang}` : `/${lang}/life`);
@@ -296,15 +301,25 @@ export function PersonalizedHome({
             />
           </>
         )}
-      </div>
 
-      <div className="flex justify-center pb-6 md:pb-10">
-        <Link
-          href={`/${lang}/visual`}
-          className="py-3 text-sm text-neutral-600 underline underline-offset-4 hover:decoration-2 dark:text-neutral-300 md:py-1"
+        <nav
+          aria-label={isEn ? "Explore more" : "更多内容"}
+          className="flex items-center justify-center gap-2 pb-6 md:pb-10"
         >
-          {isEn ? "Design Archive" : "设计档案"}
-        </Link>
+          <Link href={`/${lang}/visual`} className={FOOTER_LINK_CLASS}>
+            {isEn ? "Design Archive" : "设计档案"}
+          </Link>
+          <span aria-hidden="true" className="h-3 w-px bg-neutral-300 dark:bg-neutral-600" />
+          <Link
+            href={isDedicatedLifeRoute ? workHref : `/${lang}/life`}
+            data-home-view-link
+            className={FOOTER_LINK_CLASS}
+          >
+            {isDedicatedLifeRoute
+              ? isEn ? "Work & Projects" : "工作与项目"
+              : isEn ? "Life & Photography" : "生活与摄影"}
+          </Link>
+        </nav>
       </div>
     </div>
   );

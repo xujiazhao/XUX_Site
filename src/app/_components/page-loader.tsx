@@ -334,13 +334,20 @@ export function NavigationTransitionController() {
       }
 
       const href = `${url.pathname}${url.search}${url.hash}`;
-      const transitionStarted = beginTransition(url.pathname, () => {
-        // Returning home restores its saved view; language switches and other
-        // controlled links also manage their own scroll position.
-        scrollToTopPathnameRef.current =
-          !url.hash && !getHomePathname(url.pathname) ? url.pathname : null;
-        router.push(href);
-      });
+      const homeViewLink = anchor.hasAttribute("data-home-view-link");
+      const transitionStarted = beginTransition(
+        url.pathname,
+        () => {
+          // Footer links open the other view at its start, even when the two
+          // routes share a layout. History traversal keeps its saved offset.
+          scrollToTopPathnameRef.current =
+            !url.hash && (homeViewLink || !getHomePathname(url.pathname))
+              ? url.pathname
+              : null;
+          router.push(href);
+        },
+        homeViewLink ? "home-content" : "page",
+      );
       if (!transitionStarted) return;
 
       const homePathname = getHomePathname(window.location.pathname);
