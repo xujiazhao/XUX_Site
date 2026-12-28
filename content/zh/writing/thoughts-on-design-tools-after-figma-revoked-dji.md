@@ -1,5 +1,6 @@
 ---
 title: "写在Figma收回DJI账号之后 - 关于设计工具的思考"
+excerpt: "从 Figma 收回大疆账号说起，回顾在蚂蚁推动团队使用 Figma 的半年里遇到的数据安全、合规和采购问题。"
 date: "2022-03-14"
 type: "随记"
 featuredIn: ["ai"]

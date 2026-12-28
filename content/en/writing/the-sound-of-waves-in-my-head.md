@@ -1,5 +1,6 @@
 ---
 title: "The Sound of Waves in My Head"
+excerpt: "A sudden loss of hearing gives me time to reflect on my MBA at Tsinghua, a possible career change and what I want to do next."
 date: "2025-05-19"
 type: "Essay"
 featuredIn: []

@@ -1,5 +1,6 @@
 ---
 title: "UX Self-Evaluate Chart for Payment Product"
+excerpt: "A checkout UX checklist covering new and returning users, payment methods, card entry, authentication, payment outcomes and analytics."
 date: "2022-04-14"
 type: "Guidence"
 featuredIn: ["fintech"]

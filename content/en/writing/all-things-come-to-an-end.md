@@ -1,5 +1,6 @@
 ---
 title: "All Things Come to an End"
+excerpt: "On my last day at Ant International, I look back at the unexpected turn that took me from industrial design to designing payment experiences."
 date: "2022-12-30"
 type: "Essay"
 featuredIn: []

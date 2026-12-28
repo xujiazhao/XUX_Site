@@ -1,5 +1,6 @@
 ---
 title: "I Don't Know How We Should Face So Much Suffering in the World"
+excerpt: "A woman comes to fix my cracked desk and brings her child along. Their visit leaves me wondering how to respond to the hardship around me."
 date: "2024-03-17"
 type: "Essay"
 featuredIn: []

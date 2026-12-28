@@ -1,5 +1,6 @@
 ---
 title: "3 i Design Toolkit"
+excerpt: "A toolkit for people new to design thinking. Practice gathering insights, developing ideas and refining them through iteration."
 date: "2020-02-12"
 type: "Thinking"
 featuredIn: []

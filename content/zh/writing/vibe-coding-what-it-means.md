@@ -1,5 +1,6 @@
 ---
 title: "Vibe Coding 到底意味着什么？"
+excerpt: "从一次深夜加班说起，反思设计师使用 AI 编程工具时，效率提升与工作压力之间的关系。"
 date: "2025-09-13"
 type: "思考"
 featuredIn: ["ai"]

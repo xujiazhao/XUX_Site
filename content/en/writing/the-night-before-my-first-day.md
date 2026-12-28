@@ -1,5 +1,6 @@
 ---
 title: "The Night Before My First Day"
+excerpt: "On the eve of my first day in fintech, I look back at the path from studying industrial design and dreaming of building devices to interaction design."
 date: "2021-05-23"
 type: "Essay"
 featuredIn: []

@@ -1,5 +1,6 @@
 ---
 title: "Payment Acceptance Mark Myth"
+excerpt: "From card decals on shop windows to mobile checkout screens, how can payment logos help shoppers recognize which methods a merchant accepts?"
 date: "2022-08-05"
 type: "Thinking"
 featuredIn: ["fintech"]

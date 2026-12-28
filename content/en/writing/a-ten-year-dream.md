@@ -1,5 +1,6 @@
 ---
 title: "A Ten-Year Dream"
+excerpt: "An email about our website going offline brings back memories of my years with Beijing Model UN from 2013 to 2024 and the friends I made there."
 date: "2025-08-06"
 type: "Essay"
 featuredIn: []

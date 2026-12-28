@@ -1,5 +1,6 @@
 ---
 title: "What Does Vibe Coding Really Mean?"
+excerpt: "A late night working on an AI project makes me question how coding with AI affects designers’ productivity, workload and creative freedom."
 date: "2025-09-13"
 type: "Thinking"
 featuredIn: ["ai"]

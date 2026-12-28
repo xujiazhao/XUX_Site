@@ -1,5 +1,6 @@
 ---
 title: "Leaving Microsoft"
+excerpt: "在微软工作三年半后，我决定离开。写下对稳定、职业目标和工作与生活平衡的重新思考。"
 date: "2026-06-04"
 type: "随记"
 featuredIn: ["ai", "life"]

@@ -1,5 +1,6 @@
 ---
 title: "Thinking on Mi Home product"
+excerpt: "Drawing on my internship at Xiaomi, I explore the challenges of choosing smart home devices and using hardware and software from different brands."
 date: "2020-08-08"
 type: "Thinking"
 featuredIn: ["consumer"]

@@ -1,5 +1,6 @@
 ---
 title: "Mobile Online Payment · Case Study"
+excerpt: "A study of mobile checkout in Western and Southeast Asian markets covering cards, linked wallets, wallet redirects and buy now, pay later."
 date: "2020-06-18"
 type: "Case Study"
 featuredIn: ["fintech"]

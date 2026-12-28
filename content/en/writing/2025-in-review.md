@@ -1,5 +1,6 @@
 ---
 title: "2025 in Review"
+excerpt: "At the end of my third year at Microsoft, I look back at the quiet changes in my work, health, studies, travels and relationships."
 date: "2025-12"
 type: "Essay"
 featuredIn: []
