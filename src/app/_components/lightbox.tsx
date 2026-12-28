@@ -11,12 +11,13 @@ type LightboxItem = {
 };
 
 function isEligibleLightboxImage(img: HTMLImageElement): boolean {
-  return (
-    img.naturalWidth >= 100 &&
-    img.naturalHeight >= 100 &&
-    img.width >= 100 &&
-    img.height >= 100
-  );
+  if (img.closest("a, button") || (img.complete && !img.naturalWidth)) return false;
+  if (img.style.width.endsWith("px") && parseFloat(img.style.width) < 100) return false;
+  // Below-the-fold images have intrinsic dimensions in the markup before
+  // the browser starts loading them. Avoid forcing layout to build the list.
+  const width = img.naturalWidth || Number(img.getAttribute("width"));
+  const height = img.naturalHeight || Number(img.getAttribute("height"));
+  return width >= 100 && height >= 100;
 }
 
 export function Lightbox({ children }: { children: React.ReactNode }) {
@@ -26,7 +27,6 @@ export function Lightbox({ children }: { children: React.ReactNode }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const openForImage = useCallback((img: HTMLImageElement) => {
-    if (!isEligibleLightboxImage(img)) return;
     const container = containerRef.current;
     const allImgs = container
       ? Array.from(container.querySelectorAll<HTMLImageElement>("img")).filter(
@@ -66,16 +66,22 @@ export function Lightbox({ children }: { children: React.ReactNode }) {
     const container = containerRef.current;
     if (!container) return;
 
-    const imgs = Array.from(container.querySelectorAll<HTMLImageElement>("img"));
-    imgs.forEach((img) => {
-      const styleWidth = img.style.width ? Number.parseFloat(img.style.width) : null;
-      if (styleWidth !== null && styleWidth < 80) return;
+    const imgs = container.querySelectorAll<HTMLImageElement>("img");
+    const enablePreview = (img: HTMLImageElement) => {
+      if (!isEligibleLightboxImage(img)) return;
       img.tabIndex = 0;
       img.setAttribute("role", "button");
       if (!img.getAttribute("aria-label")) {
-        img.setAttribute("aria-label", img.alt || "Preview image");
+        const label = document.documentElement.lang === "zh" ? "预览图片" : "Preview image";
+        img.setAttribute("aria-label", img.alt || label);
       }
-    });
+    };
+    imgs.forEach(enablePreview);
+    const handleLoad = (event: Event) => {
+      if (event.target instanceof HTMLImageElement) enablePreview(event.target);
+    };
+    container.addEventListener("load", handleLoad, true);
+    return () => container.removeEventListener("load", handleLoad, true);
   }, []);
 
   useEffect(() => {
@@ -110,17 +116,17 @@ export function Lightbox({ children }: { children: React.ReactNode }) {
         data-lightbox
         onClick={(e) => {
           const target = e.target as HTMLElement;
-          if (target.tagName === "IMG") {
+          if (target instanceof HTMLImageElement && isEligibleLightboxImage(target)) {
             e.preventDefault();
-            openForImage(target as HTMLImageElement);
+            openForImage(target);
           }
         }}
         onKeyDown={(e) => {
           if (e.key !== "Enter" && e.key !== " ") return;
           const target = e.target as HTMLElement;
-          if (target.tagName === "IMG") {
+          if (target instanceof HTMLImageElement && isEligibleLightboxImage(target)) {
             e.preventDefault();
-            openForImage(target as HTMLImageElement);
+            openForImage(target);
           }
         }}
       >
