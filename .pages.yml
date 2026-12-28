@@ -147,6 +147,19 @@ content:
       - name: sorting
         label: Sorting
         type: number
+      - name: personaSorting
+        label: Sorting by lens (higher first)
+        type: object
+        fields:
+          - name: ai
+            label: AI
+            type: number
+          - name: consumer
+            label: Consumer
+            type: number
+          - name: fintech
+            label: Fintech
+            type: number
       - name: featuredIn
         label: Featured Lenses
         type: select
@@ -211,6 +224,19 @@ content:
       - name: sorting
         label: Sorting
         type: number
+      - name: personaSorting
+        label: 分视角排序（数值越大越靠前）
+        type: object
+        fields:
+          - name: ai
+            label: AI
+            type: number
+          - name: consumer
+            label: 消费品
+            type: number
+          - name: fintech
+            label: 金融科技
+            type: number
       - name: featuredIn
         label: Featured Lenses
         type: select
