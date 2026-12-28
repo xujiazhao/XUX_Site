@@ -1,8 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { createPortal } from "react-dom";
-import { CloseButton } from "./close-button";
+import { useState } from "react";
+import { ImagePreview, type PreviewGallery } from "./image-preview";
 import type { PostSummary } from "@/lib/api";
 import type { LifePhoto } from "@/lib/life-gallery";
 import { WritingSection } from "./writing-section";
@@ -18,7 +17,7 @@ const SECTION_TITLE = "mb-6 text-3xl md:text-4xl font-bold tracking-tighter lead
 function PhotoTile({ photo, isEn, onOpen }: {
   photo: LifePhoto;
   isEn: boolean;
-  onOpen: (photo: LifePhoto) => void;
+  onOpen: (trigger: HTMLButtonElement) => void;
 }) {
   const title = isEn ? photo.titleEn : photo.titleZh;
   const location = isEn ? photo.locationEn : photo.locationZh;
@@ -30,7 +29,7 @@ function PhotoTile({ photo, isEn, onOpen }: {
   return (
     <button
       type="button"
-      onClick={() => onOpen(photo)}
+      onClick={(event) => onOpen(event.currentTarget)}
       style={isCat ? { flexGrow: ratio } : undefined}
       className={`group block w-full min-w-0 cursor-pointer rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE9933] sm:rounded-[24px] ${
         isCat ? "lg:basis-0 lg:min-w-[140px]" : "mb-5 break-inside-avoid sm:mb-6"
@@ -59,24 +58,28 @@ function PhotoTile({ photo, isEn, onOpen }: {
 
 export function LifeView({ lang, notes, photos }: Props) {
   const isEn = lang === "en";
-  const [activePhoto, setActivePhoto] = useState<LifePhoto | null>(null);
-
-  const closeLightbox = useCallback(() => setActivePhoto(null), []);
-
-  useEffect(() => {
-    if (!activePhoto) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeLightbox();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activePhoto, closeLightbox]);
+  const [gallery, setGallery] = useState<PreviewGallery | null>(null);
 
   const petPhotos = photos.filter((p) => p.category === "pet");
   const photographyPhotos = photos.filter((p) => p.category === "photography");
 
-  const renderPhoto = (photo: LifePhoto) => (
-    <PhotoTile key={photo.id} photo={photo} isEn={isEn} onOpen={setActivePhoto} />
+  const renderPhoto = (photo: LifePhoto, index: number, group: LifePhoto[]) => (
+    <PhotoTile
+      key={photo.id}
+      photo={photo}
+      isEn={isEn}
+      onOpen={(trigger) => {
+        setGallery({
+          trigger,
+          initialIndex: index,
+          items: group.map((entry) => {
+            const alt = isEn ? entry.titleEn : entry.titleZh;
+            const location = isEn ? entry.locationEn : entry.locationZh;
+            return { src: entry.src, alt, caption: location ? `${alt} · ${location}` : alt };
+          }),
+        });
+      }}
+    />
   );
 
   return (
@@ -103,35 +106,7 @@ export function LifeView({ lang, notes, photos }: Props) {
         </section>
       )}
 
-      {activePhoto &&
-        createPortal(
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={isEn ? activePhoto.titleEn : activePhoto.titleZh}
-            onClick={closeLightbox}
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md animate-lightbox-in"
-          >
-            <CloseButton overlay label={isEn ? "Close" : "关闭"} onClose={closeLightbox} />
-            <div
-              className="max-h-[88vh] max-w-5xl"
-              onClick={(event) => event.stopPropagation()}
-            >
-              <img
-                src={activePhoto.src}
-                alt={isEn ? activePhoto.titleEn : activePhoto.titleZh}
-                className="max-h-[82vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl animate-lightbox-img"
-              />
-              <p className="mt-3 text-center text-sm text-white/80">
-                {isEn ? activePhoto.titleEn : activePhoto.titleZh}
-                {(isEn ? activePhoto.locationEn : activePhoto.locationZh)
-                  ? ` · ${isEn ? activePhoto.locationEn : activePhoto.locationZh}`
-                  : ""}
-              </p>
-            </div>
-          </div>,
-          document.body,
-        )}
+      {gallery && <ImagePreview {...gallery} onClose={() => setGallery(null)} />}
     </div>
   );
 }
