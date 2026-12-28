@@ -1,8 +1,10 @@
 ---
 title: "关于小米智能家居产品的思考"
+excerpt: "结合在小米生态链实习的经历，分析多品牌智能家居产品在选购、设计一致性和软硬件协作方面的问题。"
 date: "2020-08-08"
 type: "思考"
-
+featuredIn: ["consumer"]
+displayIn: ["ai"]
 ---
 
 <aside>

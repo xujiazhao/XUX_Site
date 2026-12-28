@@ -1,8 +1,10 @@
 ---
 title: "I Don't Know How We Should Face So Much Suffering in the World"
+excerpt: "A woman comes to fix my cracked desk and brings her child along. Their visit leaves me wondering how to respond to the hardship around me."
 date: "2024-03-17"
 type: "Essay"
-
+featuredIn: []
+displayIn: ["life"]
 ---
 
 After the desk I bought on Pinduoduo cracked, I argued with the seller for a long time and they eventually arranged for a woman to come fix it. I was in a bad mood because of the terrible shopping experience, and I even pressured her to come before the weekend was over.

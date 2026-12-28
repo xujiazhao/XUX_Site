@@ -1,8 +1,10 @@
 ---
 title: "2024 California Trip"
+excerpt: "On a return trip to Los Angeles and San Francisco, I follow familiar roads to fast-food stops and piers and rediscover how much I love the ocean."
 date: "2024-05-04"
 type: "Essay"
-
+featuredIn: ["life"]
+displayIn: ["consumer"]
 ---
 
 4.24-5.3 LA+SF

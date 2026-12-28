@@ -2,7 +2,8 @@
 
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { RiChatSmile3Line, RiCloseLine, RiSendPlane2Line } from "react-icons/ri";
+import { RiChatSmile3Line, RiSendPlane2Line } from "react-icons/ri";
+import { CloseButton } from "./close-button";
 import { ChatMessageContent } from "./chat-message-content";
 
 type Message = {
@@ -87,22 +88,17 @@ export function ChatWidget({ lang }: Props) {
 
   // Lock body scroll on mobile when chat is open
   useEffect(() => {
-    const isMobile = window.innerWidth < 768;
-    if (isOpen && isMobile) {
-      document.body.style.overflow = "hidden";
-      document.body.style.position = "fixed";
-      document.body.style.width = "100%";
-      document.body.style.top = `-${window.scrollY}px`;
-    }
+    if (!isOpen || window.innerWidth >= 768) return;
+    const scrollY = window.scrollY;
+    const style = document.body.style;
+    const { overflow, position, width, top } = style;
+    style.overflow = "hidden";
+    style.position = "fixed";
+    style.width = "100%";
+    style.top = `-${scrollY}px`;
     return () => {
-      if (isMobile) {
-        const scrollY = document.body.style.top;
-        document.body.style.overflow = "";
-        document.body.style.position = "";
-        document.body.style.width = "";
-        document.body.style.top = "";
-        window.scrollTo(0, parseInt(scrollY || "0") * -1);
-      }
+      Object.assign(style, { overflow, position, width, top });
+      window.scrollTo({ top: scrollY, behavior: "instant" });
     };
   }, [isOpen]);
 
@@ -223,22 +219,22 @@ export function ChatWidget({ lang }: Props) {
 
   return (
     <>
-      {/* Bottom-center trigger button */}
+      {/* Chat trigger */}
       {createPortal(
         <button
           data-language-transition-floating
           data-language={lang}
           onClick={() => setIsOpen(true)}
-          className={`liquid-glass-control liquid-glass-control--strong fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 animate-chat-trigger-in items-center gap-2.5 whitespace-nowrap rounded-full px-6 py-3 text-neutral-900 transition-all dark:text-neutral-100 ${
+          className={`liquid-glass-control liquid-glass-control--strong fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-50 flex h-12 w-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-full md:bottom-6 md:left-1/2 md:right-auto md:h-auto md:w-auto md:-translate-x-1/2 md:px-6 md:py-3 animate-chat-trigger-in text-neutral-900 transition-all dark:text-neutral-100 ${
             isVisible
               ? "opacity-0 pointer-events-none"
               : "opacity-100"
           }`}
           style={{ transitionDuration: "300ms" }}
-          aria-label="Open chat"
+          aria-label={isEn ? "Open chat" : "和嘉昭聊聊"}
         >
           <RiChatSmile3Line className="w-5 h-5" />
-          <span className="text-base font-medium">
+          <span className="hidden text-base font-medium md:inline">
             {isEn ? "Chat with Jiazhao" : "和嘉昭聊聊"}
           </span>
         </button>,
@@ -282,14 +278,10 @@ export function ChatWidget({ lang }: Props) {
                     {isEn ? "Chat with Jiazhao" : "和嘉昭聊聊"}
                   </span>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setIsOpen(false)}
-                  aria-label={isEn ? "Close chat" : "关闭对话"}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-neutral-400 transition-colors hover:bg-neutral-200/50 hover:text-neutral-600 dark:text-neutral-500 dark:hover:bg-neutral-800 dark:hover:text-neutral-200"
-                >
-                  <RiCloseLine className="w-4 h-4" aria-hidden="true" />
-                </button>
+                <CloseButton
+                  label={isEn ? "Close chat" : "关闭对话"}
+                  onClose={() => setIsOpen(false)}
+                />
               </div>
 
               {/* Messages */}

@@ -13,8 +13,12 @@ export type Post = {
   dateRange?: string;
   type?: string;
   sorting?: number;
+  personaSorting?: Record<string, number>;
   area?: string[];
   skill?: string[];
   favicon?: string;
   firstImage?: string;
+  featuredIn?: string[];
+  displayIn?: string[];
+  personaIntros?: Record<string, string>;
 };

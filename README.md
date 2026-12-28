@@ -17,9 +17,10 @@ Personal portfolio site for Jiazhao Xu (许嘉昭) — Product Manager for Medeo
 
 ```
 content/
-  en/           # English content (experience, project, writing, creation)
+  en/           # English content (experience, project, writing)
   zh/           # Chinese content
-  creation/     # Shared across languages (non-localized)
+  visual/       # Shared sketches, models, and visual studies
+  life-gallery.md  # Pet and photography entries with bilingual captions
 public/
   assets/
     cover-image/  # Cover images for content cards
@@ -62,10 +63,25 @@ Content is managed via Markdown files with frontmatter. Use [Pages CMS](https://
 
 ### Adding / Editing Content
 
-1. **Projects, Writings, Experiences, Creations** — Edit or create `.md` files in `content/en/` and `content/zh/`. Each file needs frontmatter with `title`, `date`, `intro`, `coverImage`, `favicon`, and optionally `sorting` (higher = displayed first for projects/experiences).
-2. **Resumes** — Edit `resume/content/en/*.md` and `resume/content/zh/*.md`. Resumes use HTML within markdown for precise layout control (icons, meta spans, etc.).
-3. **Images** — Place images in `public/assets/images/{project-name}/`. Use `.webp` format for optimized loading. Convert from PNG if needed: `cwebp input.png -o output.webp -q 85`.
-4. **Chatbot prompt** — Update the `SYSTEM_PROMPT` in `src/app/api/chat/route.ts` when project or experience information changes.
+1. **Projects, writing, and experience** — Use matching filenames under `content/en/` and `content/zh/`. Higher `sorting` values come first within each project tier and across the full experience list. Writing is ordered by date within each tier.
+2. **Visual work** — Put shared Markdown in `content/visual/`. The old Creation URLs redirect to the corresponding project or visual page.
+3. **Life** — Edit `content/life-gallery.md` or the Pets & Photography Gallery in Pages CMS. Each photo needs a unique ID, an image, a category (`pet` or `photography`) and both titles. The pet section appears when the first pet photo is added.
+4. **Resumes** — Edit `resume/content/en/*.md` and `resume/content/zh/*.md`. Resumes use HTML within Markdown for precise layout control.
+5. **Images** — Place images in `public/assets/images/{project-name}/`. Use WebP for optimized loading.
+6. **Chatbot prompt** — Update `SYSTEM_PROMPT` in `src/app/api/chat/route.ts` when project or experience information changes.
+
+### Homepage lenses
+
+The default lens is `ai`. Link to `/en?view=consumer`, `/en?view=fintech` or `/en/life` for other views. Use `/zh` for Chinese.
+
+Link to `#experience`, `#project` and `#writing` on each language’s homepage. The former list URLs redirect to those sections. Detail pages keep their original URLs. Only the Design Archive (`/en/visual` or `/zh/visual`) adds an intermediate breadcrumb, including when a visitor opens a shared project from that archive.
+
+- All professional lenses show the complete experience list in the same order. Lens tags on experience entries have no effect.
+- For each project, assign `ai`, `consumer` or `fintech` in `featuredIn` for a Featured badge or `displayIn` for a regular card. Keep both languages in sync. A lens omits projects missing from both lists, even after expansion.
+- Each professional lens shows up to six matching projects initially and nine after expansion. Aim for three Featured cards followed by three to six regular cards. Check both languages when adding projects, since lower-ranked matches beyond the ninth slot stay hidden. The Life page omits projects and experience.
+- Use the optional `personaSorting` fields to override `sorting` for individual lenses. Higher numbers come first within each tier. Leave a field blank to keep the default order. Match overrides across languages.
+- Set each project's optional `personaIntros` fields in both languages. Cards use the matching introduction, then fall back to `intro` or `excerpt`.
+- Writing also accepts `life` for Notes & Travels. Keep at least one article tagged for Life to show a curated list. With no matching tags the current fallback includes all articles.
 
 ### Image Production Guidelines
 

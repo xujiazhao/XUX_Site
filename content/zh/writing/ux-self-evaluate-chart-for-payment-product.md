@@ -1,8 +1,10 @@
 ---
 title: "收银支付UX自查表"
+excerpt: "一份支付体验设计自查表，覆盖新老用户引导、支付方式选择、银行卡输入、安全验证、支付结果和数据分析。"
 date: "2022-04-14"
 type: "规范"
-
+featuredIn: ["fintech"]
+displayIn: []
 ---
 
 <aside>

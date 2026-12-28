@@ -7,6 +7,8 @@ area: ["*AI", "*团队管理", "*B端", "*C端", "产品设计", "UI设计", "�
 location: "北京"
 favicon: "/assets/favicon/msft.webp"
 sorting: 6
+featuredIn: ["ai", "consumer"]
+displayIn: ["fintech"]
 ---
 
 > All in AI
@@ -16,7 +18,7 @@ sorting: 6
 
 同时 2024 年起，我独立负责 [**MSN Partner Hub**](/zh/project/copilot-content-ecosystem) 的产品设计——这是微软全球最大的内容生态平台，服务对象涵盖 **CNN、BBC 等国际媒体集团** 与中小型 MCN。我主导了内容合作方后台的设计体系搭建、生态增长体验优化，并推动 Copilot 与 Partner Hub 的整合。
 
-2025 年下半年，凭借在微软内容生态 B 端与 C 端的深厚经验，我主导发起了 [**Copilot Podcast**](/zh/creation/copilot-podcast) 项目——为 Copilot 引入播客能力。作为 **Copilot Podcast 项目负责人（DRI，Directly Responsible Individual）**，我带领由 1 名 PM、3 名开发工程师及数名外包成员组成的跨职能团队，直接向 **Copilot CVP** 汇报。这段经历强化了我在跨团队协调、产品路线规划与端到端产品推进方面的能力。
+2025 年下半年，凭借在微软内容生态 B 端与 C 端的深厚经验，我主导发起了 [**Copilot Podcast**](/zh/project/copilot-podcast) 项目——为 Copilot 引入播客能力。作为 **Copilot Podcast 项目负责人（DRI，Directly Responsible Individual）**，我带领由 1 名 PM、3 名开发工程师及数名外包成员组成的跨职能团队，直接向 **Copilot CVP** 汇报。这段经历强化了我在跨团队协调、产品路线规划与端到端产品推进方面的能力。
 
 任职期间，我也参与了团队中的高压项目支援，以及各类头脑风暴与设计探索。
 

@@ -2,9 +2,13 @@
 title: "MBA Thesis Master (EZMBA)"
 date: "2026-12-01"
 intro: "AI writing and automated academic typesetting desktop app for MBA theses"
-sorting: 6
+sorting: 12
 coverImage: "/assets/cover-image/EZMBA.webp"
 favicon: "/assets/favicon/ezmba.webp"
+featuredIn: ["ai"]
+displayIn: []
+personaIntros:
+  ai: "Built an AI thesis editor that applies university formatting rules"
 ---
 
 > AI writing and automated academic typesetting desktop app for MBA theses

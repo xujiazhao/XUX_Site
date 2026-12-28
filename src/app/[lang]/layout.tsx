@@ -33,6 +33,7 @@ export async function generateMetadata({
         "UX Designer",
         "UI Designer",
         "AI Product Design",
+        "AI Product Manager",
         "Product Strategy",
         "Front-end Development",
         "Jiazhao Xu",
@@ -46,6 +47,7 @@ export async function generateMetadata({
         "UX 设计师",
         "UI 设计师",
         "AI 产品设计",
+        "AI 产品经理",
         "产品策略",
         "前端开发",
         "许嘉昭",
@@ -94,12 +96,7 @@ export async function generateMetadata({
         "max-video-preview": -1,
       },
     },
-    alternates: {
-      ...getPageAlternates(lang),
-      types: {
-        "application/rss+xml": `${SITE_URL}/feed.xml`,
-      },
-    },
+    alternates: getPageAlternates(lang),
   };
 }
 
@@ -122,10 +119,12 @@ export default async function RootLayout({
       <SiteHeader lang={lang} />
       <NavigationTransitionController />
       <LanguageTransition lang={lang}>
-        <div className="min-h-screen pt-14">
-          {children}
+        <div className="flex min-h-[100dvh] flex-col">
+          <div className="flex-1 pt-14">
+            {children}
+          </div>
+          <Footer lang={lang} />
         </div>
-        <Footer lang={lang} />
       </LanguageTransition>
     </DocumentShell>
   );

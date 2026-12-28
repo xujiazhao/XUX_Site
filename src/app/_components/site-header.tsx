@@ -1,12 +1,13 @@
 "use client";
 
+import { GLASS_ICON_BUTTON } from "./control-styles";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { RiCloseLine } from "react-icons/ri";
 import {
-  cancelLanguageTransition,
-  fadeOutLanguageContent,
+  cancelPageFade,
+  fadeOutPageContent,
 } from "./language-transition";
 import {
   canReturnToHomeHistory,
@@ -38,11 +39,25 @@ export function SiteHeader({ lang }: Props) {
   const [headerModeVisible, setHeaderModeVisible] = useState(true);
   const displayAtlas = headerMode === "atlas";
 
-  // Build the target path for language toggle
+  // Build the fallback target path for SSR / prefetch
   const targetPath = pathname.replace(
     /^\/(?:en|zh)(?=\/|$)/,
     `/${targetLang}`,
   ) || `/${targetLang}`;
+
+  const getLiveLanguageTargetUrl = () => {
+    const livePathname =
+      typeof window !== "undefined" ? window.location.pathname : pathname;
+    const nextPathname =
+      livePathname.replace(/^\/(?:en|zh)(?=\/|$)/, `/${targetLang}`) ||
+      `/${targetLang}`;
+
+    if (typeof window === "undefined") return nextPathname;
+
+    const params = new URLSearchParams(window.location.search);
+    const query = params.toString();
+    return query ? `${nextPathname}?${query}` : nextPathname;
+  };
 
   const languageSwitchingRef = useRef(false);
   const pendingLanguageRef = useRef<string | null>(null);
@@ -56,20 +71,19 @@ export function SiteHeader({ lang }: Props) {
 
   useEffect(() => {
     const nextMode: HeaderMode = isAtlas ? "atlas" : "default";
-    if (nextMode === headerMode) return;
+    if (nextMode === headerMode) {
+      // Back can cancel the outgoing mode's timer before the swap.
+      setHeaderModeVisible(true);
+      return;
+    }
 
     setHeaderModeVisible(false);
-    const swapTimer = window.setTimeout(() => {
-      setHeaderMode(nextMode);
-      requestAnimationFrame(() => setHeaderModeVisible(true));
-    }, 140);
+    const swapTimer = window.setTimeout(() => setHeaderMode(nextMode), 140);
 
     return () => window.clearTimeout(swapTimer);
   }, [headerMode, isAtlas]);
 
-  useEffect(() => {
-    if (pendingLanguageRef.current !== lang) return;
-
+  const resetLanguageSwitch = useCallback(() => {
     if (fallbackTimerRef.current !== undefined) {
       window.clearTimeout(fallbackTimerRef.current);
       fallbackTimerRef.current = undefined;
@@ -77,13 +91,26 @@ export function SiteHeader({ lang }: Props) {
     pendingLanguageRef.current = null;
     languageSwitchingRef.current = false;
     setPendingLanguage(null);
-  }, [lang]);
-
-  useEffect(() => () => {
-    if (fallbackTimerRef.current !== undefined) {
-      window.clearTimeout(fallbackTimerRef.current);
-    }
   }, []);
+
+  useEffect(() => {
+    if (pendingLanguageRef.current === lang) resetLanguageSwitch();
+  }, [lang, resetLanguageSwitch]);
+
+  useEffect(() => {
+    const cancelOnHistoryChange = () => {
+      if (!pendingLanguageRef.current) return;
+      cancelPageFade();
+      document.documentElement.removeAttribute(ATLAS_LANGUAGE_SWITCH_ATTRIBUTE);
+      resetLanguageSwitch();
+    };
+    window.addEventListener("popstate", cancelOnHistoryChange);
+    return () => {
+      window.removeEventListener("popstate", cancelOnHistoryChange);
+      pendingLanguageRef.current = null;
+      window.clearTimeout(fallbackTimerRef.current);
+    };
+  }, [resetLanguageSwitch]);
 
   useEffect(() => {
     syncHomeReturnHistoryState(pathname);
@@ -112,11 +139,13 @@ export function SiteHeader({ lang }: Props) {
     // Fading the entire Atlas layer forces its WebGL canvas, animated backdrop,
     // and every glass surface into one large offscreen composition. Keep the
     // lightweight header animation, but switch the route directly.
-    if (!reduceMotion && !isAtlas) await fadeOutLanguageContent(targetLang);
+    if (!reduceMotion && !isAtlas) await fadeOutPageContent(targetLang);
+    // The user may have navigated Back while the outgoing page faded.
+    if (pendingLanguageRef.current !== targetLang) return;
     if (isAtlas) {
       document.documentElement.setAttribute(ATLAS_LANGUAGE_SWITCH_ATTRIBUTE, "");
     }
-    router.replace(targetPath, { scroll: false });
+    router.replace(getLiveLanguageTargetUrl(), { scroll: false });
 
     if (fallbackTimerRef.current !== undefined) {
       window.clearTimeout(fallbackTimerRef.current);
@@ -128,12 +157,9 @@ export function SiteHeader({ lang }: Props) {
         document.documentElement.lang === targetLang;
       if (navigationCommitted) return;
 
-      cancelLanguageTransition();
+      cancelPageFade();
       document.documentElement.removeAttribute(ATLAS_LANGUAGE_SWITCH_ATTRIBUTE);
-      pendingLanguageRef.current = null;
-      languageSwitchingRef.current = false;
-      setPendingLanguage(null);
-      fallbackTimerRef.current = undefined;
+      resetLanguageSwitch();
     }, 8000);
   };
 
@@ -197,13 +223,14 @@ export function SiteHeader({ lang }: Props) {
             }
 
             event.preventDefault();
-            if (pathname === homePath || pathname === `${homePath}/`) {
+            const livePathname = window.location.pathname;
+            if (livePathname === homePath || livePathname === `${homePath}/`) {
               window.scrollTo({ top: 0, behavior: "smooth" });
               return;
             }
 
             const returnThroughHistory = canReturnToHomeHistory(
-              pathname,
+              livePathname,
               homePath,
             );
             navigateWithPageLoader({
@@ -236,7 +263,12 @@ export function SiteHeader({ lang }: Props) {
               headerModeVisible ? "translate-y-0 opacity-100" : "-translate-y-0.5 opacity-0"
             }`}
           >
-            {displayAtlas ? "My Atlas" : "许嘉昭 Jiazhao Xu"}
+            {displayAtlas ? "My Atlas" : (
+              <>
+                <span className="hidden min-[380px]:inline">许嘉昭 Jiazhao Xu</span>
+                <span className="min-[380px]:hidden">{isEn ? "Jiazhao Xu" : "许嘉昭"}</span>
+              </>
+            )}
           </span>
         </Link>
         <div
@@ -250,7 +282,7 @@ export function SiteHeader({ lang }: Props) {
               <Link
                 href={homePath}
                 scroll={false}
-                className="personal-globe-close liquid-glass-control"
+                className={GLASS_ICON_BUTTON}
                 aria-label={isEn ? "Close My Atlas" : "关闭 My Atlas"}
                 title={isEn ? "Close" : "关闭"}
               >

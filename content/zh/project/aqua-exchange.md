@@ -2,14 +2,22 @@
 title: "AQUA Exchange"
 date: "2026-02-21"
 intro: "Web3 全衍生品交易所"
-sorting: 5
+sorting: 11
+personaSorting:
+  consumer: 1
 coverImage: "/assets/cover-image/Aqua.webp"
 favicon: "/assets/favicon/aqua-icon.webp"
+featuredIn: ["fintech"]
+displayIn: ["ai", "consumer"]
+personaIntros:
+  fintech: "联合创办链上衍生品交易所，负责移动端产品、交互与前端开发"
+  ai: "把 AI 跟单和交易员跟单整合到同一款移动交易应用里"
+  consumer: "把复杂链上交易化繁为简的一键式移动端社交交易体验"
 ---
 
 > Web3 全衍生品交易所
 >
-> 作为联合创始人，我端到端负责基于 Hyperliquid 构建的移动优先链上衍生品应用 AQUA Exchange，涵盖产品定义、UX 设计、前端开发与品牌营销。产品整合了加密资产与美股/大宗商品永续合约、名人与 AI 跟单、Hyperliquid Vaults、社交登录钱包与法币出入金，现已上线 iOS 与 Android。
+> 作为联合创始人，我负责 AQUA 的产品定义、交互设计和前端开发。我把交易员跟单和 AI 跟单整合到同一款移动应用里，用户选好交易员或 AI 策略后，轻点一下就能跟单。AQUA 已在 iOS 和 Android 上线。
 
 AQUA Exchange 是一款基于 [**Hyperliquid**](https://hyperliquid.xyz/) 构建的移动优先社交衍生品交易应用，将复杂的链上交易简化为一键式操作。作为联合创始人，我负责产品创意、UX 设计、前端开发和品牌营销。
 

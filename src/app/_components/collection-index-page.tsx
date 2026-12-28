@@ -1,10 +1,12 @@
+import { Breadcrumbs } from "@/app/_components/breadcrumbs";
+import { breadcrumbSchema, getBreadcrumbs } from "@/lib/breadcrumbs";
 import Container from "@/app/_components/container";
 import { ProjectCard } from "@/app/_components/content-cards";
 import { CoverImage } from "@/app/_components/cover-image";
-import DateFormatter from "@/app/_components/date-formatter";
+import { WritingList } from "./writing-list";
 import { ExperienceGrid } from "@/app/_components/experience-grid";
 import { getAllItemSummaries, type ContentCollection } from "@/lib/api";
-import { COLLECTION_META } from "@/lib/collections";
+import { ARCHIVE_PROJECTS, COLLECTION_META } from "@/lib/collections";
 import { CMS_NAME, SITE_URL } from "@/lib/constants";
 import { getLanguage } from "@/lib/i18n";
 import { getPageAlternates, getPageSocialMetadata } from "@/lib/seo";
@@ -44,12 +46,24 @@ export function CollectionIndexPage({
   const title = isEn ? meta.pluralEn : meta.pluralZh;
   const description = isEn ? meta.descriptionEn : meta.descriptionZh;
 
-  let items = getAllItemSummaries(collection, lang);
+  const entriesFor = (source: ContentCollection) =>
+    getAllItemSummaries(source, lang).map((post) => ({
+      ...post,
+      source,
+      href: `/${lang}/${source}/${post.slug}`,
+    }));
+
+  let items = entriesFor(collection);
+  if (collection === "visual") {
+    const projects = entriesFor("project").filter((post) => ARCHIVE_PROJECTS.has(post.slug));
+    items = [...projects, ...items];
+  }
   if (collection === "project" || collection === "experience") {
     items = [...items].sort((a, b) => (b.sorting || 0) - (a.sorting || 0));
   }
 
   const pageUrl = `${SITE_URL}/${lang}/${collection}`;
+  const breadcrumbs = getBreadcrumbs(lang, collection);
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -68,28 +82,11 @@ export function CollectionIndexPage({
           "@type": "ListItem",
           position: index + 1,
           name: item.title,
-          url: `${SITE_URL}/${lang}/${collection}/${item.slug}`,
+          url: `${SITE_URL}${item.href}`,
         })),
       },
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: isEn ? CMS_NAME : "许嘉昭",
-          item: `${SITE_URL}/${lang}`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: title,
-          item: pageUrl,
-        },
-      ],
-    },
+    breadcrumbSchema(breadcrumbs),
   ];
 
   return (
@@ -101,13 +98,9 @@ export function CollectionIndexPage({
         }}
       />
       <Container>
-        <section className="mt-12 mb-24">
-          <nav aria-label={isEn ? "Breadcrumb" : "面包屑导航"} className="mb-4 text-sm text-neutral-500 dark:text-neutral-400">
-            <Link href={`/${lang}`} className="hover:underline">
-              ← {isEn ? "Home" : "首页"}
-            </Link>
-          </nav>
-          <h1 className="mb-3 text-4xl font-bold tracking-tighter leading-tight md:text-6xl">
+        <section className="mt-4 mb-24 md:mt-6">
+          <Breadcrumbs lang={lang} items={breadcrumbs} />
+          <h1 className="mt-4 mb-3 text-4xl font-bold tracking-tighter leading-tight md:text-6xl">
             {title}
           </h1>
           <p className="mb-10 max-w-2xl text-base leading-relaxed text-neutral-600 dark:text-neutral-400 md:text-lg">
@@ -143,50 +136,25 @@ export function CollectionIndexPage({
           )}
 
           {collection === "writing" && (
-            <div
-              className="grid"
-              style={{ gridTemplateColumns: "1fr auto auto", columnGap: "0.5rem" }}
-            >
-              {items.map((post) => (
-                <Link
-                  key={post.slug}
-                  href={`/${lang}/writing/${post.slug}`}
-                  className="group col-span-3 grid grid-cols-subgrid items-baseline border-b border-neutral-100 py-2.5 transition-colors hover:bg-neutral-100 dark:border-neutral-800 dark:hover:bg-neutral-900"
-                >
-                  <div className="mr-3 min-w-0">
-                    <h2 className="text-base font-semibold group-hover:underline">
-                      {post.title}
-                    </h2>
-                  </div>
-                  <div className="flex items-baseline justify-end">
-                    {post.type && (
-                      <span className="inline-block rounded-lg bg-neutral-200 px-2 py-0.5 text-sm font-medium text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">
-                        {post.type}
-                      </span>
-                    )}
-                  </div>
-                  <span className="whitespace-nowrap text-right text-base text-neutral-600 dark:text-neutral-400">
-                    <DateFormatter dateString={post.date} lang={lang} />
-                  </span>
-                </Link>
-              ))}
-            </div>
+            <WritingList lang={lang} posts={items} headingAs="h2" />
           )}
 
-          {collection === "creation" && (
-            <div className="homepage-media-breakout homepage-creation-grid grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+          {collection === "visual" && (
+            <div className="homepage-media-breakout homepage-creation-grid grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
               {items.map((post, index) => (
                 <Link
-                  key={post.slug}
-                  href={`/${lang}/creation/${post.slug}`}
-                  className="group block"
+                  key={post.href}
+                  href={post.source === "project" ? `${post.href}?from=visual` : post.href}
+                  className={post.source === "project" ? "group col-span-2 block sm:col-span-1 lg:col-span-2" : "group block"}
                 >
                   {(post.coverImage || post.firstImage) && (
                     <CoverImage
                       src={post.coverImage || post.firstImage || ""}
                       alt={post.title}
-                      priority={index < 4}
-                      sizes="(min-width: 1280px) 310px, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                      priority={index < 2}
+                      sizes={post.source === "project"
+                        ? "(min-width: 1280px) 620px, (min-width: 640px) 50vw, 100vw"
+                        : "(min-width: 1280px) 302px, (min-width: 1024px) 25vw, 50vw"}
                     />
                   )}
                   <div className="homepage-media-caption">

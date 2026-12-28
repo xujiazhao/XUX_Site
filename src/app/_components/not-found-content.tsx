@@ -1,3 +1,4 @@
+import { GLASS_ACTION_BUTTON } from "./control-styles";
 import type { Language } from "@/lib/i18n";
 import Link from "next/link";
 
@@ -33,7 +34,7 @@ export function NotFoundContent({
           </p>
           <Link
             href={`/${lang}`}
-            className="liquid-glass-control liquid-glass-control--strong mt-8 inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm font-medium text-neutral-900 transition-[background-color,box-shadow,transform] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:text-neutral-100 dark:focus-visible:ring-offset-neutral-950"
+            className={`${GLASS_ACTION_BUTTON} mt-8`}
           >
             {isEn ? "Go to homepage" : "前往首页"}
           </Link>

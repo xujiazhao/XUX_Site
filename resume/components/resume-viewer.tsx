@@ -1,6 +1,9 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
+import { RiDownloadLine, RiLoader4Line } from "react-icons/ri";
+import { GLASS_ICON_BUTTON } from "@/app/_components/control-styles";
+import { GlassDropdown } from "@/app/_components/glass-dropdown";
 
 interface ResumeVariant {
   variant: string;
@@ -14,12 +17,18 @@ interface ResumeViewerProps {
   lang: string;
 }
 
+function saveVariant(variant: string) {
+  try {
+    localStorage.setItem("resume-variant", variant);
+  } catch {
+    // The URL still identifies the variant when storage is blocked.
+  }
+}
+
 export function ResumeViewer({ variants, lang }: ResumeViewerProps) {
   const [activeVariant, setActiveVariant] = useState(0);
   const [downloading, setDownloading] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
   const resumeRef = useRef<HTMLDivElement>(null);
-  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const current = variants[activeVariant] || variants[0];
 
@@ -27,9 +36,23 @@ export function ResumeViewer({ variants, lang }: ResumeViewerProps) {
   const paperClass = isEn ? "resume-paper-letter" : "resume-paper-a4";
 
   useEffect(() => {
-    const saved = localStorage.getItem("resume-variant");
-    const savedIndex = variants.findIndex((variant) => variant.variant === saved);
-    if (savedIndex >= 0) setActiveVariant(savedIndex);
+    const params = new URLSearchParams(window.location.search);
+    const urlVariant = params.get("variant");
+    if (urlVariant) {
+      const urlIndex = variants.findIndex((variant) => variant.variant === urlVariant);
+      if (urlIndex >= 0) {
+        setActiveVariant(urlIndex);
+        saveVariant(urlVariant);
+        return;
+      }
+    }
+    try {
+      const saved = localStorage.getItem("resume-variant");
+      const savedIndex = variants.findIndex((variant) => variant.variant === saved);
+      if (savedIndex >= 0) setActiveVariant(savedIndex);
+    } catch {
+      // Keep the default variant.
+    }
   }, [variants]);
 
   // Calculate scale for mobile to fit paper in viewport
@@ -66,19 +89,6 @@ export function ResumeViewer({ variants, lang }: ResumeViewerProps) {
       resizeObserver?.disconnect();
     };
   }, [updateScale, activeVariant]);
-
-  // Close dropdown on outside click
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setDropdownOpen(false);
-      }
-    };
-    if (dropdownOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [dropdownOpen]);
 
   const handleDownloadPDF = async () => {
     if (downloading) return;
@@ -125,82 +135,37 @@ export function ResumeViewer({ variants, lang }: ResumeViewerProps) {
       {/* Toolbar */}
       <div className="resume-toolbar">
         <div className="resume-toolbar-inner">
-          {/* Variant Dropdown */}
-          <div ref={dropdownRef} className="relative">
-            <button
-              onClick={() => setDropdownOpen((o) => !o)}
-              className="liquid-glass-control flex h-9 cursor-pointer select-none items-center gap-1.5 whitespace-nowrap rounded-xl px-3 text-sm font-medium text-neutral-900 dark:text-neutral-100"
-              aria-haspopup="listbox"
-              aria-expanded={dropdownOpen}
-            >
-              {current.label}
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="text-neutral-400 dark:text-neutral-500"
-                style={{ transition: "transform 200ms ease", transform: dropdownOpen ? "rotate(180deg)" : "rotate(0deg)" }}
-              >
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </button>
-            {dropdownOpen && (
-              <ul
-                role="listbox"
-                className="liquid-glass-control absolute left-0 top-[calc(100%+4px)] z-50 min-w-[140px] overflow-hidden rounded-xl py-1"
-              >
-                {variants.map((v, i) => (
-                  <li
-                    key={v.variant}
-                    role="option"
-                    aria-selected={i === activeVariant}
-                    onClick={() => {
-                      setActiveVariant(i);
-                      setDropdownOpen(false);
-                      localStorage.setItem('resume-variant', v.variant);
-                    }}
-                    className={`flex items-center gap-2 mx-1 px-2 py-1.5 rounded-lg text-sm cursor-pointer select-none whitespace-nowrap ${
-                      i === activeVariant
-                        ? "bg-neutral-200 font-medium text-neutral-900 dark:bg-neutral-700 dark:text-neutral-100"
-                        : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-700 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-200"
-                    }`}
-                    style={{ transition: "background 120ms ease, color 120ms ease" }}
-                  >
-                    {i === activeVariant && (
-                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
-                    )}
-                    {i !== activeVariant && <span className="inline-block w-[14px]" />}
-                    {v.label}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+          <GlassDropdown
+            label={isEn ? "Resume version" : "简历版本"}
+            options={variants.map(({ label }, index) => ({ label, value: index }))}
+            value={activeVariant}
+            onChange={(index) => {
+              const { variant } = variants[index];
+              setActiveVariant(index);
+              const url = new URL(window.location.href);
+              url.searchParams.set("variant", variant);
+              window.history.replaceState(window.history.state, "", url);
+              saveVariant(variant);
+            }}
+          />
 
           <div className="resume-toolbar-actions">
             <span className="resume-download-hint">
               {isEn ? "PDF generation may take ~10s" : "PDF生成约需10秒"}
             </span>
-            {/* Download Button */}
-            <button onClick={handleDownloadPDF} className="liquid-glass-control resume-download-btn" disabled={downloading}>
+            <button
+              type="button"
+              className={GLASS_ICON_BUTTON}
+              onClick={handleDownloadPDF}
+              disabled={downloading}
+              aria-busy={downloading}
+              aria-label={isEn ? "Download PDF" : "下载 PDF"}
+              title={isEn ? "Download PDF" : "下载 PDF"}
+            >
               {downloading ? (
-                <svg className="resume-spinner" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-                </svg>
+                <RiLoader4Line aria-hidden="true" className="motion-safe:animate-spin" />
               ) : (
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
+                <RiDownloadLine aria-hidden="true" />
               )}
             </button>
           </div>

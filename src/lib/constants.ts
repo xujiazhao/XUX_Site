@@ -1,9 +1,9 @@
 export const CMS_NAME = "Jiazhao Xu";
 export const SITE_URL = "https://www.xux.ai";
-export const SITE_NAME_EN = "Jiazhao Xu | AI Product Designer & Builder";
-export const SITE_NAME_ZH = "许嘉昭｜AI 产品设计与开发";
-export const SITE_DESCRIPTION_EN = "Jiazhao Xu connects user needs with business goals to shape AI product strategy and UX, from design to working prototypes. Previously at Microsoft and Ant International.";
-export const SITE_DESCRIPTION_ZH = "许嘉昭，AI 产品设计师与开发者，结合用户需求与商业目标判断产品方向、收敛体验，通过设计、原型与开发推动落地。曾就职于微软与蚂蚁国际，欢迎兼职及创业合作。";
+export const SITE_NAME_EN = "Jiazhao Xu | AI Product Manager & Full-Stack Designer";
+export const SITE_NAME_ZH = "许嘉昭｜AI 产品经理与全栈设计师";
+export const SITE_DESCRIPTION_EN = "Jiazhao Xu is the product manager for Medeo at ONE2X. Explore his AI products, design work at Microsoft and Ant International, and essays on technology and life.";
+export const SITE_DESCRIPTION_ZH = "许嘉昭，ONE2X 旗下 Medeo 的产品经理与全栈设计师。这里收录了他的 AI 产品、在微软与蚂蚁国际的设计案例，以及关于技术与生活的随笔。";
 export const HOME_OG_IMAGE_URL = `${SITE_URL}/og.png`;
 export const COLLABORATION_NOTE_EN = "If you’re exploring an AI product direction or turning complex capabilities into a clear, usable experience, let’s talk—about your product challenges, part-time opportunities, or startup collaborations.";
 export const COLLABORATION_NOTE_ZH = "如果你正在探索 AI 产品方向，或希望把复杂的功能变成清晰、好用的体验，欢迎联系我，聊聊产品挑战、兼职或创业合作。";

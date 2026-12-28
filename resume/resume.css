@@ -89,38 +89,6 @@ body:has(.resume-page) > footer {
   white-space: nowrap;
 }
 
-/* Download button */
-.resume-download-btn {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 12px;
-  font-size: 0;
-  color: #171717;
-  cursor: pointer;
-  padding: 0;
-}
-
-.resume-download-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.dark .resume-download-btn {
-  color: #f5f5f5;
-}
-
-@keyframes resume-spin {
-  to { transform: rotate(360deg); }
-}
-
-.resume-spinner {
-  animation: resume-spin 0.8s linear infinite;
-}
-
 /* Paper wrapper — scrollable area */
 .resume-paper-wrapper {
   display: flex;
@@ -220,8 +188,7 @@ body:has(.resume-page) > footer {
 
 /* Print styles */
 @media print {
-  .resume-toolbar,
-  .resume-download-btn {
+  .resume-toolbar {
     display: none !important;
   }
   .resume-page {

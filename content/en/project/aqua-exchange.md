@@ -2,14 +2,22 @@
 title: "AQUA Exchange"
 date: "2026-02-21"
 intro: "Web3 Full-Spectrum Derivatives Exchange"
-sorting: 5
+sorting: 11
+personaSorting:
+  consumer: 1
 coverImage: "/assets/cover-image/Aqua.webp"
 favicon: "/assets/favicon/aqua-icon.webp"
+featuredIn: ["fintech"]
+displayIn: ["ai", "consumer"]
+personaIntros:
+  fintech: "Co-founded a mobile derivatives exchange and led product and UX"
+  ai: "Designed mobile copy trading for both AI strategies and human traders"
+  consumer: "One-tap mobile social trading turning complex DeFi into consumer UX"
 ---
 
 > Web3 Full-Spectrum Derivatives Exchange
 >
-> As co-founder, I lead product definition, UX design, front-end development, and brand marketing for AQUA Exchange—a mobile-first derivatives trading app built on Hyperliquid. The product brings perpetual trading across crypto, tokenized stocks, and metals together with celebrity and AI copy trading, Hyperliquid Vaults, social-login wallets, and fiat on-ramps, live on iOS and Android.
+> As co-founder, I led product definition, UX design and front-end development for AQUA. I brought two ways to copy trades into one mobile app. Users can choose a trader or an AI strategy and start copying trades with one tap. AQUA is available on iOS and Android.
 
 AQUA Exchange is a mobile-first social derivatives app built on [**Hyperliquid**](https://hyperliquid.xyz/) that turns complex on-chain trading into simple, one-tap decisions. As the co-founder, I am responsible for product ideation, UX design, front-end development, and brand marketing.
 

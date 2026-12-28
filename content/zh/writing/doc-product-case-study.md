@@ -1,7 +1,10 @@
 ---
 title: "文档产品 · 案例分析"
+excerpt: "对比 Stripe、Adyen、Square 和 Xendit 的开发者文档，分析导航、搜索、API 说明与交互调试如何帮助开发者完成接入。"
 date: "2021-10-14"
 type: "案例分析"
+featuredIn: []
+displayIn: ["ai", "fintech"]
 ---
 
 <aside>

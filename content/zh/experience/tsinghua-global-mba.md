@@ -8,6 +8,8 @@ location: "北京"
 coverImage: "/assets/cover-image/SEM.webp"
 favicon: "/assets/favicon/THU.webp"
 sorting: 4
+featuredIn: ["fintech"]
+displayIn: ["ai"]
 ---
 
 > 在商业战略与前沿科技的交汇处拓展视野
@@ -36,6 +38,6 @@ sorting: 4
 
 2025 年 12 月，我与团队凭借《捷豹路虎在中国：精英品牌的坚守与探索》案例提案，获得 **2025 清华大学工商管理案例大赛一等奖**。
 
-在商业战略拆解之外，我还用全流程 AIGC 工具链为路虎创作了配套创意广告短片，让品牌提案从文字与 PPT 走向可直接感受的视听成片。完整广告片与制作流程可查看我的创作：[路虎创意广告片](/zh/creation/land-rover-advertisement)。
+在商业战略拆解之外，我还用全流程 AIGC 工具链为路虎创作了配套创意广告短片，让品牌提案从文字与 PPT 走向可直接感受的视听成片。完整广告片与制作流程可查看我的创作：[路虎创意广告片](/zh/project/land-rover-advertisement)。
 
 ![2025 清华大学工商管理案例大赛一等奖团队领奖合影](/assets/images/tsinghua-global-mba/tsinghua-case-competition-stage.webp)

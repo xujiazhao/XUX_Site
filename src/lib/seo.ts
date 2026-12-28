@@ -6,14 +6,18 @@ export function getPageAlternates(
   lang: string,
   path = "",
   availableLanguages: readonly Language[] = LANGUAGES,
-): { canonical: string; languages: Record<string, string> } {
+) {
   const languages: Record<string, string> = Object.fromEntries(
     availableLanguages.map((language) => [language, `${SITE_URL}/${language}${path}`]),
   );
   if (availableLanguages.includes("en")) {
     languages["x-default"] = `${SITE_URL}/en${path}`;
   }
-  return { canonical: `${SITE_URL}/${lang}${path}`, languages };
+  return {
+    canonical: `${SITE_URL}/${lang}${path}`,
+    languages,
+    types: { "application/rss+xml": `${SITE_URL}/feed.xml` },
+  };
 }
 
 export function getPageSocialMetadata({

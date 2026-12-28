@@ -1,76 +1,54 @@
 "use client";
 
-import Link from "next/link";
 import type { PostSummary } from "@/lib/api";
-import DateFormatter from "@/app/_components/date-formatter";
+import { WritingList } from "./writing-list";
 import { ExpandableToggleButton } from "./expandable-toggle-button";
 import { useExpandableGrid } from "./use-expandable-grid";
 
 type Props = {
   writings: PostSummary[];
+  extraWritings?: PostSummary[];
+  sectionKeySuffix?: string;
+  variant?: "writing" | "notes";
   lang: string;
   isEn: boolean;
 };
 
-export function WritingSection({ writings, lang, isEn }: Props) {
+export function WritingSection({
+  writings,
+  extraWritings,
+  sectionKeySuffix,
+  variant = "writing",
+  lang,
+  isEn,
+}: Props) {
+  const isNotes = variant === "notes";
+  const limit = isNotes ? 5 : 6;
   const {
-    containerRef: gridRef,
+    containerRef,
     contentVisible,
     expanded,
     isAnimating,
     toggle,
   } = useExpandableGrid<HTMLDivElement>({
-    homePathname: `/${lang}`,
-    sectionKey: "writing",
+    homePathname: isNotes ? `/${lang}/life` : `/${lang}`,
+    sectionKey: sectionKeySuffix ? `${variant}-${sectionKeySuffix}` : variant,
   });
 
-  const visible = writings.slice(0, 6);
-  const extra = writings.slice(6);
-
-  const renderItem = (post: PostSummary, isExtra = false) => (
-    <Link
-      key={post.slug}
-      href={`/${lang}/writing/${post.slug}`}
-      data-collapse-base={isExtra ? undefined : ""}
-      style={isExtra && !expanded ? { display: "none" } : undefined}
-      inert={isExtra && !contentVisible}
-      className={`group col-span-3 grid grid-cols-subgrid items-baseline border-b border-neutral-100 py-2 transition-[color,background-color,opacity,transform] duration-300 hover:bg-neutral-100 motion-reduce:transition-none dark:border-neutral-800 dark:hover:bg-neutral-900 ${
-        isExtra
-          ? contentVisible
-            ? "translate-y-0 opacity-100"
-            : "pointer-events-none -translate-y-2 opacity-0"
-          : ""
-      }`}
-    >
-      <div className="min-w-0 mr-3">
-        <h3 className="text-base font-semibold group-hover:underline">
-          {post.title}
-        </h3>
-      </div>
-      <div className="flex items-baseline justify-end">
-        {post.type && (
-          <span className="inline-block rounded-lg bg-neutral-200 px-2 py-0.5 text-sm font-medium text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">{post.type}</span>
-        )}
-      </div>
-      <span className="whitespace-nowrap text-right text-base text-neutral-600 dark:text-neutral-400">
-        <DateFormatter dateString={post.date} lang={lang} />
-      </span>
-    </Link>
-  );
+  const visible = extraWritings ? writings : writings.slice(0, limit);
+  const extra = extraWritings ?? writings.slice(limit);
+  const title = isNotes ? (isEn ? "Notes" : "随记") : (isEn ? "Writing" : "写作");
 
   return (
-    <section className="mb-20">
-      <h2 className="mb-6 text-4xl md:text-5xl font-bold tracking-tighter leading-tight">
-        {isEn ? "Writing" : "写作"}
+    <section id={variant} className="mb-12 scroll-mt-20 md:mb-20">
+      <h2 className={`mb-6 font-bold tracking-tighter leading-tight ${isNotes ? "text-3xl md:text-4xl" : "text-4xl md:text-5xl"}`}>
+        {title}
       </h2>
-      <div
-        ref={gridRef}
-        className="grid"
-        style={{ gridTemplateColumns: '1fr auto auto', columnGap: '0.5rem' }}
-      >
-        {visible.map((post) => renderItem(post))}
-        {extra.map((post) => renderItem(post, true))}
-      </div>
+      <WritingList
+        lang={lang}
+        posts={visible}
+        expansion={{ containerRef, extra, expanded, contentVisible }}
+      />
       {extra.length > 0 && (
         <>
           <div className="flex justify-center mt-6">

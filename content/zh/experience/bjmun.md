@@ -1,13 +1,15 @@
 ---
 title: "北京模联BJMUN"
 dateRange: "2013 - 2024"
-intro: "10年公益教育之梦"
+intro: "北京模联，十一年公益教育之梦"
 type: "创业"
 area: ["*创始人", "公众教育", "青少年活动"]
 location: "北京"
 coverImage: "/assets/cover-image/bjmun.webp"
 favicon: "/assets/favicon/bjmun.svg"
 sorting: 1
+featuredIn: []
+displayIn: []
 ---
 
 > 11年公益教育之梦
@@ -15,7 +17,7 @@ sorting: 1
 
 北京模联 BJMUN 是一个非营利组织，专门为北京的高中生和大学生举办模拟联合国会议等教育活动。自2010年成立以来，BJMUN 已经举办了超过200场活动、演讲和讨论，惠及了超过一万名参与者（人次）。它是中国规模最大、历史最悠久的模拟联合国组织之一。
 
-2013年，我在高二时以一名普通代表的身份加入了BJMUN。从那时起，我逐渐从一名参与者转变为领导者和策划者。经过8年的历练，我现在作为BJMUN学生团队的兼职顾问，帮助他们解决法律、财务和公共关系方面的所有问题。
+2013年，我在高二时以一名普通代表的身份加入了BJMUN。从那时起，我逐渐从一名参与者转变为领导者和策划者。经过8年的历练，我开始担任 BJMUN 学生团队的兼职顾问，帮助他们解决法律、财务和公共关系方面的所有问题。
 
 ![](/assets/images/bjmun/bjmun-Untitled_1.webp)
 

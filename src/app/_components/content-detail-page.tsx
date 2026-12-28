@@ -1,19 +1,36 @@
+import { Suspense } from "react";
+import { ARCHIVE_PROJECTS } from "@/lib/collections";
+import { ArchiveBreadcrumbs } from "./archive-breadcrumbs";
+import { Breadcrumbs } from "@/app/_components/breadcrumbs";
+import { breadcrumbSchema, getBreadcrumbs } from "@/lib/breadcrumbs";
 import Link from "next/link";
 import { CMS_NAME, HOME_OG_IMAGE_URL, SITE_URL } from "@/lib/constants";
+import DateFormatter from "@/app/_components/date-formatter";
 import Container from "@/app/_components/container";
 import { PostBody } from "@/app/_components/post-body";
 import { PostHeader } from "@/app/_components/post-header";
+import { WritingTag } from "./writing-tag";
 import type { ContentCollection } from "@/lib/api";
 import { getItemBySlug } from "@/lib/api";
-import { COLLECTION_META } from "@/lib/collections";
 import markdownToHtml from "@/lib/markdownToHtml";
 import { notFound } from "next/navigation";
+import { isMonthOnly } from "@/lib/writing-date";
 
 type Props = {
   collection: ContentCollection;
   lang: string;
   slug: string;
 };
+
+// Keep short Chinese words together when a headline wraps across lines.
+function wrapChineseTitle(title: string) {
+  const words = new Intl.Segmenter("zh", { granularity: "word" }).segment(title);
+  return Array.from(words, ({ segment, index }) =>
+    /^\p{Script=Han}{2,5}$/u.test(segment) ? (
+      <span key={index} className="whitespace-nowrap">{segment}</span>
+    ) : segment,
+  );
+}
 
 export async function ContentDetailPage({ collection, lang, slug }: Props) {
   const post = getItemBySlug(collection, slug, lang);
@@ -23,7 +40,7 @@ export async function ContentDetailPage({ collection, lang, slug }: Props) {
   const isEn = lang === "en";
   const isExperience = collection === "experience";
   const isWriting = collection === "writing";
-  const isCreation = collection === "creation";
+  const isVisual = collection === "visual";
 
   const pageUrl = `${SITE_URL}/${lang}/${collection}/${post.slug}`;
   const imageUrl = new URL(post.ogImage.url || HOME_OG_IMAGE_URL, SITE_URL).href;
@@ -45,8 +62,8 @@ export async function ContentDetailPage({ collection, lang, slug }: Props) {
         headline: post.title,
         description,
         inLanguage: isEn ? "en" : "zh-CN",
-        datePublished: post.date,
-        dateModified: post.date,
+        datePublished: isMonthOnly(post.date) ? undefined : post.date,
+        articleSection: post.type || undefined,
         image: imageUrl,
         mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
         author: authorNode,
@@ -60,39 +77,25 @@ export async function ContentDetailPage({ collection, lang, slug }: Props) {
         name: post.title,
         description,
         inLanguage: isEn ? "en" : "zh-CN",
-        datePublished: post.date,
+        // Experience dates describe a tenure, not the publication of a page.
+        datePublished: isExperience ? undefined : post.date,
         image: imageUrl,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         author: authorNode,
         ...(post.skill && post.skill.length > 0 ? { keywords: post.skill.join(", ") } : {}),
       };
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: isEn ? CMS_NAME : "许嘉昭",
-        item: `${SITE_URL}/${lang}`,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: isEn ? COLLECTION_META[collection].pluralEn : COLLECTION_META[collection].pluralZh,
-        item: `${SITE_URL}/${lang}/${collection}`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: post.title,
-        item: pageUrl,
-      },
-    ],
-  };
-
-  const structuredData = [primaryEntity, breadcrumbSchema];
+  const detail = { label: post.title, href: `/${lang}/${collection}/${post.slug}` };
+  const breadcrumbs = getBreadcrumbs(lang, collection, detail);
+  const archiveTrail = collection === "project" && ARCHIVE_PROJECTS.has(slug)
+    ? getBreadcrumbs(lang, "visual", detail)
+    : null;
+  const primaryTrail = <Breadcrumbs lang={lang} items={breadcrumbs} />;
+  const structuredData = [
+    primaryEntity,
+    breadcrumbSchema(breadcrumbs),
+    ...(archiveTrail ? [breadcrumbSchema(archiveTrail)] : []),
+  ];
 
   return (
     <main data-page-language={lang}>
@@ -103,28 +106,34 @@ export async function ContentDetailPage({ collection, lang, slug }: Props) {
         }}
       />
       <Container>
-        <article className="mx-auto mb-12 max-w-[1024px]">
+        <article className={`mx-auto mt-4 mb-12 md:mt-6 ${isWriting ? "writing-article max-w-[46rem]" : "max-w-[1024px]"}`}>
+          {archiveTrail ? (
+            <Suspense fallback={primaryTrail}>
+              <ArchiveBreadcrumbs
+                project={primaryTrail}
+                archive={<Breadcrumbs lang={lang} items={archiveTrail} />}
+              />
+            </Suspense>
+          ) : primaryTrail}
           <PostHeader
-            title={post.title}
-            date={post.date}
+            title={isWriting && lang === "zh" ? wrapChineseTitle(post.title) : post.title}
             favicon={post.favicon}
-            skill={isCreation ? post.skill : undefined}
-            type={isExperience ? post.type : isWriting ? post.type : undefined}
-            typeBadge={!isExperience}
+            skill={isVisual || post.skill?.length ? post.skill : undefined}
+            type={isExperience ? post.type : undefined}
             area={isExperience ? post.area : undefined}
             dateRange={isExperience ? post.dateRange : undefined}
             location={isExperience ? post.location : undefined}
-            showDate={isWriting}
-            lang={lang}
+            byline={isWriting && (
+              <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] leading-5 text-neutral-600 dark:text-neutral-400 sm:text-sm">
+                <Link href={`/${lang}`} rel="author" className="font-medium underline underline-offset-4">
+                  {isEn ? CMS_NAME : "许嘉昭"}
+                </Link>
+                <span aria-hidden="true">·</span>
+                <DateFormatter dateString={post.date} lang={lang} />
+                {post.type && <WritingTag type={post.type} />}
+              </p>
+            )}
           />
-          {isWriting && (
-            <p className="mb-8 text-sm text-neutral-500 dark:text-neutral-400">
-              {isEn ? "By " : "作者："}
-              <Link href={`/${lang}`} className="underline">
-                {isEn ? CMS_NAME : "许嘉昭"}
-              </Link>
-            </p>
-          )}
           <PostBody content={content} />
           <nav
             aria-label={isEn ? "Back to home" : "返回首页"}

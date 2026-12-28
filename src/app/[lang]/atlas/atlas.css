@@ -97,16 +97,6 @@ body:has(.personal-globe-page) > .ambient-backdrop {
   letter-spacing: -0.035em;
 }
 
-.personal-globe-close {
-  position: relative;
-  display: grid;
-  width: 2.25rem;
-  height: 2.25rem;
-  place-items: center;
-  border-radius: 0.75rem;
-  font-size: 1.1rem;
-}
-
 .personal-globe-experience {
   --story-rail-height: 190px;
   --timeline-height: 232px;

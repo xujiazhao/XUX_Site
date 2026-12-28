@@ -1,8 +1,10 @@
 ---
 title: "Leaving Microsoft"
+excerpt: "Why I decided to leave Microsoft after three and a half years, and how I came to rethink stability, career goals and work-life balance."
 date: "2026-06-04"
 type: "Essay"
-
+featuredIn: ["ai", "life"]
+displayIn: []
 ---
 
 I’ve handed in my resignation at Microsoft. There are still two weeks before my last day, but honestly, I don’t feel like waiting. So here are a few notes.

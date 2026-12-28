@@ -1,33 +1,35 @@
 ---
 title: "Ant International"
 dateRange: "2020.4 - 2022.12"
-intro: "Master a little of the Payment"
+intro: "Designing cross-border payments for Alipay+ and Apple"
 type: "Full-time"
-area: ["UX Design", "Payment", "To-developer", "Design system", "Global Market"]
+area: ["UX Design", "Payments", "Developer Experience", "Design Systems", "Global Markets"]
 location: "Shanghai"
 coverImage: "/assets/cover-image/Ant.webp"
 favicon: "/assets/favicon/anticon.webp"
 sorting: 5
+featuredIn: ["fintech", "consumer"]
+displayIn: ["ai"]
 ---
-> **Master a little of the Payment**
+> **Learning the ropes of payment design**
 > 
 
-In 2020, I joined the Ant Intl Design team as an intern and got a return offer. I officially join the team in 2021 as a full-time designer. Ant was a distinguished company, that helped me build a deep understanding of the FinTech. With that, I developed a complete comprehension of Payment. Special thanks to the team and my leader, I grew significantly as a professional UX designer. Devoting all to my work, I won the “Outstanding Newcomer” of Ant Group Design team in earlier 2022. Accompanied by the growth of the business, I am capable of not only designing good product experience but also driving the business to success.
+I joined Ant International’s design team in 2020 for a 100-day internship and returned as a full-time designer after graduating in 2021. My manager and teammates helped me build a foundation in payments and finance and grow as a UX designer. In early 2022, I received the Ant Group design team’s Outstanding Newcomer award.
 
-Other than other Ant BGs or Alipay in Hangzhou, the Ant Intl BG in Shanghai works on Ant and Alibaba’s international business. My responsibility is mainly working on payment-related products and products that are affiliated with business in between Alipay and Apple.
+Our Shanghai team worked on international products for Ant Group and Alibaba. I focused on cross-border payments and the partnership between Alipay and Apple.
 
-Projects I’ve been work on:
+Projects I worked on:
 
 - [Alipay+](/en/project/alipay)
 - [Apple ✕ Alipay](/en/project/apple-alipay)
-- Ant Intl Doc Platform
-- Taobao & Tmall’s payment in SEA, Taiwan, Hongkong, and Macao
+- Ant International’s developer documentation platform
+- Checkout for Taobao and Tmall in Southeast Asia, Taiwan, Hong Kong and Macao
 - Alipay for Global Business
 
-Besides the work for business, I also put effort into other areas and worked as an excellent team player. I used to promote Figma at Ant Design Team, to save my colleagues from Sketch’s glitches and crashes as well as enhance our productivity. Through after Figma banned DJI’s account, it is hard to widely deploy Figma inner Ant. I can still promote other Chinese tools inside Ant. I was the first person outreaching out to MasterGo at Ant, and we already started its usability testing within Alibaba & Ant.
+I also advocated for Figma to help the team avoid crashes and slowdowns in Sketch. After Figma suspended DJI’s account, a broader rollout at Ant became difficult. I reached out to MasterGo and helped start usability testing at Ant and Alibaba.
 
-- [[Chinese] Now Figma is banning DJI’s account, what should Alibaba & Ant designer use?](/en/writing/thoughts-on-design-tools-after-figma-revoked-dji)
+- [Thoughts on Design Tools After Figma Revoked DJI’s Account](/en/writing/thoughts-on-design-tools-after-figma-revoked-dji)
 
-I also participate in other activities such as commonweal and broadcasting. I am glad to share my ideas with the public. During the 2022 U Design Week, I volunteered as one of the organizers as well as a translator for VIPs.
+I recorded several episodes of our design team’s radio show and volunteered at Alibaba U Design Week, translating presentations and helping visiting speakers.
 
 ![A photo of my mentor and me](/assets/images/ant-international/ant-international-Untitled.webp)

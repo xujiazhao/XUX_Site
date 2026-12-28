@@ -1,23 +1,29 @@
 ---
 title: "苹果 ✕ 支付宝"
 date: "2026-02-16"
-intro: "打造最好的 AppStore 支付体验"
-sorting: 1
+intro: "打造最好的 App Store 支付体验"
+sorting: 6
 coverImage: "/assets/cover-image/AppleAlipay.webp"
 favicon: "/assets/favicon/appleicon.webp"
+featuredIn: ["consumer"]
+displayIn: ["fintech", "ai"]
+personaIntros:
+  ai: "与 Apple 合作，将日活 130 万的支付宝 Apple 专区迁入小程序"
+  fintech: "优化 App Store 绑定支付宝和签约的流程，服务约 700 万用户"
+  consumer: "将日活 130 万的 Apple 专区迁入小程序"
 ---
 
-> 打造最好的 AppStore 支付体验
+> 打造最好的 App Store 支付体验
 >
-> 面向大中华区与亚太市场，我负责支付宝等蚂蚁系钱包在 AppStore 的绑卡签约链路优化与端内“Apple 专区”体验升级，并于 2022 年推动苹果首次接纳小程序形态完成专区迁移，与苹果 WW MarCom 团队对齐更贴合本地年轻用户的视觉与交互。该业务服务约 700 万 AppStore 绑定用户，专区日活约 130 万。
+> 面向大中华区与亚太市场，我负责支付宝等蚂蚁系钱包在 App Store 的绑卡签约链路优化与端内“Apple 专区”体验升级，并于 2022 年推动苹果首次接纳小程序形态完成专区迁移，与苹果 WW MarCom 团队对齐更贴合本地年轻用户的视觉与交互。该业务服务约 700 万 App Store 绑定用户，专区日活约 130 万。
 
-苹果历来都是支付宝最为重要的客户，不仅仅在中国大陆，在整个亚太地区内都能见到支付宝同支付宝的合作，而其中最为基础的便是包括大陆支付宝、香港支付宝和东南亚的蚂蚁持股钱包入驻 AppStore，便于钱包用户在 AppStore 绑定后直接使用自己的钱包购买苹果服务（购买应用程序及苹果音乐服务等）。而在此之外，各钱包也在自己的平台内建立了苹果服务相关的产品，用以维系用户粘性。
+苹果历来都是支付宝最为重要的客户，不仅仅在中国大陆，在整个亚太地区内都能见到苹果与支付宝的合作，而其中最为基础的便是包括大陆支付宝、香港支付宝和东南亚的蚂蚁持股钱包入驻 App Store，便于钱包用户在 App Store 绑定后直接使用自己的钱包购买苹果服务（购买应用程序及苹果音乐服务等）。而在此之外，各钱包也在自己的平台内建立了苹果服务相关的产品，用以维系用户粘性。
 
 谈到绑定，其中最为重要的业务指标便是绑定成功率，而作为设计师，我负责设计一套简单、流畅且能向用户充分说明功能的绑定链路：
 
-![目前支付宝的AppStore签约流程的时效和成功率均比微信高](/assets/images/apple-alipay/apple-alipay-Untitled.webp)
+![目前支付宝的App Store签约流程的时效和成功率均比微信高](/assets/images/apple-alipay/apple-alipay-Untitled.webp)
 
-而钱包内产品则是以支付宝内的“Apple专区”为主：支付宝作为全球最早和苹果建立合作的钱包，二者之间的合作最为紧密。2017 年，支付宝上线了“Apple专区”生活号，它作为支付宝端内的一个流量分发平台，通过发放 AppStore 消费红包和苹Apple服务试用权益的方式不断吸引新用户在 AppStore 绑定支付宝。目前这一平台已经成为支付宝用于同微信竞争的核心途径之一。
+2017 年，支付宝上线了“Apple 专区”生活号。用户可以在这里领取 App Store 消费红包和 Apple 服务试用权益，这些权益也鼓励更多用户在 App Store 绑定支付宝。
 
 ![专区核心页面](/assets/images/apple-alipay/apple-alipay-Untitled_1.webp)
 
@@ -27,4 +33,4 @@ favicon: "/assets/favicon/appleicon.webp"
 
 ![生活号专区升级小程序专区](/assets/images/apple-alipay/apple-alipay-Untitled_3.webp)
 
-目前，苹果相关业务是蚂蚁国际事业群最核心的收入来源，约有 700 万 AppStore 绑定用户，专区约有 130 万日活用户。
+目前，苹果相关业务是蚂蚁国际事业群最核心的收入来源，约有 700 万 App Store 绑定用户，专区约有 130 万日活用户。

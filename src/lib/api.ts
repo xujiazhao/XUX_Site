@@ -11,7 +11,7 @@ const contentDirectory = join(process.cwd(), "content");
 const SAFE_SLUG = /^[a-z0-9][a-z0-9-]*$/;
 
 export const CONTENT_COLLECTIONS = [
-  "creation",
+  "visual",
   "experience",
   "project",
   "writing",
@@ -21,7 +21,7 @@ export type ContentCollection = (typeof CONTENT_COLLECTIONS)[number];
 
 // Collections that support both shared (content/{collection}/) and
 // language-specific (content/{lang}/{collection}/) files.
-const HYBRID_COLLECTIONS = new Set<ContentCollection>(["creation"]);
+const HYBRID_COLLECTIONS = new Set<ContentCollection>(["visual"]);
 
 function getMarkdownSlugs(directory: string): string[] {
   if (!fs.existsSync(directory)) return [];
@@ -54,6 +54,28 @@ function asStringArray(value: unknown): string[] {
   return Array.isArray(value)
     ? value.filter((item): item is string => typeof item === "string")
     : [];
+}
+
+function asNumberRecord(value: unknown): Record<string, number> | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
+  const result: Record<string, number> = {};
+  for (const [key, entry] of Object.entries(value)) {
+    if (typeof entry === "number" && Number.isFinite(entry)) {
+      result[key] = entry;
+    }
+  }
+  return Object.keys(result).length ? result : undefined;
+}
+
+function asStringRecord(value: unknown): Record<string, string> | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
+  const result: Record<string, string> = {};
+  for (const [key, entry] of Object.entries(value)) {
+    if (typeof entry === "string" && entry.trim().length > 0) {
+      result[key] = entry;
+    }
+  }
+  return Object.keys(result).length > 0 ? result : undefined;
 }
 
 function resolveItemPath(
@@ -124,9 +146,13 @@ export const getItemBySlug = cache(
       dateRange: asString(data.dateRange),
       type: asString(data.type),
       sorting: typeof data.sorting === "number" ? data.sorting : 0,
+      personaSorting: asNumberRecord(data.personaSorting),
       area: asStringArray(data.area),
       skill: asStringArray(data.skill),
       favicon: asString(data.favicon),
+      featuredIn: asStringArray(data.featuredIn),
+      displayIn: asStringArray(data.displayIn),
+      personaIntros: asStringRecord(data.personaIntros),
       firstImage: (() => {
         const match = content.match(/!\[.*?\]\((.*?)\)/);
         return coverImage || match?.[1] || "";

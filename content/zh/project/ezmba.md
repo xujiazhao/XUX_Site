@@ -2,9 +2,13 @@
 title: "MBA论文大师"
 date: "2026-12-01"
 intro: "专为 MBA 毕业论文打造的 AI 写作与自动排版软件"
-sorting: 6
+sorting: 12
 coverImage: "/assets/cover-image/EZMBA.webp"
 favicon: "/assets/favicon/ezmba.webp"
+featuredIn: ["ai"]
+displayIn: []
+personaIntros:
+  ai: "独立开发桌面应用，用 AI 辅助论文写作，按院校规范自动排版"
 ---
 
 > 专为 MBA 毕业论文打造的 AI 写作与自动排版软件

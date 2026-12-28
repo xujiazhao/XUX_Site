@@ -1,5 +1,8 @@
 import type { ContentCollection } from "@/lib/api";
 
+// These projects also appear in the design archive under their original URLs.
+export const ARCHIVE_PROJECTS = new Set(["ppt-expert", "tiptoeing-china"]);
+
 export type CollectionMeta = {
   singularEn: string;
   singularZh: string;
@@ -40,14 +43,14 @@ export const COLLECTION_META: Record<ContentCollection, CollectionMeta> = {
     descriptionZh:
       "许嘉昭关于 AI、支付与金融科技体验、设计工具及产品思考的长文与案例分析合集。",
   },
-  creation: {
-    singularEn: "Creation",
-    singularZh: "创作",
-    pluralEn: "Creations",
-    pluralZh: "创作",
+  visual: {
+    singularEn: "Visual & Craft",
+    singularZh: "视觉与基本功",
+    pluralEn: "Design Archive",
+    pluralZh: "设计档案",
     descriptionEn:
-      "AI prototypes, brand identity, industrial design, packaging, and creative explorations by Jiazhao Xu.",
+      "Presentation design, brand identity, industrial design sketches, and 3D studies by Jiazhao Xu.",
     descriptionZh:
-      "许嘉昭的 AI 原型、品牌视觉、工业与包装设计及早期视觉创作合集。",
+      "许嘉昭的演示设计、品牌视觉、工业设计手绘与三维造型作品。",
   },
 };

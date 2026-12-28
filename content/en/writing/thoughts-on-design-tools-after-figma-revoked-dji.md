@@ -1,8 +1,10 @@
 ---
 title: "Thoughts on Design Tools After Figma Revoked DJI's Account"
+excerpt: "After DJI lost access to Figma, I reflected on six months of navigating security, compliance and procurement to bring Figma to the design team at Ant."
 date: "2022-03-14"
 type: "Essay"
-
+featuredIn: ["ai"]
+displayIn: ["consumer"]
 ---
 
 <aside>

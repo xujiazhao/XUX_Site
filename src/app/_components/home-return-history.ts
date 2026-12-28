@@ -17,6 +17,16 @@ const VIEW_SESSION_PREFIX = "site:home-view:";
 
 let pendingHomeReturn: HomeReturnState | null = null;
 
+export function replaceHomeViewUrl(url: string) {
+  // Let Next add its router state. Passing the complete history entry makes
+  // Next skip the URL update, so a pending Life request can win the race.
+  const current = window.history.state;
+  window.history.replaceState({
+    [RETURN_STATE_KEY]: current?.[RETURN_STATE_KEY],
+    [VIEW_STATE_KEY]: current?.[VIEW_STATE_KEY],
+  }, "", url);
+}
+
 export function getHomePathname(pathname: string) {
   const segments = pathname.split("/").filter(Boolean);
   return segments.length === 1 && isLanguage(segments[0])
@@ -171,5 +181,8 @@ export function readHomeScrollPosition(pathname: string) {
     return null;
   }
 
-  return readHomeViewState(pathname)?.scrollY ?? null;
+  // Session storage can belong to a previous visit. Only restore scroll
+  // when returning to the history entry that captured this position.
+  const state = window.history.state?.[VIEW_STATE_KEY] as HomeViewState | undefined;
+  return state?.pathname === pathname ? state.scrollY : null;
 }

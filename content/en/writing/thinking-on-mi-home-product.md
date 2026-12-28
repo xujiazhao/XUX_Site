@@ -1,20 +1,22 @@
 ---
-title: "Thinking on Mi Home product"
+title: "Thoughts on Xiaomi’s Smart Home Products"
+excerpt: "Drawing on my internship at Xiaomi, I explore the challenges of choosing smart home devices and using hardware and software from different brands."
 date: "2020-08-08"
 type: "Thinking"
-
+featuredIn: ["consumer"]
+displayIn: ["ai"]
 ---
 
 <aside>
 ℹ️
 
-This article was my thinking on Xiaomi’s smart home product. I had interned at Xiaomi’s eco-system department as an industrial designer back in 2018.
+I started thinking about Xiaomi’s smart home products during my 2018 industrial design internship on its ecosystem team.
 
 Drawing on product-line analysis and my internship inside Xiaomi's ecosystem team, this piece examines how Xiaomi's hardware incubation model enables rapid iteration and affordability while creating brand fragmentation, choice overload, and software-hardware UX gaps—and outlines a more cohesive smart-home product vision.
 
 </aside>
 
-> **Xiaomi - a respectful pioneer in the industry**
+> **Xiaomi, a respected industry pioneer**
 > 
 
 Based on the research of the existing product line/the market/users and my internship experience from the Xiaomi eco-system department. I tried to understand that what is the reason that Xiaomi is so successful today, what is the inner logic of its product line, what are the pros and cons of its current situation, and if applied, what are the improvements that could happen to it.

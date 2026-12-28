@@ -9,6 +9,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type ReactNode,
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import {
@@ -21,6 +22,7 @@ import type { PersonalGlobePlace, PersonalGlobeRoute } from "@/lib/personal-glob
 import { Tooltip } from "./tooltip";
 
 type Props = {
+  children: ReactNode;
   lang: string;
   places: PersonalGlobePlace[];
   routes: PersonalGlobeRoute[];
@@ -218,7 +220,7 @@ function getClosestStoryIndex(rail: HTMLElement) {
   }, 0);
 }
 
-export function PersonalGlobeOverlay({ lang, places, routes }: Props) {
+export function PersonalGlobeOverlay({ lang, places, routes, children }: Props) {
   const isEn = lang === "en";
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -979,6 +981,7 @@ export function PersonalGlobeOverlay({ lang, places, routes }: Props) {
         className={`personal-globe-experience ${selectedPlace ? "is-focused" : ""} ${fallback ? "is-fallback" : ""}`}
         aria-label={isEn ? "My Atlas" : "我的地图集"}
       >
+        <div className="personal-globe-overlay__header">{children}</div>
         <h1 className="sr-only">
           {isEn ? "My Atlas — Places & Stories by Jiazhao Xu" : "我的地图集 — 许嘉昭的足迹与故事"}
         </h1>

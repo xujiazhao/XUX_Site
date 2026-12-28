@@ -8,9 +8,16 @@ type Props = {
   alt: string;
   sizes: string;
   priority?: boolean;
+  topBadge?: React.ReactNode;
 };
 
-export function CoverImage({ src, alt, sizes, priority = false }: Props) {
+export function CoverImage({
+  src,
+  alt,
+  sizes,
+  priority = false,
+  topBadge,
+}: Props) {
   const [loaded, setLoaded] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
 
@@ -28,6 +35,7 @@ export function CoverImage({ src, alt, sizes, priority = false }: Props) {
     <div
       className={`relative liquid-glass-media cover-skeleton aspect-video overflow-hidden rounded-[24px] sm:rounded-[48px]${loaded ? " cover-loaded" : ""}`}
     >
+      {topBadge}
       <Image
         ref={imgRef}
         src={src}

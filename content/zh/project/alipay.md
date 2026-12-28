@@ -2,9 +2,17 @@
 title: "Alipay+"
 date: "2026-02-16"
 intro: "Pay beyond borders"
-sorting: 2
+sorting: 7
+personaSorting:
+  ai: 2
 coverImage: "/assets/cover-image/Alipay+.webp"
 favicon: "/assets/favicon/plusicon.webp"
+featuredIn: ["fintech"]
+displayIn: ["consumer", "ai"]
+personaIntros:
+  ai: "结合支付成功率与可用性测试，优化跨境扫码、线上支付和代扣体验"
+  consumer: "通过可用性测试改进跨境购物时的扫码和线上付款流程"
+  fintech: "结合支付成功率与可用性测试，优化跨境扫码、线上支付和代扣体验"
 ---
 
 > **Pay beyond borders**
