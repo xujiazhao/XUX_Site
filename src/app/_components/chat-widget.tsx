@@ -88,22 +88,17 @@ export function ChatWidget({ lang }: Props) {
 
   // Lock body scroll on mobile when chat is open
   useEffect(() => {
-    const isMobile = window.innerWidth < 768;
-    if (isOpen && isMobile) {
-      document.body.style.overflow = "hidden";
-      document.body.style.position = "fixed";
-      document.body.style.width = "100%";
-      document.body.style.top = `-${window.scrollY}px`;
-    }
+    if (!isOpen || window.innerWidth >= 768) return;
+    const scrollY = window.scrollY;
+    const style = document.body.style;
+    const { overflow, position, width, top } = style;
+    style.overflow = "hidden";
+    style.position = "fixed";
+    style.width = "100%";
+    style.top = `-${scrollY}px`;
     return () => {
-      if (isMobile) {
-        const scrollY = document.body.style.top;
-        document.body.style.overflow = "";
-        document.body.style.position = "";
-        document.body.style.width = "";
-        document.body.style.top = "";
-        window.scrollTo(0, parseInt(scrollY || "0") * -1);
-      }
+      Object.assign(style, { overflow, position, width, top });
+      window.scrollTo({ top: scrollY, behavior: "instant" });
     };
   }, [isOpen]);
 
