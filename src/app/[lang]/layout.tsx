@@ -33,6 +33,7 @@ export async function generateMetadata({
         "UX Designer",
         "UI Designer",
         "AI Product Design",
+        "AI Product Manager",
         "Product Strategy",
         "Front-end Development",
         "Jiazhao Xu",
@@ -46,6 +47,7 @@ export async function generateMetadata({
         "UX 设计师",
         "UI 设计师",
         "AI 产品设计",
+        "AI 产品经理",
         "产品策略",
         "前端开发",
         "许嘉昭",
@@ -94,12 +96,7 @@ export async function generateMetadata({
         "max-video-preview": -1,
       },
     },
-    alternates: {
-      ...getPageAlternates(lang),
-      types: {
-        "application/rss+xml": `${SITE_URL}/feed.xml`,
-      },
-    },
+    alternates: getPageAlternates(lang),
   };
 }
 

@@ -14,6 +14,7 @@ import type { ContentCollection } from "@/lib/api";
 import { getItemBySlug } from "@/lib/api";
 import markdownToHtml from "@/lib/markdownToHtml";
 import { notFound } from "next/navigation";
+import { isMonthOnly } from "@/lib/writing-date";
 
 type Props = {
   collection: ContentCollection;
@@ -61,8 +62,8 @@ export async function ContentDetailPage({ collection, lang, slug }: Props) {
         headline: post.title,
         description,
         inLanguage: isEn ? "en" : "zh-CN",
-        datePublished: post.date,
-        dateModified: post.date,
+        datePublished: isMonthOnly(post.date) ? undefined : post.date,
+        articleSection: post.type || undefined,
         image: imageUrl,
         mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
         author: authorNode,
@@ -76,7 +77,8 @@ export async function ContentDetailPage({ collection, lang, slug }: Props) {
         name: post.title,
         description,
         inLanguage: isEn ? "en" : "zh-CN",
-        datePublished: post.date,
+        // Experience dates describe a tenure, not the publication of a page.
+        datePublished: isExperience ? undefined : post.date,
         image: imageUrl,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         author: authorNode,

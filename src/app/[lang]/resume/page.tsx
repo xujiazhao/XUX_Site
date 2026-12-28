@@ -59,7 +59,13 @@ export default async function ResumePage({
       name: isEn ? "Jiazhao Xu — Resume" : "许嘉昭 — 简历",
       inLanguage: isEn ? "en" : "zh-CN",
       isPartOf: { "@id": `${SITE_URL}/#website` },
-      mainEntity: { "@id": `${SITE_URL}/#person` },
+      mainEntity: {
+        "@type": "Person",
+        "@id": `${SITE_URL}/#person`,
+        name: "Jiazhao Xu",
+        alternateName: "许嘉昭",
+        url: `${SITE_URL}/${lang}`,
+      },
     },
     breadcrumbSchema(breadcrumbs),
   ];

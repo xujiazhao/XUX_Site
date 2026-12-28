@@ -2,6 +2,8 @@ import { HomeViewStateRestorer } from "@/app/_components/home-view-state-restore
 import {
   SITE_DESCRIPTION_EN,
   SITE_DESCRIPTION_ZH,
+  SITE_NAME_EN,
+  SITE_NAME_ZH,
   CMS_NAME,
   SITE_URL,
 } from "@/lib/constants";
@@ -33,11 +35,11 @@ export default async function Index({
       name: "Jiazhao Xu",
       alternateName: "许嘉昭",
       url: SITE_URL,
-      jobTitle: isEn ? "Full-stack Builder & Product Designer" : "全栈产品人与设计师",
+      jobTitle: isEn ? "Product Manager, Medeo" : "Medeo 产品经理",
       worksFor: { "@type": "Organization", name: "ONE2X", url: "https://www.one2x.ai/" },
+      affiliation: { "@type": "CollegeOrUniversity", name: "Tsinghua University" },
       alumniOf: [
         { "@type": "CollegeOrUniversity", name: "ArtCenter College of Design" },
-        { "@type": "CollegeOrUniversity", name: "Tsinghua University" },
         { "@type": "CollegeOrUniversity", name: "INSEAD" },
       ],
       description,
@@ -58,7 +60,7 @@ export default async function Index({
       "@type": "ProfilePage",
       "@id": `${SITE_URL}/${lang}#profile`,
       url: `${SITE_URL}/${lang}`,
-      name: isEn ? "Jiazhao Xu — Full-stack Builder" : "许嘉昭 — 全栈产品人",
+      name: isEn ? SITE_NAME_EN : SITE_NAME_ZH,
       description,
       inLanguage: isEn ? "en" : "zh-CN",
       isPartOf: { "@id": `${SITE_URL}/#website` },
