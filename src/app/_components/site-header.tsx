@@ -3,7 +3,7 @@
 import { GLASS_ICON_BUTTON } from "./control-styles";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { RiCloseLine } from "react-icons/ri";
 import {
   cancelPageFade,
@@ -71,20 +71,19 @@ export function SiteHeader({ lang }: Props) {
 
   useEffect(() => {
     const nextMode: HeaderMode = isAtlas ? "atlas" : "default";
-    if (nextMode === headerMode) return;
+    if (nextMode === headerMode) {
+      // Back can cancel the outgoing mode's timer before the swap.
+      setHeaderModeVisible(true);
+      return;
+    }
 
     setHeaderModeVisible(false);
-    const swapTimer = window.setTimeout(() => {
-      setHeaderMode(nextMode);
-      requestAnimationFrame(() => setHeaderModeVisible(true));
-    }, 140);
+    const swapTimer = window.setTimeout(() => setHeaderMode(nextMode), 140);
 
     return () => window.clearTimeout(swapTimer);
   }, [headerMode, isAtlas]);
 
-  useEffect(() => {
-    if (pendingLanguageRef.current !== lang) return;
-
+  const resetLanguageSwitch = useCallback(() => {
     if (fallbackTimerRef.current !== undefined) {
       window.clearTimeout(fallbackTimerRef.current);
       fallbackTimerRef.current = undefined;
@@ -92,13 +91,26 @@ export function SiteHeader({ lang }: Props) {
     pendingLanguageRef.current = null;
     languageSwitchingRef.current = false;
     setPendingLanguage(null);
-  }, [lang]);
-
-  useEffect(() => () => {
-    if (fallbackTimerRef.current !== undefined) {
-      window.clearTimeout(fallbackTimerRef.current);
-    }
   }, []);
+
+  useEffect(() => {
+    if (pendingLanguageRef.current === lang) resetLanguageSwitch();
+  }, [lang, resetLanguageSwitch]);
+
+  useEffect(() => {
+    const cancelOnHistoryChange = () => {
+      if (!pendingLanguageRef.current) return;
+      cancelPageFade();
+      document.documentElement.removeAttribute(ATLAS_LANGUAGE_SWITCH_ATTRIBUTE);
+      resetLanguageSwitch();
+    };
+    window.addEventListener("popstate", cancelOnHistoryChange);
+    return () => {
+      window.removeEventListener("popstate", cancelOnHistoryChange);
+      pendingLanguageRef.current = null;
+      window.clearTimeout(fallbackTimerRef.current);
+    };
+  }, [resetLanguageSwitch]);
 
   useEffect(() => {
     syncHomeReturnHistoryState(pathname);
@@ -128,6 +140,8 @@ export function SiteHeader({ lang }: Props) {
     // and every glass surface into one large offscreen composition. Keep the
     // lightweight header animation, but switch the route directly.
     if (!reduceMotion && !isAtlas) await fadeOutPageContent(targetLang);
+    // The user may have navigated Back while the outgoing page faded.
+    if (pendingLanguageRef.current !== targetLang) return;
     if (isAtlas) {
       document.documentElement.setAttribute(ATLAS_LANGUAGE_SWITCH_ATTRIBUTE, "");
     }
@@ -145,10 +159,7 @@ export function SiteHeader({ lang }: Props) {
 
       cancelPageFade();
       document.documentElement.removeAttribute(ATLAS_LANGUAGE_SWITCH_ATTRIBUTE);
-      pendingLanguageRef.current = null;
-      languageSwitchingRef.current = false;
-      setPendingLanguage(null);
-      fallbackTimerRef.current = undefined;
+      resetLanguageSwitch();
     }, 8000);
   };
 
