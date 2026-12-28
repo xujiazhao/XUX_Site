@@ -1,5 +1,5 @@
 ---
-title: "Merchant Checkout Frontend Capability Abstraction"
+title: "How Merchant Checkouts Display Payment Methods"
 excerpt: "How merchant checkout layouts, from fixed-size buttons to nested menus and dark mode, shape the way payment logos and offers appear."
 date: "2022-08-12"
 type: "Thinking"

@@ -1,7 +1,7 @@
 ---
 title: "BJMUN"
 dateRange: "2013 - 2024"
-intro: "A 10-year dream of educational social activities."
+intro: "Eleven years of nonprofit education with Beijing Model UN"
 type: "Start-up"
 area: ["*Founder", "Public Education", "Teenager"]
 location: "Beijing"
@@ -12,22 +12,22 @@ featuredIn: []
 displayIn: []
 ---
 
-> A 11-year dream of educational social activities.
+> Eleven years of nonprofit education with Beijing Model UN
 > 
 
-BJMUN is a non-profit organization that holds educational activities like Model United Nations conferences for high school and college students in Beijing. Started in 2010, BJMUN has already held over 200 activities, speeches, and discussions that benefited over 10 thousand participants (person-time). It is one of the largest and oldest organizers of [Model United Nations](https://www.un.org/en/mun) in China.
+BJMUN is a nonprofit that organizes Model United Nations conferences and other educational events for high school and university students in Beijing. Since 2010, it has hosted more than 200 events, talks and discussions with a combined attendance of over 10,000. It is one of the largest and longest-running organizers of [Model United Nations](https://www.un.org/en/mun) conferences in China.
 
-In 2013, I joined BJMUN as an average delegate when I was in my 10th grade. Starting from then, I gradually changed my role from a participant to a leader and planner. After 8 years, I now work as a part-time adviser for the current BJMUN student team, helping them solve all the issues regards to legal, finance, and public relationship.
+I joined BJMUN as a delegate in my second year of high school in 2013. Over the next eight years, I went from participating in conferences to organizing them. I later served as a part-time adviser to the student team on legal, financial and public relations issues.
 
 ![](/assets/images/bjmun/bjmun-Untitled_1.webp)
 
-**Education is a field that requires long-period and continuous input.** To keep bringing meaningful and insightful contents to the students, I closely follow social trends and international situations. It is also a field that follows general rules of market behaviors. I keep pushing the organization to generate new activities and topics to attract more schools and students.
+**Education takes sustained effort.** I followed social trends and international affairs to find topics that mattered to students. I also encouraged our team to try new formats and subjects to reach more schools.
 
-In the meantime, I lead digitization and modernization for the organization. We used to use the most traditional tools like Excel and Emailing to run the enrollment process. After my contribution for the past few years, we now have a CRM system and Content Distribution platform to connect with our participants. I am also one of the major contributors to creating BJMUN related contents like organization operation guidelines and working handbooks for the [BJMUN knowledge repository](https://www.yuque.com/bjmun-public).
+When I joined, we managed registration through Excel and email. I led the move to a CRM system and a platform for sharing content with participants. I also helped write the operating guidelines and handbooks in the [BJMUN knowledge base](https://www.yuque.com/bjmun-public).
 
-The satisfaction of working at BJMUN is seeing the happy faces and grateful post my participants share on social media. And as I am ageing old, I can still stay connected to these young souls through BJMUN. **Talking and sharing the experience with them makes me feel younger and more energetic. I am not only an exporter but an importer at BJMUN. These young minds always help me find new ideas and insights for innovation.**
+Seeing participants post smiling photos and messages of thanks was one of the most rewarding parts of BJMUN. Even as I got older, the conferences kept me in touch with younger students. **Our conversations energized me. I learned as much from the students as I shared with them, and they often gave me ideas I’d never have thought of on my own.**
 
-Someday in the future, I may have my own startup making educational product. BJMUN will definitely become a valuable resource for me to study the market, users, and trends.
+I might start an education company one day. If I do, I’ll draw on what BJMUN taught me about students, schools and the way their needs change.
 
 <div class="relative w-full aspect-video mb-8 rounded-lg overflow-hidden">
   <iframe
@@ -65,7 +65,7 @@ Someday in the future, I may have my own startup making educational product. BJM
 
 ![Delegate studying map](/assets/images/bjmun/bjmun-bjmun_photo_9.webp)
 
-![After the Covid-19 era, we had our largest (700 participants) conference ever](/assets/images/bjmun/bjmun-bjmun_photo_4.webp)
+![Our largest conference brought together more than 700 participants during the COVID-19 pandemic](/assets/images/bjmun/bjmun-bjmun_photo_4.webp)
 
 :::
 

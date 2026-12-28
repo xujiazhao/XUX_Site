@@ -4,7 +4,7 @@ date: "2025-10-01"
 skill: ["AIGC", "Short Film", "Premiere Pro"]
 coverImage: "/assets/cover-image/LandRover.webp"
 sorting: 5
-intro: "End-to-end AIGC brand commercial film for Jaguar Land Rover"
+intro: "A Land Rover concept film made with AI-generated visuals and narration"
 featuredIn: ["consumer"]
 displayIn: []
 personaIntros:

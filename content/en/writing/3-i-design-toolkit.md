@@ -10,11 +10,11 @@ displayIn: ["ai", "consumer"]
 <aside>
 ℹ️
 
-I created this toolkit for non-designers who wants to learn how to design.
+I created this toolkit for people who are new to design.
 
 </aside>
 
-> **A simple tool to learn how to insight, ideate, and iterate for design**
+> **Three steps to practice design thinking — gather insights, develop ideas and iterate**
 > 
 
 ![](/assets/images/3-i-design-toolkit/3-i-design-toolkit-Untitled.webp)

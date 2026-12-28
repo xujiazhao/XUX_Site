@@ -1,5 +1,5 @@
 ---
-title: "Documentation Product · Case Study"
+title: "Developer Documentation · Case Study"
 excerpt: "A comparison of navigation, search, API references and interactive examples in the developer documentation for Stripe, Adyen, Square and Xendit."
 date: "2021-10-14"
 type: "Case Study"

@@ -1,7 +1,7 @@
 ---
 title: "蚂蚁国际"
 dateRange: "2020.4 - 2022.12"
-intro: "略通支付"
+intro: "在蚂蚁国际为 Alipay+ 和 Apple 设计跨境支付体验"
 type: "全职"
 area: ["*B端", "*C端", "支付", "交互设计", "全球业务", "工具产品", "设计系统"]
 location: "上海"
