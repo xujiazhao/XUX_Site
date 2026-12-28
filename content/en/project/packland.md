@@ -15,7 +15,7 @@ personaIntros:
 
 > Self-operated physical TCG pack-opening platform
 >
-> As co-founder, I lead product planning, core pack-opening UX, brand identity, and front-end craft for [Pack Land](https://packland.io). Collectors open graded digital-to-physical card packs online, then choose to keep pulls in their vault, sell via locked-valuation instant buyback, or ship the physical slab.
+> Once you open a pack on [Pack Land](https://packland.io), what do you do with the graded card you pull? As co-founder, I designed the experience from opening the pack to choosing whether to store the card, have it shipped or sell it back. We lock in the buyback price when the pack opens and give collectors seven days to decide.
 
 [Pack Land](https://packland.io) is a self-operated online pack-opening platform for physical graded trading cards (TCGs), spanning Pokémon, One Piece, and sports collectibles.
 

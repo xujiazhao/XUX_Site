@@ -18,7 +18,7 @@ personaIntros:
 
 > **Designing the content experience for AI, from publishing to discovery**
 >
-> From January 2023 to June 2026 at Microsoft Studio 8, I designed across both supply and distribution sides of Microsoft's global content ecosystem—owning product design for MSN Partner Hub serving 20,000+ global media organizations while shaping multimodal news, finance, and weather experiences across Copilot, Edge New Tab Page, Bing, and MSN.
+> At Microsoft Studio 8, I led design for MSN Partner Hub, used by more than 20,000 publishers worldwide. I also designed how people explore content in Copilot and MSN. For stock quotes, I put the price up front in Copilot and showed more market data side by side in MSN Money for readers who wanted to compare figures.
 
 This case study covers my design work at Microsoft from January 2023 to June 2026.
 

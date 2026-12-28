@@ -24,7 +24,7 @@ personaIntros:
   </div>
   <div class="side-content">
 
-Imagine opening Copilot — and instead of reading, you simply press play and start listening to a podcast. A podcast generated from the content you care about, personalized to your interests, and available anytime, anywhere. That's **Copilot Podcast**.
+What if you could listen to the news you care about as a podcast on your commute? I started **Copilot Podcast** at Microsoft in the second half of 2025. As project lead (DRI), I set the roadmap and feature priorities, built a prototype that turned RSS news feeds into conversations, and led the team that delivered the MVP.
 
 ### How It Works
 
@@ -34,7 +34,7 @@ By leveraging podcast generation technology, we transform partners' text-based n
 - Users can skip topics they don't like — Copilot updates the playlist based on their preferences
 - The stream is limitless — listen during a commute, a workout, or any idle moment
 
-This dramatically increases Copilot session duration and opens up monetization opportunities through contextual advertisements between segments.
+We wanted continuous playback to keep listeners engaged for longer. We also explored placing relevant ads between segments.
 
 ### Behind the Scenes
 
