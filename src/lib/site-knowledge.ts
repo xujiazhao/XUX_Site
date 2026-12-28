@@ -10,6 +10,7 @@ import {
   COLLABORATION_NOTE_ZH,
   SITE_DESCRIPTION_EN,
   SITE_DESCRIPTION_ZH,
+  SITE_NAME_EN,
   SITE_URL,
 } from "@/lib/constants";
 
@@ -17,10 +18,14 @@ const SPECIAL_PAGES = {
   en: [
     { path: "/en/resume", title: "Resume" },
     { path: "/en/atlas", title: "My Atlas" },
+    { path: "/en/life", title: "Life & Photography" },
+    { path: "/en/visual", title: "Design Archive" },
   ],
   zh: [
     { path: "/zh/resume", title: "简历" },
     { path: "/zh/atlas", title: "我的地图集" },
+    { path: "/zh/life", title: "生活与摄影" },
+    { path: "/zh/visual", title: "设计档案" },
   ],
 } as const;
 
@@ -68,9 +73,11 @@ export function buildChatKnowledgeDirectory(): string {
   for (const page of SPECIAL_PAGES.zh) {
     zhLines.push(`- ${page.path.replace(/^\/zh\//, "")} → ${page.title}`);
   }
-  mapLines.push(
-    `Standalone Pages: resume (${SITE_URL}/en/resume or ${SITE_URL}/zh/resume), atlas (${SITE_URL}/en/atlas or ${SITE_URL}/zh/atlas)`,
-  );
+  const pages = SPECIAL_PAGES.en.map(({ path }) => {
+    const slug = path.slice("/en/".length);
+    return `${slug} (${SITE_URL}/en/${slug} or ${SITE_URL}/zh/${slug})`;
+  });
+  mapLines.push(`Standalone Pages: ${pages.join(", ")}`);
 
   return [
     "ENGLISH TITLE REFERENCE (use these when responding in English):",
@@ -85,22 +92,18 @@ export function buildChatKnowledgeDirectory(): string {
 }
 
 export function buildLlmsTxt(): string {
-  const projects = sortCollection("project", "en");
-  const experiences = sortCollection("experience", "en");
-  const writings = sortCollection("writing", "en");
-  const visuals = sortCollection("visual", "en");
-
-  const formatItem = (
-    collection: ContentCollection,
-    item: ReturnType<typeof getAllItemSummaries>[number],
-  ) => {
-    const summary = item.intro || item.excerpt || item.type || "";
-    const suffix = summary ? `: ${summary}` : "";
-    return `- [${item.title}](${SITE_URL}/en/${collection}/${item.slug})${suffix}`;
-  };
+  function formatCollection(collection: ContentCollection) {
+    return (["en", "zh"] as const).flatMap((lang) =>
+      sortCollection(collection, lang).map((item) => {
+        const summary = item.intro || item.excerpt || item.type || "";
+        const suffix = summary ? ` — ${summary}` : "";
+        return `- [${item.title} (${lang})](${SITE_URL}/${lang}/${collection}/${item.slug})${suffix}`;
+      }),
+    );
+  }
 
   return [
-    `# ${CMS_NAME} (许嘉昭) — AI Product Designer & Builder`,
+    `# ${SITE_NAME_EN} (许嘉昭)`,
     "",
     `> ${SITE_DESCRIPTION_EN}`,
     `> ${SITE_DESCRIPTION_ZH}`,
@@ -118,22 +121,24 @@ export function buildLlmsTxt(): string {
     "## Core Pages",
     `- [English Portfolio](${SITE_URL}/en)`,
     `- [Chinese Portfolio (中文主页)](${SITE_URL}/zh)`,
-    `- [Resume (EN)](${SITE_URL}/en/resume) | [简历 (ZH)](${SITE_URL}/zh/resume)`,
-    `- [My Atlas (Interactive Travel & Story Globe)](${SITE_URL}/en/atlas)`,
-    `- [Projects](${SITE_URL}/en#project) | [Experience](${SITE_URL}/en#experience) | [Writing](${SITE_URL}/en#writing) | [Life & Photography](${SITE_URL}/en/life) | [Design Archive](${SITE_URL}/en/visual)`,
+    ...[...SPECIAL_PAGES.en, ...SPECIAL_PAGES.zh].map(
+      ({ path, title }) => `- [${title}](${SITE_URL}${path})`,
+    ),
+    `- [Projects](${SITE_URL}/en#project) | [Experience](${SITE_URL}/en#experience) | [Writing](${SITE_URL}/en#writing)`,
+    `- [项目](${SITE_URL}/zh#project) | [经历](${SITE_URL}/zh#experience) | [写作](${SITE_URL}/zh#writing)`,
     `- [RSS Feed](${SITE_URL}/feed.xml)`,
     "",
     "## Projects",
-    ...projects.map((item) => formatItem("project", item)),
+    ...formatCollection("project"),
     "",
     "## Experience",
-    ...experiences.map((item) => formatItem("experience", item)),
+    ...formatCollection("experience"),
     "",
     "## Writing",
-    ...writings.map((item) => formatItem("writing", item)),
+    ...formatCollection("writing"),
     "",
     "## Visual & Craft",
-    ...visuals.map((item) => formatItem("visual", item)),
+    ...formatCollection("visual"),
     "",
     `<!-- Auto-generated from ${CONTENT_COLLECTIONS.join(", ")} collections (SSOT) -->`,
   ].join("\n");
