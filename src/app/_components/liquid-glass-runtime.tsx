@@ -4,6 +4,7 @@ import { useEffect } from "react";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const GLASS_SELECTOR = ".liquid-glass-control";
+const RESIZE_SETTLE_MS = 80;
 
 type SharedFilter = {
   id: string;
@@ -173,8 +174,22 @@ export function LiquidGlassRuntime() {
 
     const records = new Map<HTMLElement, GlassRecord>();
     const sharedFilters = new Map<string, SharedFilter>();
+    const resizeTimers = new Map<HTMLElement, number>();
     const resizeObserver = new ResizeObserver((entries) => {
-      for (const entry of entries) applyGlass(entry.target as HTMLElement);
+      for (const entry of entries) {
+        const element = entry.target as HTMLElement;
+        if (!records.has(element)) {
+          applyGlass(element);
+          continue;
+        }
+        // The title bubble and expand buttons animate their width. Reuse the
+        // current filter until the final size instead of encoding a PNG per frame.
+        window.clearTimeout(resizeTimers.get(element));
+        resizeTimers.set(element, window.setTimeout(() => {
+          resizeTimers.delete(element);
+          if (element.isConnected) applyGlass(element);
+        }, RESIZE_SETTLE_MS));
+      }
     });
     let sequence = 0;
     let scanTimer: number | undefined;
@@ -231,26 +246,26 @@ export function LiquidGlassRuntime() {
       for (const [element, record] of records) {
         if (liveElements.has(element)) continue;
         resizeObserver.unobserve(element);
+        window.clearTimeout(resizeTimers.get(element));
+        resizeTimers.delete(element);
         releaseSignature(record.signature);
         records.delete(element);
       }
 
       liveElements.forEach((element) => {
         if (!records.has(element)) resizeObserver.observe(element);
-        applyGlass(element);
       });
     };
 
     const scheduleScan = (mutations: MutationRecord[]) => {
-      const isOnlyRotatingTitle = mutations.every((mutation) => {
-        const target = mutation.target;
-        return (
-          target instanceof Element &&
-          (target.hasAttribute("data-rotating-title-letter") ||
-            target.closest("[data-rotating-title]") !== null)
-        );
-      });
-      if (isOnlyRotatingTitle) return;
+      const containsControl = (node: Node) =>
+        node instanceof Element &&
+        (node.matches(GLASS_SELECTOR) || node.querySelector(GLASS_SELECTOR));
+      const controlsChanged = mutations.some((mutation) =>
+        Array.from(mutation.addedNodes).some(containsControl) ||
+        Array.from(mutation.removedNodes).some(containsControl),
+      );
+      if (!controlsChanged) return;
 
       if (scanTimer !== undefined) window.clearTimeout(scanTimer);
       // Route segments can enter the DOM before React has hydrated them.
@@ -270,6 +285,7 @@ export function LiquidGlassRuntime() {
       if (scanTimer !== undefined) window.clearTimeout(scanTimer);
       mutationObserver.disconnect();
       resizeObserver.disconnect();
+      resizeTimers.forEach((timer) => window.clearTimeout(timer));
       for (const element of records.keys()) {
         element.style.removeProperty("--liquid-glass-filter");
       }
