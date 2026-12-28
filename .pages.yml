@@ -278,6 +278,9 @@ content:
         label: Title
         type: string
         required: true
+      - name: excerpt
+        label: Excerpt
+        type: text
       - name: date
         label: Date
         type: date
@@ -321,6 +324,9 @@ content:
         label: Title
         type: string
         required: true
+      - name: excerpt
+        label: 文章摘要
+        type: text
       - name: date
         label: Date
         type: date
